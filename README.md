@@ -2,6 +2,8 @@
 
 Web estática para estudiar varias asignaturas y unidades a partir de **un archivo Markdown por unidad**. Incluye como unidad de ejemplo los apuntes completos de JDBC y el PDF original. Conserva teoría, tablas, bloques de código, avisos, prácticas, diagramas de flujo sencillos y preguntas desplegables.
 
+Los ejemplos importados de mapas y meteorología usan `TU_API_KEY_GOOGLE_MAPS` y `TU_API_KEY_OPENWEATHER` en lugar de credenciales incrustadas. Para ejecutarlos, configura tus propias claves en una copia local que no se publique. `npm run check` comprueba también que las fuentes de texto publicables no vuelvan a incluir esos tipos de claves.
+
 ## Probar en local
 
 Necesitas Node.js 20 o superior. No hay que instalar paquetes: el renderizador Markdown está incluido en `src/vendor/`.

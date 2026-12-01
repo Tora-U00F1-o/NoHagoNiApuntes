@@ -1,6 +1,6 @@
 # Ejercicios PHP originales
 
-Colección aportada: **144 archivos**, conservados sin modificar sus bytes. Se guarda una sola copia compartida por El lenguaje PHP y PHP y MySQL.
+Colección aportada: **144 archivos**, conservando nombres y contenido docente. Las claves OpenWeather incrustadas se sustituyen por `TU_API_KEY_OPENWEATHER`; el resto del código se conserva. Se guarda una sola copia compartida por El lenguaje PHP y PHP y MySQL.
 
 Los enlaces permiten consultar o descargar los archivos. El visor estático de apuntes no ejecuta PHP ni SQL. Para la ejecución local descrita por el profesor se necesita el entorno PHP y MySQL/MariaDB; véanse los apuntes de PHP y MySQL. El índice original se llama `cursoPHP.html` (c inicial minúscula).
 
@@ -110,16 +110,16 @@ Los archivos `NNN-CodigoPHP.php` suelen ser fragmentos sin etiqueta de apertura:
 | [031-CodigoPHP.php](Ejercicios-PHP/SEW/031-CodigoPHP.php) | 7146 |
 | [031-Scraper-Vuelta.css](Ejercicios-PHP/SEW/031-Scraper-Vuelta.css) | 541 |
 | [031-Scraper-Vuelta.php](Ejercicios-PHP/SEW/031-Scraper-Vuelta.php) | 6818 |
-| [100-CodigoPHP.php](Ejercicios-PHP/SEW/100-CodigoPHP.php) | 2743 |
+| [100-CodigoPHP.php](Ejercicios-PHP/SEW/100-CodigoPHP.php) | 2733 |
 | [100-JSON-OpenWeatherMap.css](Ejercicios-PHP/SEW/100-JSON-OpenWeatherMap.css) | 469 |
 | [100-JSON-OpenWeatherMap.php](Ejercicios-PHP/SEW/100-JSON-OpenWeatherMap.php) | 1079 |
-| [101-CodigoPHP.php](Ejercicios-PHP/SEW/101-CodigoPHP.php) | 3054 |
+| [101-CodigoPHP.php](Ejercicios-PHP/SEW/101-CodigoPHP.php) | 3044 |
 | [101-XML-OpenWeatherMap.css](Ejercicios-PHP/SEW/101-XML-OpenWeatherMap.css) | 468 |
 | [101-XML-OpenWeatherMap.php](Ejercicios-PHP/SEW/101-XML-OpenWeatherMap.php) | 1077 |
-| [102-CodigoPHP.php](Ejercicios-PHP/SEW/102-CodigoPHP.php) | 2527 |
+| [102-CodigoPHP.php](Ejercicios-PHP/SEW/102-CodigoPHP.php) | 2517 |
 | [102-Objetos-PHP-Flickr .css](Ejercicios-PHP/SEW/102-Objetos-PHP-Flickr%20.css) | 468 |
 | [102-Objetos-PHP-Flickr .php](Ejercicios-PHP/SEW/102-Objetos-PHP-Flickr%20.php) | 1085 |
-| [103-CodigoPHP.php](Ejercicios-PHP/SEW/103-CodigoPHP.php) | 1360 |
+| [103-CodigoPHP.php](Ejercicios-PHP/SEW/103-CodigoPHP.php) | 1350 |
 | [103-JSON-Flickr .css](Ejercicios-PHP/SEW/103-JSON-Flickr%20.css) | 461 |
 | [103-JSON-Flickr .php](Ejercicios-PHP/SEW/103-JSON-Flickr%20.php) | 1100 |
 | [200-BaseDatosMySQLi.php](Ejercicios-PHP/SEW/200-BaseDatosMySQLi.php) | 1849 |

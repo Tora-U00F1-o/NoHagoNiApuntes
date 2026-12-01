@@ -50,7 +50,7 @@ El conjunto de fuentes suma **2.568 páginas**: 1.389 de los materiales anterior
 - Procesamiento: lectores y DOM de C#, LINQ, Python, AJAX meteorológico y generación de KML/SVG.
 - Seminarios: interpretación de capturas e interfaces; pequeños fragmentos didácticos de navegación y diseño adaptable.
 
-Se enlazan los archivos originales y se insertan los fragmentos pertinentes junto a la teoría. Los ejemplos añadidos se identifican como didácticos. Los archivos originales no se modifican ni ejecutan.
+Se enlazan los archivos aportados y se insertan los fragmentos pertinentes junto a la teoría. Los ejemplos añadidos se identifican como didácticos. Las claves de Google Maps y OpenWeather incrustadas en ejemplos se sustituyen por marcadores para publicarlos; esa adaptación se documenta en sus inventarios. Los demás contenidos se conservan y los ejemplos no se ejecutan durante la preparación de apuntes.
 
 Las erratas o diferencias entre diapositiva y archivo se explican expresamente: cierres, nombres de atributos, contexto XPath, consultas escalares, constantes de año, intervalos y salidas sin raíz común, entre otras. Las capturas antiguas no se presentan como funcionamiento actual de servicios o navegadores. Cuando el material no precisa una fecha, resultado o comportamiento, se señala el límite en lugar de completarlo con teoría externa. No se deducen fechas de examen: los seminarios remiten a la planificación del Campus Virtual.
 

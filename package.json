@@ -7,8 +7,8 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs",
     "start": "node scripts/build.mjs && node scripts/dev.mjs",
-    "check": "node scripts/check.mjs",
-    "test": "node --test scripts/summary.test.mjs scripts/cuestionarios.test.mjs scripts/navigation.test.mjs scripts/graficador.test.mjs",
+    "check": "node scripts/check-public-secrets.mjs && node scripts/check.mjs",
+    "test": "node --test scripts/summary.test.mjs scripts/cuestionarios.test.mjs scripts/navigation.test.mjs scripts/graficador.test.mjs scripts/check-public-secrets.test.mjs",
     "generate:sew-tests": "node scripts/generate-sew-tests.mjs"
   },
   "engines": { "node": ">=20" }

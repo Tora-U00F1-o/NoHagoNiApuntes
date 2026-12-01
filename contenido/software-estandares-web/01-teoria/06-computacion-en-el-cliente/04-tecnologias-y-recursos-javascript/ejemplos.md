@@ -1,6 +1,6 @@
 # Ejemplos originales de Computación en el Cliente
 
-Se conservan los **213 archivos** aportados en `4-Ejercicios-JS`, sin modificar sus bytes ni sus nombres. Este catálogo es un recurso de los apuntes de JavaScript y Tecnologías relacionadas, no una unidad adicional.
+Se conservan los **213 archivos** aportados en `4-Ejercicios-JS`, con sus nombres y contenido docente. Las credenciales de Google Maps y OpenWeather incrustadas se han sustituido por `TU_API_KEY_GOOGLE_MAPS` y `TU_API_KEY_OPENWEATHER`; el resto del código se conserva. Este catálogo es un recurso de los apuntes de JavaScript y Tecnologías relacionadas, no una unidad adicional.
 
 ## Cómo estudiarlos
 
@@ -58,7 +58,7 @@ Los HTML `500-suma.html` y `501-factorial.html` también figuran aquí, pero en 
 | [23Ajax.html](ejemplos/23Ajax.html) | html | 2323 |
 | [24Geolocalizacion.html](ejemplos/24Geolocalizacion.html) | html | 1532 |
 | [25GeolocalizacionMapa.css](ejemplos/25GeolocalizacionMapa.css) | css | 200 |
-| [25GeolocalizacionMapa.html](ejemplos/25GeolocalizacionMapa.html) | html | 947 |
+| [25GeolocalizacionMapa.html](ejemplos/25GeolocalizacionMapa.html) | html | 930 |
 | [26jQueryOcultaParrafos.html](ejemplos/26jQueryOcultaParrafos.html) | html | 794 |
 | [27jQueryOcultaMuestraParrafos.html](ejemplos/27jQueryOcultaMuestraParrafos.html) | html | 1030 |
 | [28LogConsola.html](ejemplos/28LogConsola.html) | html | 445 |
@@ -84,18 +84,18 @@ Los HTML `500-suma.html` y `501-factorial.html` también figuran aquí, pero en 
 | [47JSONmetodosObjetos.html](ejemplos/47JSONmetodosObjetos.html) | html | 1600 |
 | [48eval-calculadora.html](ejemplos/48eval-calculadora.html) | html | 721 |
 | [49openLayers.css](ejemplos/49openLayers.css) | css | 67 |
-| [49openLayers.html](ejemplos/49openLayers.html) | html | 1986 |
+| [49openLayers.html](ejemplos/49openLayers.html) | html | 1969 |
 | [50Sistema.html](ejemplos/50Sistema.html) | html | 4028 |
 | [51ArraysHeterogeneos.html](ejemplos/51ArraysHeterogeneos.html) | html | 1582 |
 | [52ArraysDispersos.html](ejemplos/52ArraysDispersos.html) | html | 1650 |
 | [53FuncionesArgumentos.html](ejemplos/53FuncionesArgumentos.html) | html | 784 |
 | [54MapasGoogleDinamicos.css](ejemplos/54MapasGoogleDinamicos.css) | css | 95 |
-| [54MapasGoogleDinamicos.html](ejemplos/54MapasGoogleDinamicos.html) | html | 992 |
+| [54MapasGoogleDinamicos.html](ejemplos/54MapasGoogleDinamicos.html) | html | 975 |
 | [55MarcadoresEnMapasGoogleDinamicos.css](ejemplos/55MarcadoresEnMapasGoogleDinamicos.css) | css | 95 |
-| [55MarcadoresEnMapasGoogleDinamicos.html](ejemplos/55MarcadoresEnMapasGoogleDinamicos.html) | html | 1640 |
+| [55MarcadoresEnMapasGoogleDinamicos.html](ejemplos/55MarcadoresEnMapasGoogleDinamicos.html) | html | 1623 |
 | [56EditarMarcadoresEnMapasGoogleDinamicos.css](ejemplos/56EditarMarcadoresEnMapasGoogleDinamicos.css) | css | 95 |
-| [56EditarMarcadoresEnMapasGoogleDinamicos.html](ejemplos/56EditarMarcadoresEnMapasGoogleDinamicos.html) | html | 2968 |
-| [57MapasMetereologicosGoogle.html](ejemplos/57MapasMetereologicosGoogle.html) | html | 5071 |
+| [56EditarMarcadoresEnMapasGoogleDinamicos.html](ejemplos/56EditarMarcadoresEnMapasGoogleDinamicos.html) | html | 2951 |
+| [57MapasMetereologicosGoogle.html](ejemplos/57MapasMetereologicosGoogle.html) | html | 5044 |
 | [58Reloj.html](ejemplos/58Reloj.html) | html | 2029 |
 | [59ArrayPrototype.html](ejemplos/59ArrayPrototype.html) | html | 3037 |
 | [60InformacionNavegador.html](ejemplos/60InformacionNavegador.html) | html | 1591 |
@@ -137,11 +137,11 @@ Los HTML `500-suma.html` y `501-factorial.html` también figuran aquí, pero en 
 | [82-jQuery-DOM-add-elementos.html](ejemplos/82-jQuery-DOM-add-elementos.html) | html | 3186 |
 | [83-jQuery-recorrer-DOM.html](ejemplos/83-jQuery-recorrer-DOM.html) | html | 1256 |
 | [84-jQuery-clase-Bombilla.html](ejemplos/84-jQuery-clase-Bombilla.html) | html | 1169 |
-| [85-jQuery-JSON-meteo.html](ejemplos/85-jQuery-JSON-meteo.html) | html | 4640 |
+| [85-jQuery-JSON-meteo.html](ejemplos/85-jQuery-JSON-meteo.html) | html | 4630 |
 | [86-jQuery-JSON-meteo.html](ejemplos/86-jQuery-JSON-meteo.html) | html | 638 |
-| [86-jQuery-JSON-meteo.js](ejemplos/86-jQuery-JSON-meteo.js) | js | 5488 |
+| [86-jQuery-JSON-meteo.js](ejemplos/86-jQuery-JSON-meteo.js) | js | 5478 |
 | [87-jQuery-AJAX-XML-meteo.html](ejemplos/87-jQuery-AJAX-XML-meteo.html) | html | 661 |
-| [87-jQuery-AJAX-XML-meteo.js](ejemplos/87-jQuery-AJAX-XML-meteo.js) | js | 7923 |
+| [87-jQuery-AJAX-XML-meteo.js](ejemplos/87-jQuery-AJAX-XML-meteo.js) | js | 7913 |
 | [88-jQuery-JSON-Oviedo.html](ejemplos/88-jQuery-JSON-Oviedo.html) | html | 1826 |
 | [89-EC6-Ejemplo-clase-Contador.html](ejemplos/89-EC6-Ejemplo-clase-Contador.html) | html | 2689 |
 | [90-jQuery-AJAX-XML-Oviedo.css](ejemplos/90-jQuery-AJAX-XML-Oviedo.css) | css | 371 |
@@ -174,12 +174,12 @@ Los HTML `500-suma.html` y `501-factorial.html` también figuran aquí, pero en 
 | [105-ClaseGeolocalizacionManejoErrores.js](ejemplos/105-ClaseGeolocalizacionManejoErrores.js) | js | 2420 |
 | [106-ClaseMapaEstaticoGoogle.css](ejemplos/106-ClaseMapaEstaticoGoogle.css) | css | 338 |
 | [106-ClaseMapaEstaticoGoogle.html](ejemplos/106-ClaseMapaEstaticoGoogle.html) | html | 646 |
-| [106-ClaseMapaEstaticoGoogle.js](ejemplos/106-ClaseMapaEstaticoGoogle.js) | js | 3621 |
+| [106-ClaseMapaEstaticoGoogle.js](ejemplos/106-ClaseMapaEstaticoGoogle.js) | js | 3604 |
 | [107-objetoMapaDinamicoGoogle.css](ejemplos/107-objetoMapaDinamicoGoogle.css) | css | 329 |
-| [107-objetoMapaDinamicoGoogle.html](ejemplos/107-objetoMapaDinamicoGoogle.html) | html | 801 |
+| [107-objetoMapaDinamicoGoogle.html](ejemplos/107-objetoMapaDinamicoGoogle.html) | html | 784 |
 | [107-objetoMapaDinamicoGoogle.js](ejemplos/107-objetoMapaDinamicoGoogle.js) | js | 472 |
 | [108-GeolocalizacionMapaDinamicoGoogle.css](ejemplos/108-GeolocalizacionMapaDinamicoGoogle.css) | css | 344 |
-| [108-GeolocalizacionMapaDinamicoGoogle.html](ejemplos/108-GeolocalizacionMapaDinamicoGoogle.html) | html | 874 |
+| [108-GeolocalizacionMapaDinamicoGoogle.html](ejemplos/108-GeolocalizacionMapaDinamicoGoogle.html) | html | 857 |
 | [108-GeolocalizacionMapaDinamicoGoogle.js](ejemplos/108-GeolocalizacionMapaDinamicoGoogle.js) | js | 1615 |
 | [109-Number.css](ejemplos/109-Number.css) | css | 356 |
 | [109-Number.html](ejemplos/109-Number.html) | html | 591 |
@@ -211,7 +211,7 @@ Los HTML `500-suma.html` y `501-factorial.html` también figuran aquí, pero en 
 | [118-evento-menu.css](ejemplos/118-evento-menu.css) | css | 370 |
 | [118-evento-menu.html](ejemplos/118-evento-menu.html) | html | 622 |
 | [118-evento-menu.js](ejemplos/118-evento-menu.js) | js | 346 |
-| [119-Google-maps-polilinea.html](ejemplos/119-Google-maps-polilinea.html) | html | 1378 |
+| [119-Google-maps-polilinea.html](ejemplos/119-Google-maps-polilinea.html) | html | 1361 |
 | [120-atributos-privados.html](ejemplos/120-atributos-privados.html) | html | 2202 |
 | [121-Promesas-xml.css](ejemplos/121-Promesas-xml.css) | css | 1008 |
 | [121-Promesas-xml.html](ejemplos/121-Promesas-xml.html) | html | 804 |
@@ -223,7 +223,7 @@ Los HTML `500-suma.html` y `501-factorial.html` también figuran aquí, pero en 
 | [124-jQuery-Clase-BombillaControl.html](ejemplos/124-jQuery-Clase-BombillaControl.html) | html | 501 |
 | [124-jQuery-Clase-BombillaControl.js](ejemplos/124-jQuery-Clase-BombillaControl.js) | js | 709 |
 | [125-API-File-cargadorSVG.html](ejemplos/125-API-File-cargadorSVG.html) | html | 1871 |
-| [126-fetch-clase-climaAPI.html](ejemplos/126-fetch-clase-climaAPI.html) | html | 2050 |
+| [126-fetch-clase-climaAPI.html](ejemplos/126-fetch-clase-climaAPI.html) | html | 2040 |
 | [500-suma.html](ejemplos/500-suma.html) | html | 2129 |
 | [500-suma.js](ejemplos/500-suma.js) | js | 1746 |
 | [500-suma.wasm](ejemplos/500-suma.wasm) | wasm | 42 |
