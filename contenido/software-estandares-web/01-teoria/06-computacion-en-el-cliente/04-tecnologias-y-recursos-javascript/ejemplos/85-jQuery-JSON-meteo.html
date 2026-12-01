@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+  <title>jQuery-JSON-meteo</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+  <script> 
+    //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+	//Versión 1.1 23/10/2021 Revisión HTML y CSS
+	//Versión 1.2 07/11/2021 jQuery 3.6.1
+    //Versión 1.3 01/11/2025 Usa hhtps
+    var meteo = new Object();
+    meteo.apikey = "TU_API_KEY_OPENWEATHER";
+    meteo.ciudad = "Oviedo";
+    meteo.unidades = "&units=metric";
+    meteo.idioma = "&lang=es";
+    meteo.url = "https://api.openweathermap.org/data/2.5/weather?q=" + meteo.ciudad + meteo.unidades + meteo.idioma + "&APPID=" + meteo.apikey;
+    meteo.error = "<h2>¡problemas! No puedo obtener información de <a href='https://openweathermap.org'>OpenWeatherMap</a></h2>";
+    meteo.cargarDatos = function(){
+        $.ajax({
+            dataType: "json",
+            url: meteo.url,
+            method: 'GET',
+            success: function(data){
+                meteo.datos = data;
+                meteo.verJSON();
+                meteo.verDatos();            
+            },
+            error:function(){
+                document.write(meteo.error);    
+            }
+        });
+    }
+    meteo.verJSON = function(){
+        document.write("<h1>Datos en JSON desde <a href='https://openweathermap.org'>OpenWeatherMap</a></h1>");
+        document.write("<h2>JSON</h2>")
+        var str = JSON.stringify(meteo.datos, null, 2);
+        document.write("<pre>" + str + "</pre>");
+    }
+    meteo.verDatos = function(){
+        
+        document.write("<h2>Datos</h2>")
+        document.write("<p>Ciudad: " + meteo.datos.name + "</p>");
+        document.write("<p>País: " + meteo.datos.sys.country + "</p>");
+        document.write("<p>Latitud: " + meteo.datos.coord.lat + " grados</p>");
+        document.write("<p>Longitud: " + meteo.datos.coord.lon + " grados</p>");
+        document.write("<p>Temperatura: " + meteo.datos.main.temp + " grados Celsius</p>");
+        document.write("<p>Temperatura máxima: " + meteo.datos.main.temp_max + " grados Celsius</p>");
+        document.write("<p>Temperatura mínima: " + meteo.datos.main.temp_min + " grados Celsius</p>");
+        document.write("<p>Presión: " + meteo.datos.main.pressure + " milímetros</p>");
+        document.write("<p>Humedad: " + meteo.datos.main.humidity + "%</p>"); 
+        document.write("<p>Amanece a las: " + new Date(meteo.datos.sys.sunrise *1000).toLocaleTimeString() + "</p>"); 
+        document.write("<p>Oscurece a las: " + new Date(meteo.datos.sys.sunset *1000).toLocaleTimeString() + "</p>"); 
+        document.write("<p>Dirección del viento: " + meteo.datos.wind.deg + "  grados</p>");
+        document.write("<p>Velocidad del viento: " + meteo.datos.wind.speed + " metros/segundo</p>");
+        document.write("<p>Hora de la medida: " + new Date(meteo.datos.dt *1000).toLocaleTimeString() + "</p>");
+        document.write("<p>Fecha de la medida: " + new Date(meteo.datos.dt *1000).toLocaleDateString() + "</p>");
+        document.write("<p>Descripción: " + meteo.datos.weather[0].description + "</p>");
+        document.write("<p>Visibilidad: " + meteo.datos.visibility + " metros</p>");
+        document.write("<p>Nubosidad: " + meteo.datos.clouds.all + " %</p>");
+    };
+    /* Ejemplo de JSON recibido de http://openweathermap.org
+    {
+      "coord": {
+        "lon": -5.84,
+        "lat": 43.36
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "cielo claro",
+          "icon": "01n"
+        }
+      ],
+      "base": "stations",
+      "main": {
+        "temp": 8,
+        "pressure": 1020,
+        "humidity": 87,
+        "temp_min": 8,
+        "temp_max": 8
+      },
+      "visibility": 10000,
+      "wind": {
+        "speed": 5.1,
+        "deg": 240
+      },
+      "clouds": {
+        "all": 0
+      },
+      "dt": 1510808400,
+      "sys": {
+        "type": 1,
+        "id": 5466,
+        "message": 0.0393,
+        "country": "ES",
+        "sunrise": 1510816698,
+        "sunset": 1510851457
+      },
+      "id": 3114711,
+      "name": "Oviedo",
+      "cod": 200
+    }
+    */
+  </script>
+</head>
+<body>
+  <h1>jQuery: Ejemplo de carga de datos JSON de una estación meteorológica de Oviedo usando <a href="http://openweathermap.org/">OpenWeatherMap</a></h1>   
+  <button id = "cargarJSON" onclick = "meteo.cargarDatos()">Obtener JSON</button> 
+  <footer>
+    <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* 115-Saludo-OO.css */
+/* Versión 1.0. 07/11/2023. Juan Manuel Cueva Lovelle. Universidad de Oviedo */
+/* Especificidad 001*/
+body{
+    background-color:white;
+    color:black;
+}
+/* Especificidad 001*/
+h1{
+    color:red;
+}
+/* Especificidad 001*/
+h2{
+    color:blue;
+}
+/* Especificidad 001*/
+p{
+    color:green;
+}
+/* Especificidad 001*/
+li{
+    color:gray;
+}

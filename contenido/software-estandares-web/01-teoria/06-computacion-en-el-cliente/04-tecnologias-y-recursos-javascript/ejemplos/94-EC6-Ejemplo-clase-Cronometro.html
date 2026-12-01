@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clase Cronómetro</title>
+</head>
+<body>
+    <h1>ECMAScript 6.0: Ejemplo de una clase Cronómetro y uso de bind</h1>
+    <h2 id="pantalla">Pantalla del cronómetro</h2>
+    
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class Cronómetro { 
+            constructor (nombre){ 
+                this.nombre = nombre;
+                this.decimas = 0;
+                this.segundos = 0;
+                this.minutos = 0;
+                this.horas = 0;
+                this.stop = true;
+                this.mostrar();
+            }
+            reset(){
+                this.stop = true;
+                this.decimas = 0;
+                this.segundos = 0;
+                this.minutos = 0;
+                this.horas = 0;
+                this.mostrar();
+                window.clearTimeout(this.timeoutID);
+            }
+            parar(){
+                this.stop = true;
+                this.mostrar();
+            }
+            mostrar(){
+                if (this.horas    < 10) var stringHoras    = "0" + this.horas;
+                    else stringHoras = this.horas;
+                if (this.minutos  < 10) var stringMinutos  = "0" + this.minutos;
+                    else stringMinutos = this.minutos;
+                if (this.segundos < 10) var stringSegundos = "0" + this.segundos;
+                    else stringSegundos = this.segundos;
+                var stringCronometro = this.nombre + " : " 
+                                        + stringHoras + " : " 
+                                        + stringMinutos + " : " 
+                                        + stringSegundos + " : " 
+                                        + this.decimas; 
+                document.getElementById("pantalla").innerHTML = stringCronometro;
+            }
+            arrancar(){
+                this.stop = false ;
+                this.mostrar();
+                this.reloj();
+            }
+            reloj(){ 
+                if(this.stop == false) {  
+                    this.decimas++;  
+                    if(this.decimas > 9) {  
+                        this.decimas = 0;  
+                        this.segundos++;  
+                        }  
+                    if(this.segundos > 59) {  
+                        this.segundos = 0;  
+                        this.minutos++;  
+                        }  
+                    if(this.minutos > 59) {  
+                        this.minutos = 0;  
+                        this.horas++;  
+                        }  
+                }
+                this.mostrar();
+                //bind() permite acceder a this de los objetos de la clase Cronómetro
+                //Si no se usase bind() this es el objeto window
+                this.timeoutID = window.setTimeout(this.reloj.bind(this),100);
+            }
+        }
+        var cronómetro = new Cronómetro("Cronómetro");
+    </script>
+
+    <main>
+        <button onclick="cronómetro.arrancar()">Arrancar</button>
+        <button onclick="cronómetro.parar()">Parar</button>
+        <button onclick="cronómetro.reset()">Reset</button>
+        <p>Elige la acción sobre el cronómetro</p>
+    </main>
+
+    
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

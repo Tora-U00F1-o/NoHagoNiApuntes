@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Clasificación Hidrológica Anual </title>
+
+<!-- Plotly -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<!--HOJA DE ESTILO estilo.css INCRUSTADA PARA TENER UN SÓLO ARCHIVO-->
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    background-color: #e9fbe9; /* verde muy claro */
+    color: #000;
+}
+
+fieldset {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border: 0.1rem solid #666;
+    border-radius: 0.5rem;
+    background: rgba(255,255,255,0.6); /*color heredado */
+}
+
+legend{
+    font-size: 1.3rem;   
+    padding: 0.5rem;
+}
+
+label {
+    display: inline-block;
+    width: 12rem; /* relativo */
+    font-size: 1rem;
+}
+
+input {
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 1rem;
+}
+
+button {
+    margin: 0.3rem 0;
+    padding: 0.4rem 0.8rem;
+    font-size: 1rem;
+    border-radius: 0.4rem;
+    border: 0.1rem solid #444;
+    background: #d6ffd6; /* color heredado*/
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c0f5c0; /* color heredado*/
+}
+
+/* sección de log */
+body>section:first-of-type ul{
+    white-space: pre-wrap;
+    background: #f0f0f0; /*color heredado*/
+    padding: 1rem;
+    height: 15rem; /* relativo */
+    overflow-y: auto;
+    border: 0.1rem solid #aaa;
+    border-radius: 0.4rem;
+    list-style-type: none;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 1rem;
+    width: 100%;
+    background-color:#fff; /*color heredado */
+}
+th {
+    background: #d0ffd0; /*color heredado */
+}
+th, td {
+    border: 0.1rem solid #999;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+}
+footer{
+    margin-top: 2em;
+    border-top:0.1rem solid #000;
+}
+
+</style>
+
+</head>
+<body>
+    <h1>Clasificación Hidrológica Anual</h1>
+    <form> 
+        <fieldset>
+            <legend>Parámetros</legend>
+            <p> <label for="lugar">Lugar:</label> <input id="lugar" name="lugar" type="text" value="Pozo Barredo"> </p>
+            <p> <label for="lat">Latitud:</label> <input id="lat" name="lat" type="number" step="any" value="43.24278"> </p>
+            <p><label for="lon">Longitud:</label> <input id="lon" name="lon" type="number" step="any" value="-5.77472"> </p>
+            <p><label for="start">Año inicial:</label> <input id="start" name="start" type="number" value="1990"> </p>
+            <p><label for="end">Año final:</label> <input id="end" name="end" type="number" value="2025"> </p>
+            <button id="btnCargar" type="button">Descargar y clasificar</button>
+        </fieldset>
+        <fieldset>
+            <legend>Acciones</legend>
+            <button id="btnTabla" type="button">Mostrar tabla completa</button>
+            <button id="btnGrafSerie" type="button">Gráfico serie anual</button>
+            <button id="btnGrafPDF" type="button">Gráfico PDF normal + histograma</button>
+            <button id="btnGrafCDF" type="button">Gráfico CDF normal</button>
+            <button id="btnInformeTXT" type="button">Descargar informe TXT</button>
+            <button id="btnWaterMLAnual" type="button">Descargar WaterML anual</button>
+            <button id="btnWaterMLDiario" type="button">Descargar WaterML diario</button>
+        </fieldset>
+    </form>
+
+    <section>
+        <h2>Log</h2>
+        <ul id="log"></ul>
+    </section>
+
+    <section>
+        <h2>Tabla</h2>
+        <table id="tabla">  </table>
+    </section>
+    <section>
+        <h2>Gráfico</h2>
+        <div id="grafico"></div>
+    </section>
+
+    <footer>
+        <address>
+            <p>Versión 1.5 </p>
+            <p>Juan Manuel Cueva Lovelle, B. Cristina Pelayo García-Bustelo, Pablo Cienfuegos Suárez</p>
+            <p>Universidad de Oviedo</p>
+        </address>
+
+        <script>
+            const dia = document.lastModified.substring(3, 5);
+            const mes = document.lastModified.substring(0, 2);
+            const any = document.lastModified.substring(6, 10);
+            const hora = document.lastModified.substring(11, 13);
+            const minuto = document.lastModified.substring(14, 16);
+            const segundo = document.lastModified.substring(17, 19);
+
+            const mensaje = `Última modificación. Fecha: ${dia} / ${mes} / ${any} Hora: ${hora} : ${minuto} : ${segundo}`;
+
+            const nodo = document.createElement("p");
+            nodo.textContent = mensaje;
+            document.body.appendChild(nodo);
+        </script>
+
+
+    </footer>
+
+    <!--SECCIÓN DE SCRIPTs INCRUSTADA PARA TENER UN SÓLO ARCHIVO-->
+    <script>
+        // ====================== UTILIDADES BÁSICAS ======================
+
+        function log(msg) {
+            const log = document.getElementById("log");
+            const li = document.createElement("li");
+            li.textContent = msg;
+            log.appendChild(li);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        
+        function descargarArchivo(nombre, contenido, tipo = "text/plain") {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = nombre;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ====================== CLASIFICADOR HIDROLÓGICO ======================
+        class ClasificadorHidrologicoAnual {
+
+            constructor(lugar, lat, lon, startYear, endYear, timezone = "Europe/Madrid") {
+                this.lugar = lugar;
+                this.lat = lat;
+                this.lon = lon;
+                this.startYear = startYear;
+                this.endYear = endYear;
+                this.timezone = timezone;
+
+                this.altitud = null;
+                this.dfDiario = []; // {fecha:Date, precip:Number}
+                this.dfAnual = [];  // {anio, periodo, precip, indice, clasePercentil, claseNorm}
+            }
+
+            // --------- ALTITUD ----------
+            async obtenerAltitud() {
+                const url = "https://api.open-meteo.com/v1/elevation";
+                const params = new URLSearchParams({
+                    latitude: this.lat,
+                    longitude: this.lon
+                });
+                const resp = await fetch(`${url}?${params}`);
+                if (!resp.ok) throw new Error("Error al obtener altitud");
+                const data = await resp.json();
+                this.altitud = data.elevation[0];
+                return this.altitud;
+            }
+
+            // --------- DESCARGA DIARIA ----------
+            async descargarPrecipitacionDiaria() {
+                const url = "https://archive-api.open-meteo.com/v1/archive";
+                const params = new URLSearchParams({
+                    latitude: this.lat,
+                    longitude: this.lon,
+                    start_date: `${this.startYear - 1}-10-01`,
+                    end_date: `${this.endYear}-09-30`,
+                    daily: "precipitation_sum",
+                    timezone: this.timezone
+                });
+
+                const resp = await fetch(`${url}?${params}`);
+                if (!resp.ok) throw new Error("Error al descargar precipitación diaria");
+                const data = await resp.json();
+
+                this.dfDiario = data.daily.time.map((t, i) => ({
+                    fecha: new Date(t),
+                    precip: data.daily.precipitation_sum[i]
+                }));
+                return this.dfDiario;
+            }
+
+            // --------- AÑO HIDROLÓGICO ----------
+            static anioHidrologico(fecha) {
+                const mes = fecha.getMonth() + 1;
+                const anio = fecha.getFullYear();
+                return mes >= 10 ? anio + 1 : anio;
+            }
+
+            static etiquetaHidrologica(anioHidrologico) {
+                return `${anioHidrologico - 1}/${anioHidrologico}`;
+            }
+
+            // --------- CÁLCULO ANUAL ----------
+            calcularPrecipitacionAnual() {
+                const mapa = {};
+                for (const d of this.dfDiario) {
+                    const ah = ClasificadorHidrologicoAnual.anioHidrologico(d.fecha);
+                    if (!mapa[ah]) mapa[ah] = 0;
+                    mapa[ah] += d.precip;
+                }
+
+                this.dfAnual = Object.entries(mapa)
+                    .map(([anio, precip]) => ({
+                        anio: Number(anio),
+                        precip
+                    }))
+                    .filter(d => d.anio >= this.startYear && d.anio <= this.endYear)
+                    .sort((a, b) => a.anio - b.anio)
+                    .map(d => ({
+                        ...d,
+                        periodo: ClasificadorHidrologicoAnual.etiquetaHidrologica(d.anio)
+                    }));
+
+                return this.dfAnual;
+            }
+
+            // --------- CLASIFICACIÓN POR PERCENTILES ----------
+            clasificarPercentiles() {
+                const vals = this.dfAnual.map(d => d.precip).slice().sort((a, b) => a - b);
+
+                const perc = q => {
+                    if (vals.length === 1) return vals[0];
+                    const pos = (vals.length - 1) * q;
+                    const base = Math.floor(pos);
+                    const rest = pos - base;
+                    const v1 = vals[base];
+                    const v2 = vals[base + 1] ?? v1;
+                    return v1 + rest * (v2 - v1);
+                };
+
+                const p10 = perc(0.10);
+                const p25 = perc(0.25);
+                const p75 = perc(0.75);
+                const p90 = perc(0.90);
+
+                for (const d of this.dfAnual) {
+                    const x = d.precip;
+                    if (x < p10) d.clasePercentil = "Muy seco";
+                    else if (x < p25) d.clasePercentil = "Seco";
+                    else if (x < p75) d.clasePercentil = "Normal";
+                    else if (x < p90) d.clasePercentil = "Húmedo";
+                    else d.clasePercentil = "Muy húmedo";
+                }
+
+                this.p10 = p10;
+                this.p25 = p25;
+                this.p75 = p75;
+                this.p90 = p90;
+
+                return this.dfAnual;
+            }
+
+            // --------- CLASIFICACIÓN NORMALIZADA (z-score) ----------
+            clasificarNormalizado() {
+                const vals = this.dfAnual.map(d => d.precip);
+                const media = vals.reduce((a, b) => a + b, 0) / vals.length;
+                const varianza = vals.reduce((a, b) => a + (b - media) ** 2, 0) / (vals.length - 1 || 1);
+                const std = Math.sqrt(varianza);
+
+                for (const d of this.dfAnual) {
+                    const z = (d.precip - media) / (std || 1e-9);
+                    d.indice = z;
+                    if (z <= -1.5) d.claseNorm = "Muy seco";
+                    else if (z <= -0.5) d.claseNorm = "Seco";
+                    else if (z <= 0.5) d.claseNorm = "Normal";
+                    else if (z <= 1.5) d.claseNorm = "Húmedo";
+                    else d.claseNorm = "Muy húmedo";
+                }
+
+                this.media = media;
+                this.std = std;
+
+                return this.dfAnual;
+            }
+
+            // ================== GRÁFICAS ==================
+
+            // Serie anual
+            plotSerieAnual() {
+                const x = this.dfAnual.map(d => d.periodo);
+                const y = this.dfAnual.map(d => d.precip);
+
+                Plotly.newPlot("grafico", [{
+                    x, y,
+                    type: "bar",
+                    marker: { color: "steelblue" },
+                    name: "Precipitación anual"
+                }], {
+                    title: `Precipitación anual (${this.lugar})`,
+                    xaxis: { title: "Año hidrológico" },
+                    yaxis: { title: "Precipitación (mm)" }
+                });
+            }
+
+            // PDF normal + histograma + puntos
+            plotDistribucionNormal() {
+                const zVals = this.dfAnual.map(d => d.indice);
+                const clases = ["Muy seco", "Seco", "Normal", "Húmedo", "Muy húmedo"];
+                const colores = {
+                    "Muy seco": "firebrick",
+                    "Seco": "orange",
+                    "Normal": "green",
+                    "Húmedo": "lightskyblue",
+                    "Muy húmedo": "royalblue"
+                };
+
+                const x = [];
+                const y = [];
+                for (let i = 0; i < 1000; i++) {
+                    const v = -4 + 8 * i / 999;
+                    x.push(v);
+                    y.push(1 / Math.sqrt(2 * Math.PI) * Math.exp(-0.5 * v * v));
+                }
+
+                const histTrace = {
+                    x: zVals,
+                    type: "histogram",
+                    histnorm: "probability density",
+                    opacity: 0.35,
+                    marker: { color: "gray", line: { color: "black", width: 1 } },
+                    name: "Frecuencia observada",
+                    nbinsx: 10
+                };
+
+                const pdfTrace = {
+                    x, y,
+                    type: "scatter",
+                    mode: "lines",
+                    line: { color: "black", width: 2 },
+                    name: "PDF normal"
+                };
+
+                const fillTraces = [];
+                const bandas = [
+                    { cond: v => v <= -1.5, color: "firebrick", name: "Muy seco" },
+                    { cond: v => v > -1.5 && v <= -0.5, color: "orange", name: "Seco" },
+                    { cond: v => v > -0.5 && v <= 0.5, color: "green", name: "Normal" },
+                    { cond: v => v > 0.5 && v <= 1.5, color: "lightskyblue", name: "Húmedo" },
+                    { cond: v => v > 1.5, color: "royalblue", name: "Muy húmedo" }
+                ];
+                for (const b of bandas) {
+                    const xb = [], yb = [];
+                    for (let i = 0; i < x.length; i++) {
+                        if (b.cond(x[i])) {
+                            xb.push(x[i]);
+                            yb.push(y[i]);
+                        }
+                    }
+                    fillTraces.push({
+                        x: xb,
+                        y: yb,
+                        type: "scatter",
+                        mode: "lines",
+                        line: { width: 0 },
+                        fill: "tozeroy",
+                        fillcolor: b.color,
+                        opacity: 0.25,
+                        name: b.name,
+                        showlegend: false
+                    });
+                }
+
+                const puntosTraces = [];
+                for (const c of clases) {
+                    const xs = [];
+                    const ys = [];
+                    for (const d of this.dfAnual) {
+                        if (d.claseNorm === c) {
+                            xs.push(d.indice);
+                            ys.push(0.01);
+                        }
+                    }
+                    if (xs.length) {
+                        puntosTraces.push({
+                            x: xs,
+                            y: ys,
+                            mode: "markers",
+                            type: "scatter",
+                            marker: { color: colores[c], size: 8, line: { color: "black", width: 1 } },
+                            name: c
+                        });
+                    }
+                }
+
+                Plotly.newPlot("grafico",
+                    [histTrace, ...fillTraces, pdfTrace, ...puntosTraces],
+                    {
+                        title: "Distribución normal + frecuencia observada",
+                        xaxis: { title: "Índice normalizado (z)", range: [-4, 4] },
+                        yaxis: { title: "Densidad de probabilidad" },
+                        barmode: "overlay"
+                    }
+                );
+            }
+
+            // CDF normal + bandas + puntos
+            plotCDF() {
+                const clases = ["Muy seco", "Seco", "Normal", "Húmedo", "Muy húmedo"];
+                const colores = {
+                    "Muy seco": "firebrick",
+                    "Seco": "orange",
+                    "Normal": "green",
+                    "Húmedo": "lightskyblue",
+                    "Muy húmedo": "royalblue"
+                };
+
+                const x = [];
+                const cdf = [];
+                for (let i = 0; i < 1000; i++) {
+                    const v = -4 + 8 * i / 999;
+                    x.push(v);
+                    cdf.push(0.5 * (1 + erf(v / Math.sqrt(2))));
+                }
+
+                const bandas = [
+                    { cond: v => v <= -1.5, color: "firebrick", name: "Muy seco" },
+                    { cond: v => v > -1.5 && v <= -0.5, color: "orange", name: "Seco" },
+                    { cond: v => v > -0.5 && v <= 0.5, color: "green", name: "Normal" },
+                    { cond: v => v > 0.5 && v <= 1.5, color: "lightskyblue", name: "Húmedo" },
+                    { cond: v => v > 1.5, color: "royalblue", name: "Muy húmedo" }
+                ];
+
+                const fillTraces = [];
+                for (const b of bandas) {
+                    const xb = [], yb = [];
+                    for (let i = 0; i < x.length; i++) {
+                        if (b.cond(x[i])) {
+                            xb.push(x[i]);
+                            yb.push(cdf[i]);
+                        }
+                    }
+                    fillTraces.push({
+                        x: xb,
+                        y: yb,
+                        type: "scatter",
+                        mode: "lines",
+                        line: { width: 0 },
+                        fill: "tozeroy",
+                        fillcolor: b.color,
+                        opacity: 0.3,
+                        name: b.name,
+                        showlegend: false
+                    });
+                }
+
+                const cdfTrace = {
+                    x, y: cdf,
+                    type: "scatter",
+                    mode: "lines",
+                    line: { color: "black", width: 2 },
+                    name: "CDF normal"
+                };
+
+                const vlines = [-1.5, -0.5, 0.5, 1.5].map(z => ({
+                    x: [z, z],
+                    y: [0, 1],
+                    mode: "lines",
+                    line: { color: "gray", dash: "dash", width: 1 },
+                    showlegend: false,
+                    type: "scatter"
+                }));
+
+                const puntosTraces = [];
+                for (const c of clases) {
+                    const xs = [];
+                    const ys = [];
+                    for (const d of this.dfAnual) {
+                        if (d.claseNorm === c) {
+                            const z = d.indice;
+                            const yv = 0.5 * (1 + erf(z / Math.sqrt(2)));
+                            xs.push(z);
+                            ys.push(yv);
+                        }
+                    }
+                    if (xs.length) {
+                        puntosTraces.push({
+                            x: xs,
+                            y: ys,
+                            mode: "markers",
+                            type: "scatter",
+                            marker: { color: colores[c], size: 8, line: { color: "black", width: 1 } },
+                            name: c
+                        });
+                    }
+                }
+
+                Plotly.newPlot("grafico",
+                    [...fillTraces, cdfTrace, ...vlines, ...puntosTraces],
+                    {
+                        title: "Función de distribución acumulada (CDF) de años hidrológicos",
+                        xaxis: { title: "Índice normalizado (z)", range: [-4, 4] },
+                        yaxis: { title: "Probabilidad acumulada", range: [0, 1.05] }
+                    }
+                );
+            }
+
+            // ================== INFORME TXT ==================
+            generarInformeTXT() {
+                const df = this.dfAnual;
+                const discrepancias = df.filter(d => d.clasePercentil !== d.claseNorm);
+
+                const media = this.media;
+                const std = this.std;
+
+                let txt = "";
+                txt += "CLASIFICACIÓN DE AÑOS HIDROLÓGICOS\n";
+                txt += "==============================================================\n\n";
+                txt += `Lugar    = ${this.lugar}\n`;
+                txt += `Latitud  = ${this.lat} grados\n`;
+                txt += `Longitud = ${this.lon} grados\n`;
+                txt += `Altitud  = ${this.altitud ?? "N/D"} m.\n\n`;
+
+                txt += "Periodo considerado:\n";
+                txt += `  Desde: ${df[0].periodo}\n`;
+                txt += `  Hasta: ${df[df.length - 1].periodo}\n\n`;
+
+                txt += `Precipitación media anual  = ${media.toFixed(2)} mm.\n`;
+                txt += `Desv. típica Precip. anual = ${std.toFixed(2)} mm.\n\n`;
+
+                txt += "Criterios de clasificación:\n";
+                txt += "  - Percentiles: P10, P25, P75, P90\n";
+                txt += "  - Índice normalizado (z-score anual)\n\n";
+
+                txt += "CLASIFICACIÓN COMPLETA POR AÑO HIDROLÓGICO\n";
+                txt += "--------------------------------------------------------------\n";
+                let cab = "";
+                cab += `${"Periodo".padEnd(12)}`;
+                cab += `${"Precip (mm)".padStart(12)}`;
+                cab += `${"Percentiles".padStart(18)}`;
+                cab += `${"Normalizado".padStart(18)}\n`;
+                txt += cab;
+                txt += "-".repeat(cab.length) + "\n";
+
+                for (const d of df) {
+                    txt += `${d.periodo.padEnd(12)}`;
+                    txt += `${d.precip.toFixed(1).padStart(12)}`;
+                    txt += `${d.clasePercentil.padStart(18)}`;
+                    txt += `${d.claseNorm.padStart(18)}\n`;
+                }
+
+                txt += "\nDISCREPANCIAS ENTRE MÉTODOS\n";
+                txt += "--------------------------------------------------------------\n";
+                if (!discrepancias.length) {
+                    txt += "No se detectan discrepancias entre los métodos.\n";
+                } else {
+                    for (const d of discrepancias) {
+                        txt += `${d.periodo}: Percentiles = ${d.clasePercentil.padEnd(12)} | Normalizado = ${d.claseNorm}\n`;
+                    }
+                }
+
+                txt += "\nRESUMEN\n";
+                txt += "--------------------------------------------------------------\n";
+                txt += `Número total de años analizados: ${df.length}\n`;
+                txt += `Años con discrepancia: ${discrepancias.length}\n`;
+
+                return txt;
+            }
+
+            // ================== WATERML ANUAL ==================
+            generarWaterMLAnual() {
+                const df = this.dfAnual;
+                const NS_WML = "http://www.opengis.net/waterml/2.0";
+                const NS_GML = "http://www.opengis.net/gml/3.2";
+
+                let xml = "";
+                xml += `<?xml version="1.0" encoding="UTF-8"?>\n`;
+                xml += `<wml2:Collection xmlns:wml2="${NS_WML}" xmlns:gml="${NS_GML}">\n`;
+                xml += `  <gml:description>Serie anual de precipitación clasificada para ${this.lugar}</gml:description>\n`;
+                xml += `  <wml2:observationMember>\n`;
+                xml += `    <wml2:MeasurementTimeseries>\n`;
+
+                for (const d of df) {
+                    const anio = d.anio;
+                    const inicio = `${anio - 1}-10-01`;
+                    const fin = `${anio}-09-30`;
+                    xml += `      <wml2:point>\n`;
+                    xml += `        <wml2:MeasurementTVP>\n`;
+                    xml += `          <wml2:time>${fin}</wml2:time>\n`;
+                    xml += `          <wml2:value>${d.precip.toFixed(1)}</wml2:value>\n`;
+                    xml += `          <wml2:metadata>`;
+                    xml += `Inicio=${inicio}; Fin=${fin}; Percentiles=${d.clasePercentil}; Normalizado=${d.claseNorm}`;
+                    xml += `</wml2:metadata>\n`;
+                    xml += `        </wml2:MeasurementTVP>\n`;
+                    xml += `      </wml2:point>\n`;
+                }
+
+                xml += `    </wml2:MeasurementTimeseries>\n`;
+                xml += `  </wml2:observationMember>\n`;
+                xml += `</wml2:Collection>\n`;
+
+                return xml;
+            }
+
+            // ================== WATERML DIARIO ==================
+            generarWaterMLDiario() {
+                const df = this.dfDiario;
+                const NS_WML = "http://www.opengis.net/waterml/2.0";
+                const NS_GML = "http://www.opengis.net/gml/3.2";
+                const NS_XSI = "http://www.w3.org/2001/XMLSchema-instance";
+
+                let xml = "";
+                xml += `<?xml version="1.0" encoding="UTF-8"?>\n`;
+                xml += `<wml2:Collection xmlns:wml2="${NS_WML}" xmlns:gml="${NS_GML}" xmlns:xsi="${NS_XSI}" `;
+                xml += `xsi:schemaLocation="${NS_WML} http://schemas.opengis.net/waterml/2.0/waterml2.xsd">\n`;
+                xml += `  <gml:description>Serie diaria de precipitación para ${this.lugar}</gml:description>\n`;
+                xml += `  <wml2:observationMember>\n`;
+                xml += `    <wml2:MeasurementTimeseries>\n`;
+
+                for (const d of df) {
+                    const fechaStr = d.fecha.toISOString().slice(0, 10);
+                    xml += `      <wml2:point>\n`;
+                    xml += `        <wml2:MeasurementTVP>\n`;
+                    xml += `          <wml2:time>${fechaStr}</wml2:time>\n`;
+                    xml += `          <wml2:value>${d.precip.toFixed(2)}</wml2:value>\n`;
+                    xml += `        </wml2:MeasurementTVP>\n`;
+                    xml += `      </wml2:point>\n`;
+                }
+
+                xml += `    </wml2:MeasurementTimeseries>\n`;
+                xml += `  </wml2:observationMember>\n`;
+                xml += `</wml2:Collection>\n`;
+
+                return xml;
+            }
+        }
+
+        // ====================== FUNCIONES AUXILIARES MATH ======================
+        function erf(x) {
+            const a1 = 0.254829592;
+            const a2 = -0.284496736;
+            const a3 = 1.421413741;
+            const a4 = -1.453152027;
+            const a5 = 1.061405429;
+            const p = 0.3275911;
+
+            const sign = x < 0 ? -1 : 1;
+            x = Math.abs(x);
+
+            const t = 1.0 / (1.0 + p * x);
+            const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+            return sign * y;
+        }
+
+        // ====================== INTERFAZ ======================
+        let CLAS = null;
+
+        document.getElementById("btnCargar").onclick = async () => {
+            try {
+                const lugar = document.getElementById("lugar").value;
+                const lat = parseFloat(document.getElementById("lat").value);
+                const lon = parseFloat(document.getElementById("lon").value);
+                const start = parseInt(document.getElementById("start").value);
+                const end = parseInt(document.getElementById("end").value);
+
+                CLAS = new ClasificadorHidrologicoAnual(lugar, lat, lon, start, end);
+
+                log("Obteniendo altitud...");
+                await CLAS.obtenerAltitud();
+                log(`Altitud = ${CLAS.altitud} m`);
+
+                log("Descargando precipitación diaria...");
+                await CLAS.descargarPrecipitacionDiaria();
+                log(`Días descargados: ${CLAS.dfDiario.length}`);
+
+                log("Calculando precipitación anual...");
+                CLAS.calcularPrecipitacionAnual();
+                log(`Años hidrológicos: ${CLAS.dfAnual.length}`);
+
+                log("Clasificando por percentiles...");
+                CLAS.clasificarPercentiles();
+
+                log("Clasificando por índice normalizado...");
+                CLAS.clasificarNormalizado();
+
+                log("Proceso completado.");
+
+                log("------------------------------------------------------");
+            } catch (e) {
+                console.error(e);
+                alert("Error: " + e.message);
+            }
+        };
+
+        /* rellena los datos en la tabla */
+        document.getElementById("btnTabla").onclick = () => {
+            if (!CLAS || !CLAS.dfAnual.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+
+            const tabla = document.getElementById("tabla");
+
+            // vaciar tabla
+            tabla.innerHTML = "";
+
+            // Crear encabezado
+            const thead = document.createElement("thead");
+            const trHead = document.createElement("tr");
+
+            const headers = [
+                "Periodo",
+                "Precip (mm)",
+                "Índice z",
+                "Percentiles",
+                "Normalizado"
+            ];
+
+            headers.forEach(texto => {
+                const th = document.createElement("th");
+                th.textContent = texto;
+                trHead.appendChild(th);
+            });
+
+            thead.appendChild(trHead);
+            tabla.appendChild(thead);
+
+            // Crear filas de datos
+            const tbody = document.createElement("tbody");
+
+            for (const d of CLAS.dfAnual) {
+                const tr = document.createElement("tr");
+
+                tr.innerHTML = `
+                    <td>${d.periodo}</td>
+                    <td>${d.precip.toFixed(1)}</td>
+                    <td>${d.indice.toFixed(2)}</td>
+                    <td>${d.clasePercentil}</td>
+                    <td>${d.claseNorm}</td>
+                `;
+
+                tbody.appendChild(tr);
+            }
+
+            tabla.appendChild(tbody);
+        };
+
+
+        document.getElementById("btnGrafSerie").onclick = () => {
+            if (!CLAS || !CLAS.dfAnual.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+            CLAS.plotSerieAnual();
+        };
+
+        document.getElementById("btnGrafPDF").onclick = () => {
+            if (!CLAS || !CLAS.dfAnual.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+            CLAS.plotDistribucionNormal();
+        };
+
+        document.getElementById("btnGrafCDF").onclick = () => {
+            if (!CLAS || !CLAS.dfAnual.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+            CLAS.plotCDF();
+        };
+
+        document.getElementById("btnInformeTXT").onclick = () => {
+            if (!CLAS || !CLAS.dfAnual.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+            const txt = CLAS.generarInformeTXT();
+            descargarArchivo("Informe.Clasificacion.AniosHidrologicos.txt", txt, "text/plain");
+        };
+
+        document.getElementById("btnWaterMLAnual").onclick = () => {
+            if (!CLAS || !CLAS.dfAnual.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+            const xml = CLAS.generarWaterMLAnual();
+            descargarArchivo("Precipitacion_Anual_Clasificada_WaterML.xml", xml, "application/xml");
+        };
+
+        document.getElementById("btnWaterMLDiario").onclick = () => {
+            if (!CLAS || !CLAS.dfDiario.length) {
+                alert("Primero pulsa 'Descargar y clasificar'.");
+                return;
+            }
+            const xml = CLAS.generarWaterMLDiario();
+            descargarArchivo("Precipitacion_Diaria_WaterML.xml", xml, "application/xml");
+        };
+    </script>
+
+ 
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* 
+106-ClaseMapaEstaticoGoogle.css
+Versión 1.0 17/noviembre/2018 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+*/
+h1{
+    text-align: center;
+    color: blue;
+}
+h2{
+    text-align: center;
+    color: green;
+}
+p{
+    text-align: left;
+    color: black;
+}
+footer{
+    margin-top:2em;
+}
+footer a img{
+    height:31px; 
+    width:88px;
+}

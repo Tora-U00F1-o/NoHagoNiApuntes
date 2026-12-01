@@ -1,0 +1,31 @@
+/* 95-jQuery-Cronometro.css
+/ Versión 1.0 28/11/2017 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+  Version 1.1 23/10/2021  */
+
+/*especificidad 002*/
+main ul{
+    background-color:#777;
+    color:#eee;
+    display: flex;
+    justify-content: center;
+    font-weight:bold;
+    padding:1.5%;
+}
+/*especificidad 002*/
+ul li{
+    list-style-type: none;
+    font-size:3em;
+}
+/*especificidad 001*/
+button{
+    background-color:#eee;
+    color:#777;
+    width:100%;
+    font-size:3em;
+}
+/*especificidad 011*/
+button:hover{
+    background-color:#fff;
+    color:rgb(80, 79, 79);
+}
+

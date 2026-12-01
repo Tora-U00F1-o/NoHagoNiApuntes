@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ocultar y mostrar imágenes</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script>
+    //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle Universidad de Oviedo
+	//Versión 1.1 23/10/2021 Revisión HTML
+    //Versión 1.2 23/10/2021 jQuery 3.6.1
+    //Versión 1.3 31/10/2025 Uso de https
+    function mostrarImagen(){
+            $("#miBombilla").show();
+        }
+    function ocultarImagen(){
+            $("#miBombilla").hide();
+        }
+    </script>
+</head>
+<body>
+    <h1>Uso de funciones encapsulando jQuery para ocultar y mostrar imágenes</h1>
+        
+    <img id="miBombilla" src="bombillaON.gif" alt="bombilla" />
+    
+    <input type="button"  Value="Ocultar imagen" onclick="ocultarImagen()" />
+    <input type="button"  Value="Mostrar imagen" onclick="mostrarImagen()" />
+    
+</body>
+</html>

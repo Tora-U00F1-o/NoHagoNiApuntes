@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+     <meta charset="UTF-8" />
+    <title>Geolocalización</title>
+  <script>
+      //Version 1.1 23/10/2021 
+      function iniciar(){
+      var boton=document.getElementById('obtener'); 
+      boton.addEventListener('click', obtener);
+      }
+      function obtener(){
+      navigator.geolocation.getCurrentPosition(mostrar,errores);
+      }
+      function mostrar(posicion){
+      var ubicacion=document.getElementById('ubicacion');
+      var datos='';
+      datos+="<h2>Los datos de ubicación</h2>"
+      datos+='<p>Latitud: '+posicion.coords.latitude+' grados</p>'; 
+      datos+='<p>Longitud: '+posicion.coords.longitude+' grados</p>'; 
+      datos+='<p>Precisión de la latitud y longitud: '+posicion.coords.accuracy+' metros</p>';
+      datos+='<p>Altitud: '+posicion.coords.altitude+' metros.</p>';
+      datos+='<p>Precisión de la altitud: '+posicion.coords.altitudeAccuracy+' metros</p>'; 
+      datos+='<p>Rumbo: '+posicion.coords.heading+' grados</p>'; 
+      datos+='<p>Velocidad: '+posicion.coords.speed+' metros/segundo</p>';
+      ubicacion.innerHTML=datos;
+      }
+    
+    function errores(error){
+      alert('Error: '+error.code+' '+error.message);
+    }
+    addEventListener('load', iniciar);
+  </script>
+</head>
+<body>
+  <h1>Geolocalización</h1>
+  <section id="ubicacion">
+    <h2>Pulse el botón para obtener los datos de ubicación</h2>
+    <input type="button" id="obtener" value="Obtener mis coordenadas, altitud, rumbo y velocidad">
+  </section>
+</body>
+</html>

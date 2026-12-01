@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Polilínea por Asturias</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_GOOGLE_MAPS"></script>
+    <script>
+        function initMap() {
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 8,
+                center: { lat: 43.3619, lng: -5.8494 }, // Centro aproximado de Asturias
+            });
+
+            const asturiasPath = [
+                { lat: 43.3603, lng: -5.8448 }, // Oviedo
+                { lat: 43.3500, lng: -5.1333 }, // Cangas de Onís
+                { lat: 43.5420, lng: -5.6624 }, // Gijón
+                { lat: 43.5566, lng: -5.9215 }, // Avilés  
+                { lat: 43.5443, lng: -6.5379 }, // Luarca
+                { lat: 43.3603, lng: -5.8448 }, // Oviedo
+            ];
+
+            const polyline = new google.maps.Polyline({
+                path: asturiasPath,
+                geodesic: true,
+                strokeColor: "#0000FF",
+                strokeOpacity: 0.8,
+                strokeWeight: 4,
+            });
+
+            polyline.setMap(map);
+        }
+    </script>
+    <style>
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+  </head>
+  <body onload="initMap()">
+    <div id="map"></div>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Objeto array numérico</title>
+    <script>
+        // Clase para agregar elementos al árbol DOM
+        // Versión 1.0 03/11/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+        class ElementoDOM {
+            agregarTitulo1(texto) {
+                const h1 = document.createElement('h1');
+                h1.textContent = texto;
+                document.body.appendChild(h1);
+            }
+            agregarTitulo2(texto) {
+                const h2 = document.createElement('h2');
+                h2.textContent = texto;
+                document.body.appendChild(h2);
+            }
+            agregarParrafo(texto) {
+                const p = document.createElement('p');
+                p.textContent = texto;
+                document.body.appendChild(p);
+            }
+        }
+    </script>
+</head>
+<body>
+  <script>
+    //Versión 1.0 23/03/2011 Array numérico
+    //Versión 1.1 23/10/2021 Cambios HTML
+    //Versión 1.2 03/11/2025 Elimina Document.write()
+    
+    function comparacionNumericaAscendente(x,y) {
+      return x-y;
+    }
+    function mostrarArray() {
+        for (let i = 0; i < misNumeros.length; i++){
+            const domLocal = new ElementoDOM();
+            domLocal.agregarParrafo('mi ´numero[' + i + ']= ' + misNumeros[i]);
+      }
+    }
+    const dom = new ElementoDOM();
+    dom.agregarTitulo1('Objeto array numérico');
+
+    let misNumeros = new Array(15, 127, 5, 40, 27, 1, 25);
+    misNumeros.mostrarArray=mostrarArray; //Se incorpora el método mostrarArray al objeto misNumeros
+
+    misNumeros.push(101, 102, 103); //Se añade en la última posición 101,102 y 103 al array
+
+    dom.agregarTitulo2('Array con elementos añadidos con push');
+
+    misNumeros.mostrarArray();
+
+    let ultimo = misNumeros.pop(); //Elimina y saca el último elemento del array
+    dom.agregarParrafo('Se ha eliminado ' + ultimo + ' con pop');
+
+      
+    dom.agregarTitulo2('Array sin ordenar');
+
+    misNumeros.mostrarArray();
+
+    misNumeros.sort(comparacionNumericaAscendente);
+
+    dom.agregarTitulo2('Array ordenado de forma ascendente');
+
+    misNumeros.mostrarArray();
+
+    misNumeros.reverse(); //Pone los elementos de un array en orden inverso
+
+    dom.agregarTitulo2('Array ordenado de forma descendente');
+
+    misNumeros.mostrarArray();
+  </script>
+</body>
+</html>

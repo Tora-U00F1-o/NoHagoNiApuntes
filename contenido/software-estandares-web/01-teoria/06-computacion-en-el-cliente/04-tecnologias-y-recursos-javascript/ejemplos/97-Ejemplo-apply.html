@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo apply</title>
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class Persona{ 
+            constructor (nombre, apellidos, fechaNacimiento, nacionalidad, notas){ 
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.fechaNacimiento = new Date(fechaNacimiento);
+                this.nacionalidad = nacionalidad;
+                this.notas = notas;
+            }
+            edad(){
+                var hoy = new Date();
+                var unDiaMiliSegundos = 1000 * 60 * 60 * 24;
+                var edadDias  = Math.floor((hoy.getTime() - this.fechaNacimiento.getTime()) / unDiaMiliSegundos);
+                var edadAños = Math.floor(edadDias / 365.256363004);
+                return edadAños;
+            }
+            media(){
+                var suma=0;
+                for(var i in this.notas){
+                    suma += this.notas[i];  
+                }
+                return (suma/this.notas.length);
+            }
+            ver(){
+                var output = "";
+                output += "<li>Nombre: " + this.nombre + "</li>";
+                output += "<li>Apellidos: " + this.apellidos + "</li>";
+                output += "<li>Edad: " + this.edad() + "</li>";
+                output += "<li>Nacionalidad: " + this.nacionalidad + "</li>";
+                output += "<li>Notas: " + this.notas + "</li>";
+                output += "<li>Media: " + this.media() + "</li>";
+                return output;
+            }
+            suma(){
+                // Calcula la suma de los argumentos pasados como parámetros
+                // Admite un número de argumentos variable
+                var suma =0;
+                for (var i=0;i<arguments.length;i++)
+                    suma+=arguments[i];
+                return suma;
+            }
+        }       
+        var juan = new Persona("Juan Manuel", "Cueva Lovelle", "1958-03-29","Española", [9,6,8,7,5]);
+        var cris = new Persona("Cristina", "Linares Solana", "1971-05-05","Española",[5,7,9,10]);
+    </script>
+</head>
+<body>
+    <h1>Ejemplo de uso de apply con métodos de objetos</h1>
+    <ul>
+        <li>El método apply() es una función predefinida en JavaScript para invocar a métodos de objetos</li>
+        <li>El método apply() puede recibir como primer argumento (opcional) un objeto diferente al objeto propietario del método y como segundo argumento un array de argumentos (opcional)</li>
+        <li>Si no se usa el segundo argumento, su uso es similar a call()</li>
+    </ul>
+    
+    <h2>Sintaxis:</h2>
+    <p>func.apply([thisArg], [argsArray])</p>
+    
+    <h2>Ejemplo de uso similar a call():</h2>
+    <p>class Persona(){}</p>
+    <p>var juan = new Persona("Juan Manuel", "Cueva Lovelle", "1958-03-29","Española", [9,6,8,7,5]);/p>
+    <p>var cris = new Persona("Cristina", "Linares Solana", "1971-05-05","Española",[5,7,9,10]);</p>
+    <p>juan.ver.apply(cris);</p>
+	<ul id="lista"></ul>
+    <script>       
+        document.getElementById("lista").innerHTML = juan.ver.apply(cris);
+    </script>
+    
+    <h2>Ejemplo de uso con objeto Math y paso de un array como parámetro:</h2>
+    <p>Math.max.apply(null,[1,2,3,4,5,6,7]);</p>
+    <p id="maximo"></p>
+    <script>       
+        document.getElementById("maximo").innerHTML = Math.max.apply(null,[1,2,3,4,5,6,7]);
+    </script>
+    
+    <h2>Ejemplo de uso con objeto juan con argumentos: cris y un array:</h2>
+    <p>juan.suma.apply(cris,[1,2,3,4,5,6,7]);</p>
+    <p id="sumaNotas"></p>
+    <script>       
+        document.getElementById("sumaNotas").innerHTML = juan.suma.apply(cris,[1,2,3,4,5,6,7]);
+    </script>
+    
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

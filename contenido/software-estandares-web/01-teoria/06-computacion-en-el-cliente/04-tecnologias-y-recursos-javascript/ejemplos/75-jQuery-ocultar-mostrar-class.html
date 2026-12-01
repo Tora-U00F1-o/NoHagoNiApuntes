@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+    <title>Ocultar y mostrar selector .class</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script>
+	//Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+	//Versión 1.1 23/10/2021 Revisión HTML y CSS
+	//Versión 1.2 07/11/2021 jQuery 3.6.1 
+    //Versión 1.3 30/10/2025 https en lazando a jQuery
+     
+    function mostrarClass(){
+        $(".ocultarMostrar").show();
+    }
+    function ocultarClass(){
+        $(".ocultarMostrar").hide();
+    }
+    </script>
+</head>
+<body>
+    <h1>jQuery: Ejemplo de ocultar y mostrar elementos con selector .class</h1>
+    
+    <h2 class="ocultarMostrar">Este título se ocultará y se podrá volver a mostrar</h2>
+    <p class="ocultarMostrar">Este párrafo se ocultará y se podrá volver a mostrar</p>
+        
+    <p>Ejemplo desarrollado por Juan Manuel Cueva Lovelle. Departamento de Informática. Universidad de Oviedo</p>
+    
+    <p><input type="button"  Value="Ocultar class" onclick="ocultarClass()" />
+    <input type="button"  Value="Mostrar class" onclick="mostrarClass()"/> </p>
+    
+</body>
+</html>

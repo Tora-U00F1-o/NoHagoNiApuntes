@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Métodos y call</title>
+
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class Persona{ 
+            constructor (nombre, apellidos, fechaNacimiento, nacionalidad){ 
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.fechaNacimiento = new Date(fechaNacimiento);
+                this.nacionalidad = nacionalidad;
+            }
+            edad(){
+                var hoy = new Date();
+                var unDiaMiliSegundos = 1000 * 60 * 60 * 24;
+                var edadDias  = Math.floor((hoy.getTime() - this.fechaNacimiento.getTime()) / unDiaMiliSegundos);
+                var edadAños = Math.floor(edadDias / 365.256363004);
+                return edadAños;
+            }
+            ver(){
+                var output = "";
+                output += "<li>Nombre: " + this.nombre + "</li>";
+                output += "<li>Apellidos: " + this.apellidos + "</li>";
+                output += "<li>Edad: " + this.edad() + "</li>";
+                output += "<li>Nacionalidad: " + this.nacionalidad + "</li>";
+                return output;
+            }
+        }       
+        var juan = new Persona("Juan Manuel", "Cueva Lovelle", "1958-03-29","Española");
+        var cris = new Persona("Cristina", "Linares Solana", "1971-05-05","Española");
+    </script>
+</head>
+<body>
+    <h1>Ejemplo de uso de call con métodos de objetos</h1>
+    <ul>
+        <li>El método call() es una función predefinida en JavaScript para invocar a métodos de objetos</li>
+        <li>El método call() puede recibir como primer argumento un objeto diferente al objeto propietario del método</li>
+    </ul>
+    <h2>Ejemplo de uso:</h2>
+    <p>class Persona(){}</p>
+    <p>var juan = new Persona("Juan Manuel", "Cueva Lovelle", "1958-03-29","Española");</p>
+    <p>var cris = new Persona("Cristina", "Linares Solana", "1971-05-05","Española");</p>
+    <p>juan.ver.call(cris);</p>
+	<ul id="lista"></ul>
+    <script>       
+        document.getElementById("lista").innerHTML = juan.ver.call(cris);
+    </script>
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Map</title>
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class Correspondencia { 
+            constructor (nombre){ 
+                this.nombre = nombre;
+                this.mapa = new Map();
+            }
+            insertar(clave, valor){
+                //Inserta elementos clave-valor
+                this.mapa.set(clave,valor);
+            }
+            obtener(clave){
+                //Dada una clave devuelve el valor
+                return this.mapa.get(clave);
+            }
+            tamaño(){
+                //Devuelve el número de elementos clave-valor
+                return this.mapa.size;
+            }
+            existe(clave){
+                //Devuelve true si la clave existe
+                return this.mapa.has(clave);
+            }
+            borrar(clave){
+                //Dada la clave borra la pareja clave-valor
+                var borrada = this.mapa.delete(clave);
+                if (borrada) return "clave " + clave + " borrada";
+                    else return "clave " + clave + " no encontrada";
+            }
+            destruir(){
+                //Elimina todos los elementos clave-valor
+                this.mapa.clear();
+            }
+            claves(){
+                //Muestra todas las claves
+                var stringClaves = "<h2>Claves</h2>" + "<p>Elementos: " + this.tamaño() + "</p><ul>";
+                for(var clave of this.mapa.keys()) stringClaves += "<li>Clave = " + clave + "</li>";
+                stringClaves += "</ul>";
+                return stringClaves;
+            }
+            valores(){
+                //Muestra todos los valores
+                var stringValores = "<h2>Valores</h2>" + "<p>Elementos: " + this.tamaño() + "</p><ul>";
+                for(var valor of this.mapa.values()) stringValores += "<li>Valor = " + valor + "</li>";
+                stringValores += "</ul>";
+                return stringValores;
+            }
+            mostrar(){
+                //muestra todos los elementos clave-valor
+                var stringMapa = "<h2>" + this.nombre + "</h2>" + "<p>Elementos: " + this.tamaño() + "</p><ul>";
+                for (var [clave, valor] of this.mapa) stringMapa += "<li>Mapa[ " + clave + " , " + valor +" ]" + "</li>";
+                stringMapa += "</ul>"
+                return stringMapa;
+            }
+            buscar(str){
+                //Busca la cadena str como sub-cadena entre los valores y si la encuentra devuelve la clave
+                var encontrado = false;
+                for (var [clave, valor] of this.mapa)
+                    if(valor.search(str) != -1){
+                        encontrado = true;
+                        return clave + " - " + valor;
+                    } 
+                if (encontrado == false) return str + " no encontrado";
+            }
+        }
+        var mapa = new Correspondencia("Correspondencia clave-valor");
+        mapa.insertar("+34609121312", "Juan Manuel Cueva Lovelle");
+        mapa.insertar("+34609123456", "Cristina Solana Pacheco");
+        mapa.insertar("+13323334444", "Guillermo Fernández Barret");
+    </script>
+</head>
+<body>
+    <h1>ECMAScript 6.0: Ejemplo de uso de Map</h1>
+    <input type="button" id = "ver" value = "Ver Correspondencia" onclick="document.getElementById('telefonos').innerHTML = mapa.mostrar();"/>
+    <input type="button" value = "Ver Claves" onclick="document.getElementById('claves').innerHTML = mapa.claves();"/>
+    <input type="button" value = "Ver Valores" onclick="document.getElementById('valores').innerHTML = mapa.valores();"/>
+    <input type="button" value = "Buscar 'Guillermo'" onclick="document.getElementById('busqueda').innerHTML = mapa.buscar('Guillermo');"/>
+    <p id="busqueda"></p>
+    <input type="button" value = "Borrar '+13323334444'" onclick="document.getElementById('borrado').innerHTML = mapa.borrar('+13323334444'); document.getElementById('telefonos').innerHTML = mapa.mostrar(); document.getElementById('claves').innerHTML = mapa.claves(); document.getElementById('valores').innerHTML = mapa.valores();"/>
+    <p id="borrado"></p>
+    <input type="button" value = "Eliminar todo" onclick="mapa.destruir();document.getElementById('telefonos').innerHTML = mapa.mostrar(); document.getElementById('claves').innerHTML = mapa.claves(); document.getElementById('valores').innerHTML = mapa.valores();"/>
+
+    <section id="telefonos"><!--encabezado h2 generado--></section>
+    <section id="claves"><!--encabezado h2 generado--></section>
+    <section id="valores"><!--encabezado h2 generado--></section>
+   
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

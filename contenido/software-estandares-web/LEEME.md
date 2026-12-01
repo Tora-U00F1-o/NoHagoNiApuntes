@@ -2,9 +2,9 @@
 
 ## Alcance de la entrega
 
-Se han completado **12 unidades**: Diseño con estándares, Lenguajes de marcado, las seis unidades de Tecnologías XML y los cuatro seminarios, incluido Accesibilidad Web. Se mantienen los cuatro desarrollos ya existentes de HTML y presentación/CSS.
+Hay **23 unidades de teoría y seminarios con apuntes desarrollados**. Las 16 anteriores incluyen Diseño con estándares, Lenguajes de marcado, las seis unidades de Tecnologías XML, HTML, los tres temas de presentación/CSS y los cuatro seminarios. Se añaden los cuatro temas de **Computación en el Cliente**: Computación en la Web, Lenguajes de Script, El lenguaje JavaScript y Tecnologías y recursos relacionados con JavaScript, y los tres de **Computación en el Servidor**: Computación en el Servidor, El lenguaje PHP y PHP y MySQL.
 
-Las **16 unidades de teoría y seminarios** disponen de `unidad.md`, PDF original, `resumen.md` y `examen.md`. Las siete carpetas de prácticas quedan fuera por indicación del usuario.
+Las **20 unidades** formadas por las **16 unidades anteriores** y los **cuatro temas de Computación en el Cliente** disponen de `unidad.md`, PDF original, `resumen.md`, `examen.md` y tres niveles de test. Las **tres unidades de Computación en el Servidor** disponen por ahora de `unidad.md`, PDF original, figuras y ejemplos conservados, siguiendo `prompts/prompt_generarUnidad.md`, sin resúmenes, claves ni cuestionarios todavía. Las siete carpetas de prácticas quedan fuera por indicación del usuario.
 
 Los resúmenes ofrecen tablas y distinciones clave, código y fechas cuando el material los proporciona. Están pensados para una primera lectura antes de estudiar los apuntes completos; su extensión se adapta al contenido de cada unidad.
 
@@ -28,8 +28,15 @@ Los resúmenes ofrecen tablas y distinciones clave, código y fechas cuando el m
 | [Usabilidad, parte 2](02-seminarios/02-usabilidad-web-parte2/unidad.md) | 67 | Desarrollo completo y resumen |
 | [Adaptabilidad](02-seminarios/03-adaptabilidad-web/unidad.md) | 64 | Desarrollo completo y resumen |
 | [Accesibilidad](02-seminarios/04-accesibilidad-web/unidad.md) | 142 | Desarrollo completo, seis figuras originales, resumen, claves y tres test |
+| [Computación en la Web](01-teoria/06-computacion-en-el-cliente/01-computacion-web/unidad.md) | 73 | Apuntes, cinco figuras, ejemplo Python de HTTP, resumen, claves y tres test |
+| [Lenguajes de Script](01-teoria/06-computacion-en-el-cliente/02-lenguajes-de-script/unidad.md) | 100 | Apuntes, cuatro figuras, siete archivos WebAssembly, resumen, claves y tres test |
+| [El lenguaje JavaScript](01-teoria/06-computacion-en-el-cliente/03-el-lenguaje-javascript/unidad.md) | 298 | Apuntes, cinco figuras, ejemplos compartidos, resumen, claves y tres test |
+| [Tecnologías y recursos relacionados con JavaScript](01-teoria/06-computacion-en-el-cliente/04-tecnologias-y-recursos-javascript/unidad.md) | 221 | Apuntes, 14 figuras, inventario de 213 ejemplos, resumen, claves y tres test |
+| [Computación en el Servidor](01-teoria/07-computacion-en-el-servidor/01-computacion-servidor/unidad.md) | 27 | Apuntes y cuatro figuras de arquitectura y procesamiento |
+| [El lenguaje PHP](01-teoria/07-computacion-en-el-servidor/02-lenguaje-php/unidad.md) | 117 | Apuntes, seis figuras e inventario de 144 archivos originales compartidos |
+| [PHP y MySQL](01-teoria/07-computacion-en-el-servidor/03-php-mysql/unidad.md) | 214 | Apuntes, 13 figuras y análisis de archivos, servicios, MySQLi, PDO, XAMPP, DAO y cursos |
 
-El conjunto de fuentes suma **1.389 páginas**. Los doce desarrollos completados corresponden a **1.022 páginas analizadas**, incluidas sus figuras, tablas y capturas. Cada unidad incluye índice, objetivos, teoría, comparaciones, repaso y referencias con páginas. No se han utilizado fuentes externas para ampliar la teoría.
+El conjunto de fuentes suma **2.439 páginas**: 1.389 de los materiales anteriores, 692 de Computación en el Cliente y **358 de Computación en el Servidor**, revisadas con texto y páginas renderizadas. Los desarrollos nuevos incluyen índice, objetivos, teoría, comparaciones, repaso, ejemplos y referencias con páginas. No se han utilizado fuentes externas para ampliar la teoría. Los inventarios de [Computación en el Cliente](01-teoria/06-computacion-en-el-cliente/LEEME.md) y [Computación en el Servidor](01-teoria/07-computacion-en-el-servidor/LEEME.md) documentan alcance y recursos. Los tres temas del servidor incorporan 23 figuras y una copia íntegra de 144 archivos de ejercicios, compartida desde El lenguaje PHP; esta fase no genera resúmenes, claves ni test para ellos.
 
 ## Ejemplos y límites
 
@@ -45,7 +52,7 @@ Las erratas o diferencias entre diapositiva y archivo se explican expresamente: 
 
 ## Lectura desde la web
 
-Cada una de las **16 unidades de teoría y seminarios** incluye `examen.md` y una carpeta `test/` con `facil.csv`, `medio.csv` y `dificil.csv`: **48 test de 50 preguntas, 2.400 en total**. Las prácticas no se incluyen. Los test tienen una sola respuesta correcta, explicaciones y referencias a apartados exactos. El nivel difícil combina diez casos explícitos con preguntas de conjuntos y cantidades de afirmaciones verdaderas/falsas.
+Cada una de las **20 unidades completas** (las **16 unidades anteriores** y los **cuatro temas de Computación en el Cliente**) incluye `examen.md` y una carpeta `test/` con `facil.csv`, `medio.csv` y `dificil.csv`: **60 test de 50 preguntas, 3.000 en total**. Los tres temas recientes de Computación en el Servidor (todavía en fase de apuntes) y las prácticas no se incluyen aún en esos bancos. Los test tienen una sola respuesta correcta, explicaciones y referencias a apartados exactos. En las 16 unidades anteriores el nivel difícil combina diez casos explícitos con preguntas de conjuntos y cantidades de afirmaciones; en los cuatro temas de Computación en el Cliente se generan desde bancos explícitos (`.questions.json`) con casos propios, interpretación de código, límites y entre 12 y 16 preguntas combinadas por nivel difícil.
 
 El visor ofrece **Claves de examen** y **Test de esta unidad**. El selector general permite buscar, filtrar por asignatura, unidad o dificultad y ver juntos los niveles en orden. Los tres cuestionarios HTML anteriores se guardan en `test/anteriores/` dentro de HTML y conservan sus identificadores históricos.
 

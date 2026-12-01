@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mapa dinámico</title>
+  <link rel="stylesheet" type="text/css" href="54MapasGoogleDinamicos.css" />
+  <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_GOOGLE_MAPS"></script>
+      
+  <script>
+    //Version 1.1 23/10/2021 
+    var map;
+    function initialize() {
+      var mapOptions = {
+        zoom: 8,
+        center: new google.maps.LatLng( 43.3661,  -5.8425 )
+      };
+      map = new google.maps.Map(document.getElementById('mapa-canvas'), mapOptions);
+    }
+
+    google.maps.event.addDomListener(window, 'load', initialize);
+  </script>
+</head>
+ 
+<body>
+  <h1>Mapa Google Dinámico</h1>
+  <main id="mapa-canvas"></main>
+  <footer>
+    <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    <a href="http://jigsaw.w3.org/css-validator/check/referer"> <img src="CSS3.png" alt="CSS3 Válido!" /></a>
+  </footer>
+</body>
+</html>

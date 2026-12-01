@@ -1,0 +1,4 @@
+/*Especificidad 001*/
+table, tr,th,td{
+    border-style: double;
+}

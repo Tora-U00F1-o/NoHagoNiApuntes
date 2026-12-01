@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cronómetro</title>
+</head>
+<body>
+    <h1>Cronómetro</h1>
+	<h2 id="pantalla">00:00:00:0</h2>
+	<main id="contenedorBotones">
+        <button id="arrancar" onclick="arrancar();">Arrancar</button>
+        <button id="stop" onclick="parar();">Stop</button>
+        <button id="reset" onclick="reset();">Reset</button>
+        <p>Elige la acción sobre el cronómetro</p>
+    </main>
+
+    <script>
+        //Version 1.1 23/10/2021 
+        var hora = 0, minuto = 0, segundo = 0, decima = 0;
+        var pantalla = "<p>";
+        var stop = true;
+        function arrancar() {
+            if(stop == true) {
+                stop = false;
+                cronometro();
+            }
+        }
+        function cronometro() {
+            if(stop == false) {
+                decima++;
+                if(decima > 9) {
+                    decima = 0;
+                    segundo++;
+                }
+                if(segundo > 59) {
+                    segundo = 0;
+                    minuto++;
+                }
+                if(minuto > 59) {
+                    minuto = 0;
+                    hora++;
+                }
+                mostrar();
+                window.setTimeout("cronometro()", 100);
+            }
+        }
+        function mostrar() {
+            if(hora < 10) pantalla = "0" + hora + ":"; 
+                else pantalla = hora + ":";
+            if(minuto < 10) pantalla += "0";
+            pantalla += minuto + ":";
+            if(segundo < 10) pantalla += "0";
+            pantalla += segundo + ":" + decima;
+            document.getElementById("pantalla").innerHTML = pantalla;
+        }
+
+        function parar() {
+            stop = true;
+        }
+        function reset() {
+            if(stop == false) {
+                stop = true;
+            }
+            hora = minuto = segundo = decima = 0;
+            pantalla = "";
+            mostrar();
+        }
+    </script>
+  <footer>
+    <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+  </footer>
+</body>
+</html>

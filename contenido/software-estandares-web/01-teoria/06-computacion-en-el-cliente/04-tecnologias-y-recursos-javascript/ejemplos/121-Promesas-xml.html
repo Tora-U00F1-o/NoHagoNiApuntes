@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Promesas-XML</title>
+  <link rel="stylesheet" href="121-Promesas-xml.css" />
+</head>
+<body>
+  <h1>Promesas: Genera JSON a partir de XPath sobre un archivo XML</h1>
+  <input type="file" accept=".xml" />
+  <input type="text" placeholder="Expresión XPath" />
+  <input type="text" placeholder="Prefijo (opcional)" />
+  <input type="text" placeholder="URI del espacio de nombres (si hay prefijo)" />
+  <select></select>
+  
+  <button>Evaluar expresión XPath</button>
+  <p></p> <!-- Mensaje de estado debajo del botón -->
+
+  <h2>Contenido del XML</h2>
+  <section></section> <!-- Árbol XML interactivo -->
+
+  <h2>Resultado JSON</h2>
+  <pre></pre> <!-- JSON generado -->
+
+  <script src="121-Promesas-xml.js"></script>
+</body>
+</html>

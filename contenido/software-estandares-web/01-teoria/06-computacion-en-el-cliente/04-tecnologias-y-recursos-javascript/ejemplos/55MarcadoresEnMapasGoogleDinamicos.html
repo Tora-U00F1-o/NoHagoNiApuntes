@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Mapa dinámico</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="55MarcadoresEnMapasGoogleDinamicos.css" />
+  <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_GOOGLE_MAPS"></script>
+      
+  <script>
+    //Version 1.1 23/10/2021 
+    var mapa;
+    var miMarcador01 = new google.maps.LatLng(43.3661,  -5.8425);
+    var miMarcador02 = new google.maps.LatLng(43.3639,  -5.8420);
+    var miMarcador03 = new google.maps.LatLng(43.3620,  -5.8412);
+        
+    function initialize() {
+      var mapaOpciones = {
+        zoom: 15,
+        center: miMarcador01
+      };
+      mapa = new google.maps.Map(document.getElementById('mapa-canvas'), mapaOpciones);
+
+    var marcador01 = new google.maps.Marker({
+          position: miMarcador01,
+          map: mapa,
+          title: 'Marcador 01'
+      });
+
+    var marcador02 = new google.maps.Marker({
+          position: miMarcador02,
+          map: mapa,
+          title: 'Marcador 02'
+      });
+        
+    var marcador03 = new google.maps.Marker({
+          position: miMarcador03,
+          map: mapa,
+          title: 'Marcador 03'
+      });
+
+    }
+
+    google.maps.event.addDomListener(window, 'load', initialize);
+  </script>
+</head>
+ 
+<body>
+  <h1>Mapa Google Dinámico con marcadores</h1>
+  <main id="mapa-canvas"></main>
+  <footer>
+    <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    <a href="http://jigsaw.w3.org/css-validator/check/referer"> <img src="CSS3.png" alt="CSS3 Válido!" /></a>
+  </footer>
+</body>
+</html>

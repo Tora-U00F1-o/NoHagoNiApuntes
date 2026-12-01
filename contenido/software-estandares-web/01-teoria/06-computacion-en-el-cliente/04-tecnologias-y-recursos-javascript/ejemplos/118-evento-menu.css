@@ -1,0 +1,22 @@
+/* 118-evento-menu.css */
+/* Versión 1.0 25/10/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo */
+/* Especificidad 001*/
+body{
+    background-color:#fff;
+    color:#000;
+}
+/* Especificidad 001*/
+h1{
+    color:red;
+}
+ul{
+    list-style-type:none;
+}
+/* Especificidad 001*/
+li{
+    padding:0.75em;
+    margin:2em;
+    color:#ffffff;
+    background-color:#808080;
+}
+

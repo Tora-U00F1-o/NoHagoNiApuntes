@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Recursos PHP - Cristina Pelayo JM Cueva</title>
+    <meta charset="utf-8">
+    <meta name="author" content="Cristina Pelayo JM Cueva">
+    <link href="250-MySQL.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <h1>250 - Borrar filas en la tabla "persona" con MySQLi manejando excepciones</h1>
+
+    <section>
+
+        <h2>Borrado de registros</h2>
+
+        <p>
+            Formulario para borrar filas de la tabla
+            <strong>persona</strong> de la base de datos
+            <strong>agenda</strong>.
+        </p>
+
+        <form method="post" action="250-BorrarDatos.php">
+
+            <p>
+                <label for="nombre">Nombre:</label>
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       required>
+            </p>
+
+            <p>
+                <input type="submit"
+                       value="Buscar registros para borrar">
+            </p>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Cargar SVG</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 2em;
+        }
+
+        .contenedor-svg {
+            border: 0.1em dashed #666;
+            margin-top: 2em;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="titulo">Selecciona un archivo SVG</h2>
+    <input type="file" class="entrada-archivo" accept=".svg">
+    <section class="contenedor-svg"></section>
+
+    <script>
+        class CargadorSVG {
+            constructor(selectorInput, selectorContenedor) {
+                this.entrada = document.querySelector(selectorInput);
+                this.contenedor = document.querySelector(selectorContenedor);
+                this.inicializar();
+            }
+
+            inicializar() {
+                this.entrada.addEventListener('change', (evento) => this.cargarArchivo(evento));
+            }
+
+            cargarArchivo(evento) {
+                const archivo = evento.target.files[0];
+                if (archivo && archivo.type === 'image/svg+xml') {
+                    const lector = new FileReader();
+                    lector.onload = (e) => this.insertarSVG(e.target.result);
+                    lector.readAsText(archivo);
+                } else {
+                    alert('Selecciona un archivo SVG válido.');
+                }
+            }
+
+            insertarSVG(contenidoTexto) {
+                const parser = new DOMParser();
+                const documentoSVG = parser.parseFromString(contenidoTexto, 'image/svg+xml');
+                const elementoSVG = documentoSVG.documentElement;
+                this.contenedor.innerHTML = '';
+                this.contenedor.appendChild(elementoSVG);
+            }
+        }
+
+        new CargadorSVG('.entrada-archivo', '.contenedor-svg');
+    </script>
+</body>
+</html>

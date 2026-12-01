@@ -5,7 +5,7 @@
 "use strict";
 class Meteo {
     constructor(){
-        this.apikey = "47b790fd0fc41878c80c57c9846132cb";
+        this.apikey = "TU_API_KEY_OPENWEATHER";
         this.ciudad = "Oviedo";
         this.tipo = "&mode=xml";
         this.unidades = "&units=metric";

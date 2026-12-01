@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>DOM-get-val</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script>
+        //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+	    //Versión 1.1 23/10/2021 Revisión HTML y CSS
+	    //Versión 1.2 07/11/2021 jQuery 3.6.1
+        //Versión 1.3 31/10/2025 Usa https
+        function verNombre() {
+            alert("Valor del campo Nombre: " + $("#campoNombre").val());       
+        }
+        function verApellidos() {
+            alert( "Valor del campo Apellidos: " + $("#campoApellidos").val());
+        }
+    </script>
+
+</head>
+<body>
+    <h1>jQuery-DOM: Ejemplo de manipulación de elementos del árbol DOM - get-val()</h1>   
+    <h2>val(): Establece (set) o devuelve (get) el valor contenido en un campo de un formulario</h2>   
+    <p>Ejemplo desarrollado por Juan Manuel Cueva Lovelle. Departamento de Informática. Universidad de Oviedo</p>
+        
+    <p>Nombre: <input type="text" id="campoNombre" value="Juan Manuel"></p>
+    <p>Apellidos: <input type="text" id="campoApellidos" value="Cueva Lovelle"></p>
+        
+    <p><input type="button" id="botonNombre" Value="Nombre" onclick="verNombre()" />
+    <input type="button" id="botonApellidos" Value="Apellidos" onclick="verApellidos()"/></p>
+        
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

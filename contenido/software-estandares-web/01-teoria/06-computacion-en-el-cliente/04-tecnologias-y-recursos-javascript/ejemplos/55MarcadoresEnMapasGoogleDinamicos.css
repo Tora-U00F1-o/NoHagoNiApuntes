@@ -1,0 +1,5 @@
+/*Especificidad 001,001,100*/
+html, body, #mapa-canvas {
+    height: 100%;
+    width: 100%;
+  }

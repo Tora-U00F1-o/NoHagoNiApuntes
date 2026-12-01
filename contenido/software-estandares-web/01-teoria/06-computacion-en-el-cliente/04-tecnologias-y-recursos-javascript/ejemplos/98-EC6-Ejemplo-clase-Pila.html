@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clase Pila</title>
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class PilaLIFO { 
+            constructor (nombre){ 
+                this.nombre = nombre;
+                this.pila = new Array();
+            }
+            apilar(valor){
+                this.pila.push(valor);
+            }
+            desapilar(){
+                return (this.pila.pop());
+            }
+            mostrar(){
+                var stringPila = "<h2>" +this.nombre +"</h2>" + "<ul>";
+                for (var i in this.pila) stringPila += "<li>Pila[" + i + "] = " + this.pila[i] + "</li>";
+                stringPila += "</ul>"
+                return stringPila;
+            }
+        }
+        var pila = new PilaLIFO("Pila LIFO");
+        pila.apilar("Hola ¿Qué tal estás?");
+        pila.apilar("Muy bien, gracias");
+        pila.apilar(Math.PI);
+        pila.apilar(true);
+        pila.apilar([1,2,3,4,5,6,7,8,9]);
+        pila.apilar(Math.random());
+        pila.apilar((new Date()).toLocaleDateString("es-ES"));
+        pila.apilar((new Date()).toLocaleTimeString("es-ES"));
+        pila.apilar(navigator.language);
+        pila.apilar(Math.E);
+    </script>
+</head>
+<body>
+    <h1>ECMAScript 6.0: Ejemplo de una clase Pila</h1>
+    <input type="button" id = "ver" value = "Ver pila" onclick="document.getElementById('pila').innerHTML = pila.mostrar();document.getElementById('ver').disabled = true;"/>
+    <input type="button" value = "Eliminar último" onclick="pila.desapilar();document.getElementById('pila').innerHTML = pila.mostrar()"/>
+    <input type = "text" id ="nuevo" value = "nuevo valor en la pila"/>
+    <input type="button" value = "Añadir a la pila" onclick="pila.apilar(document.getElementById('nuevo').value);document.getElementById('pila').innerHTML = pila.mostrar()" />
+    <main id="pila"></main>
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

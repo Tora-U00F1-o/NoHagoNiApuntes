@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8" />
+   <title>Nuevos métodos en los objetos</title>
+</head>
+<body>
+  <script>
+     //Version 1.1 23/10/2021 
+     function verPersona()
+     {
+     var cadena = "<h1>Datos de la persona</h1>" +
+               "<p>ID: " + this.ID + "</p>" +
+               "<p>Nombre: " + this.nombre + "</p>" +
+               "<p>Apellidos: " + this.apellidos + "</p>" +
+               "<p>Edad: " + this.edad + "</p>" +
+               "<p>Color de ojos: " + this.colorOjos + "</p>";
+     document.write(cadena);
+     }
+
+     function persona(ID, nombre,apellidos,edad,colorOjos)
+     {
+     this.ID = ID;
+     this.nombre=nombre;
+     this.apellidos=apellidos;
+     this.edad=edad;
+     this.colorOjos=colorOjos;
+     this.verPersona = verPersona; //asignación del nuevo método
+     }
+
+     Juan = new persona("10123456A","Juan Manuel","Cueva Lovelle",49,"verdes");
+     Juan.verPersona();
+
+  </script>
+  <footer>
+     <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Sistema</title>
+  
+  <script>
+      //Versión 1.0 19/11/2017 Juan Manuel Cueva Lovelle</li > Universidad de Oviedo
+	  //Version 1.1 23/10/2021 Revisión HTML y corregido Edge
+	  //Version 1.2 05/11/2025 eliminar document.write()
+	var Sistema = {
+	browser: ( function () {
+		var ua = navigator.userAgent;
+		if ( /Arora/i.test( ua ) ) {
+			return 'Arora';
+		} else if ( /OPR/i.test( ua ) ) {
+			return 'Opera';
+		} else if ( /Epiphany/i.test( ua ) ) {
+			return 'Epiphany';
+		} else if ( /Firefox/i.test( ua ) ) {
+			return 'Firefox';
+		} else if ( /Mobile(\/.*)? Safari/i.test( ua ) ) {
+			return 'Mobile Safari';
+		} else if ( /.NET/i.test( ua ) ) {
+			return 'Internet Explorer';
+		} else if ( /Midori/i.test( ua ) ) {
+			return 'Midori';
+		} else if ( /Edg/i.test( ua ) ) {
+			return 'Edge';
+		} else if ( /Chrome/i.test( ua ) ) {
+			return 'Chrome';
+		} else if ( /Safari/i.test( ua ) ) {
+			return 'Safari';
+		}
+		return false;
+		} )(),
+
+	os: ( function () {
+		var ua = navigator.userAgent;
+		if ( /Android/i.test( ua ) ) {
+			return 'Android';
+		} else if ( /CrOS/i.test( ua ) ) {
+			return 'Chrome OS';
+		} else if ( /iP[ao]d|iPhone/i.test( ua ) ) {
+			return 'iOS';
+		} else if ( /Linux/i.test( ua ) ) {
+			return 'Linux';
+		} else if ( /Mac OS/i.test( ua ) ) {
+			return 'Mac OS';
+		} else if ( /windows/i.test( ua ) ) {
+			return 'Windows';
+		}
+			return false;
+		} )(),
+
+	support: {
+		canvas: !! window.CanvasRenderingContext2D,
+		localStorage: ( function () {
+			try {
+				return !! window.localStorage.getItem;
+			} catch ( error ) {
+				return false;
+			}
+			} )(),
+		file: !! window.File && !! window.FileReader && !! window.FileList && !! window.Blob,
+		fileSystem: !! window.requestFileSystem || !! window.webkitRequestFileSystem,
+		getUserMedia: !! window.navigator.getUserMedia || !! window.navigator.webkitGetUserMedia || !! window.navigator.mozGetUserMedia || !! window.navigator.msGetUserMedia,
+		requestAnimationFrame: !! window.mozRequestAnimationFrame || !! window.webkitRequestAnimationFrame || !! window.oRequestAnimationFrame || !! window.msRequestAnimationFrame,
+		sessionStorage: ( function () {
+			try {
+				return !! window.sessionStorage.getItem;
+			} catch ( error ) {
+				return false;
+			}
+			} )(),
+		webgl: ( function () { try { return !! window.WebGLRenderingContext && !! document.createElement( 'canvas' ).getContext( 'experimental-webgl' ); } catch( e ) { return false; } } )(),
+		worker: !! window.Worker
+		}
+	};
+
+  </script>
+</head>
+<body>
+    <script>
+     // Clase para agregar elementos al árbol DOM
+     // Versión 1.0 03/11/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+            class ElementoDOM {
+                agregarTitulo1(texto) {
+                    const h1 = document.createElement('h1');
+                    h1.textContent = texto;
+                    document.body.appendChild(h1);
+                }
+                agregarParrafo(texto) {
+                    const p = document.createElement('p');
+                    p.textContent = texto;
+                    document.body.appendChild(p);
+                }
+			}
+
+        const dom = new ElementoDOM();
+		dom.agregarTitulo1('Información del navegador, sistema operativo y APIs activas');
+
+		dom.agregarParrafo('Navegador: ' + Sistema.browser);
+		dom.agregarParrafo('Sistema Operativo: ' + Sistema.os);
+        dom.agregarParrafo('API Canvas: ' + Sistema.support.canvas);
+		dom.agregarParrafo('API Web storage: ' + Sistema.support.localStorage);
+		dom.agregarParrafo('API File: ' + Sistema.support.file);
+		dom.agregarParrafo('API FileSystem: ' + Sistema.support.fileSystem);
+		dom.agregarParrafo('PI WebGL: ' + Sistema.support.webgl);
+		dom.agregarParrafo('API Web Workers: ' + Sistema.support.worker);   
+		dom.agregarParrafo('Soporte de RequestAnimationFrame: ' + Sistema.support.requestAnimationFrame);
+		dom.agregarParrafo('Soporte de Session storage: ' + Sistema.support.sessionStorage);
+    </script>
+</body>
+</html>

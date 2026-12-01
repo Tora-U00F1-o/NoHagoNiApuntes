@@ -1,0 +1,5 @@
+/*Especificidad 001*/
+p{
+    text-decoration-line:underline;
+    cursor: pointer;  
+}

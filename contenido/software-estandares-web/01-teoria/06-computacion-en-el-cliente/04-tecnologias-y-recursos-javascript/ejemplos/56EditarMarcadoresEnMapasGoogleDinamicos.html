@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Mapa dinámico</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" type="text/css" href="56EditarMarcadoresEnMapasGoogleDinamicos.css" />  
+  <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_GOOGLE_MAPS"></script>
+      
+  <script>
+      //Inicialmente aparecen los marcadores almacenados
+      //Se pueden crear nuevos marcadores haciendo clic en el mapa
+      //Los marcadores nuevos se almacenan en el array
+      //El usuario puede ocultar, mostrar y borrar los marcadores
+      //Version 1.1 23/10/2021 
+    var mapa;
+          
+    var marcadores=[]; //Array para guardar los marcadores
+          
+    function initialize() {
+      var oviedo = new google.maps.LatLng(43.3661,  -5.8425);
+      var mapaOpciones = {
+        zoom: 15,
+        center: oviedo,
+        mapTypeId: google.maps.MapTypeId.TERRAIN
+      };
+      mapa = new google.maps.Map(document.getElementById('mapa-canvas'), mapaOpciones);
+
+    //Este evento listener llamará addMarcador() cuando se hace clic en el mapa
+      google.maps.event.addListener(mapa, 'click', function(event) {
+        addMarcador(event.latLng);
+      });
+
+    // Añade un marcador en el centro del mapa 
+      addMarcador(oviedo);
+    }
+
+    //Añade un marcador y lo almacena en el array
+    function addMarcador(localizacion) {
+      var marcador = new google.maps.Marker({
+        position: localizacion,
+        map: mapa
+      });
+      marcadores.push(marcador);
+    }
+
+    //Activa todos los marcadores.
+    function activarMarcadores(mapa) {
+      for (var i = 0; i < marcadores.length; i++) {
+        marcadores[i].setMap(mapa);
+      }
+    }
+
+    // Oculta todos los marcadores, pero siguen almacenados en el array 
+    function ocultarMarcadores() {
+      activarMarcadores(null);
+    }
+
+    // Mostrar todos los marcadores del array    
+    function mostrarMarcadores() {
+      activarMarcadores(mapa);
+    }
+
+    // Oculta los marcadores y después los elimina del array
+    function eliminarMarcadores() {
+      ocultarMarcadores();
+      marcadores = [];
+    }
+      
+    google.maps.event.addDomListener(window, 'load', initialize);
+
+  </script>
+</head>
+ 
+<body>
+  <h1>Mapa Google Dinámico con marcadores dinámicos</h1>
+  <section id="panel">
+      <h2>Acciones sobre Marcadores</h2>
+      <input onclick="ocultarMarcadores();" type=button value="Ocultar marcadores">
+      <input onclick="mostrarMarcadores();" type=button value="Mostrar todos los marcadores">
+      <input onclick="eliminarMarcadores();" type=button value="Eliminar marcadores">
+  </section>
+  <p>Haga clic en el mapa para añadir marcadores</p>
+  <main id="mapa-canvas">
+  </main>
+  
+  <footer>
+    <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    <a href="http://jigsaw.w3.org/css-validator/check/referer"> <img src="CSS3.png" alt="CSS3 Válido!" /></a>
+  </footer>
+</body>
+</html>

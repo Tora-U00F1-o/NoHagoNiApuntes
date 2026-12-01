@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Cuenta Bancaria Privada</title>
+</head>
+<body>
+    <h1>Cuenta Bancaria con atributos privados</h1>
+    <button>Probar Cuenta</button>
+
+    <script>
+        class CuentaBancaria {
+            #titular; // Atributos privados
+            #saldo;
+
+            constructor(titular, saldoInicial = 0) {
+                this.#titular = titular;
+                this.#saldo = saldoInicial;
+            }
+
+            consultarSaldo() {
+                return `Saldo actual de ${this.#titular}: ${this.#saldo.toFixed(2)}€`;
+            }
+
+            ingresar(cantidad) {
+                if (cantidad > 0) {
+                    this.#saldo += cantidad;
+                    return `Ingreso de ${cantidad.toFixed(2)}€ realizado.`;
+                } else {
+                    return "La cantidad debe ser positiva.";
+                }
+            }
+
+            retirar(cantidad) {
+                if (cantidad > 0 && cantidad <= this.#saldo) {
+                    this.#saldo -= cantidad;
+                    return `Retiro de ${cantidad.toFixed(2)}€ realizado.`;
+                } else {
+                    return "Fondos insuficientes o cantidad inválida.";
+                }
+            }
+
+            #auditar() {
+                return `Auditoría: ${this.#titular} tiene ${this.#saldo.toFixed(2)}€.`;
+            }
+
+            realizarAuditoria() {
+                return this.#auditar();
+            }
+        }
+
+        document.querySelector("button").addEventListener("click", () => {
+            const cuenta = new CuentaBancaria("Laura", 500);
+            const extracto = [
+                cuenta.consultarSaldo(),
+                cuenta.ingresar(150),
+                cuenta.retirar(100),
+                cuenta.consultarSaldo(),
+                cuenta.realizarAuditoria()
+            ];
+
+            extracto.forEach(texto => {
+                const parrafo = document.createElement("p");
+                parrafo.textContent = texto;
+                document.body.appendChild(parrafo);
+            });
+
+            document.querySelector("button").disabled = true;
+        });
+    </script>
+</body>
+</html>

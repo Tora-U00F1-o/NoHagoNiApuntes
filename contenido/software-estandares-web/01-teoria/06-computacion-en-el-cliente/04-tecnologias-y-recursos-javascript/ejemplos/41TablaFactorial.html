@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset = "UTF-8" />
+  <title>Tabla de factoriales</title>
+  <link rel="stylesheet" type="text/css" href="41TablaFactorial.css" />
+</head>
+<body>
+  <h1>Tabla de factoriales</h1>
+  <script>
+     //Version 1.1 23/10/2021 
+    function factorial(n) {
+      if (n <= 1) return n;
+      else return n*factorial(n-1);
+    }
+
+    document.write("<table>"); // Inicio de tabla border=1"
+    document.write("<tr><th>n</th><th>n!</th></tr>"); //Cabecera de tabla
+    for(var i = 1; i <= 25; i++) { //Generando 25 filas
+      document.write("<tr><td>" + i + "</td><td>" + factorial(i) + "</td></tr>");
+    }
+    document.write("</table>"); //Fin de tabla
+    document.write("<p>Generada en la fecha: " + new Date() +"</p>" );
+  </script>
+
+	<footer>
+		<a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    <a href="http://jigsaw.w3.org/css-validator/check/referer"> <img src="CSS3.png" alt="CSS3 Válido!" /></a>
+	</footer>
+</body>
+</html>

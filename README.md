@@ -18,6 +18,8 @@ Los botones **Atrás y Adelante** del navegador y del ratón recorren las asigna
 
 ## Añadir una unidad
 
+El bloque **Teoría → Computación en el Servidor** de Software y Estándares para la Web incorpora tres temas: Computación en el Servidor, El lenguaje PHP y PHP y MySQL. Incluye los tres PDF originales (358 páginas), 23 figuras y los 144 archivos de ejercicios PHP conservados. Consulta el [inventario y alcance del bloque](contenido/software-estandares-web/01-teoria/07-computacion-en-el-servidor/LEEME.md). Esta incorporación corresponde a la fase de apuntes; sus resúmenes, claves y test se generan por separado.
+
 1. Crea `contenido/<slug-asignatura>/<numero>-<slug-unidad>/unidad.md`.
 2. Copia la cabecera del ejemplo de JDBC y cambia `id`, `asignatura`, `unidad`, `titulo`, `orden` y `resumen`. `id` y el nombre de la carpeta de asignatura usan minúsculas, números y guiones. `unidad` y `orden` son enteros positivos.
 3. Pon en la misma carpeta imágenes, PDF u otros adjuntos y enlázalos por su nombre relativo. Si hay PDF de origen, escribe `fuente: nombre.pdf` en la cabecera.
@@ -37,7 +39,7 @@ El resumen admite las mismas tablas, código, bloques especiales y enlaces relat
 
 La plataforma detecta los `.csv` de `test/` dentro de cada unidad. El selector agrupa por asignatura y unidad, ordena los niveles **fácil → medio → difícil** y permite buscar y filtrar. El botón **Test de esta unidad** abre directamente sus cuestionarios.
 
-Software y Estándares para la Web incluye **48 test y 2.400 preguntas**: tres niveles de 50 preguntas en cada una de sus 16 unidades de teoría y seminarios. Cada unidad tiene también **Claves de examen**, con conceptos, casos límite y criterios para opciones combinadas. Las prácticas quedan fuera.
+Software y Estándares para la Web incluye **60 test y 3.000 preguntas**: tres niveles de 50 preguntas en 20 unidades de teoría y seminarios (las 16 anteriores más los cuatro temas de **Computación en el Cliente**, todos con `unidad.md`, `resumen.md`, `examen.md` y tres niveles de test). Los tres temas recién añadidos en **Computación en el Servidor** disponen por ahora solo de `unidad.md` (sin resúmenes, claves ni test en esta fase), y las prácticas quedan fuera de los cuestionarios.
 
 ```text
 contenido/software-estandares-web/01-teoria/03-tecnologias-xml/04-xpath/
@@ -59,9 +61,9 @@ Los cuestionarios generales sin unidad siguen en `contenido/cuestionarios/`. Los
 
 `examen.md` usa la misma cabecera y Markdown que `unidad.md`. Se abre con **Claves de examen**, se comparte con `&vista=examen` y se comprueba con `npm run check`. Resumen y claves son documentos distintos.
 
-Para mantener los bancos de SEW, edita las fichas y casos explícitos de `scripts/sew-banks/` y ejecuta `npm run generate:sew-tests`. El generador escribe CSV UTF-8 y las guías, con orden de respuestas estable. Después ejecuta `npm test`, `npm run check` y `npm run build`. La comprobación valida recuentos, opciones, una respuesta correcta, ausencia de enunciados repetidos y referencias exactas. Las preguntas combinadas explican y enlazan cada afirmación por separado.
+Para mantener los bancos de SEW, edita las fichas o los bancos explícitos registrados mediante `.questions.json` en `scripts/sew-banks/` y ejecuta `npm run generate:sew-tests`. El generador escribe CSV UTF-8 con orden de respuestas estable (10 por posición en bancos explícitos) y conserva las guías de las unidades con banco explícito. Para regenerar únicamente unidades concretas sin sobrescribir `examen.md` en las tradicionales, usa `--unit=<id>` y `--tests-only`. Después ejecuta `npm test`, `npm run check` y `npm run build`. La comprobación valida recuentos, opciones, una respuesta correcta, ausencia de enunciados repetidos y referencias exactas. Las preguntas combinadas explican y enlazan cada afirmación por separado.
 
-La [guía de prompts](prompts/prompt_guiaDeUso.md) permite generar por separado la unidad desde un PDF, el resumen y los aspectos clave, o los test. El [prompt global](prompts/prompt_generarTodoDesdePdf.md) prepara todo desde el PDF original, incluidas las figuras útiles extraídas y un ZIP completo. Los prompts separados limitan las escrituras a sus documentos; antes de usar el generador SEW, revisa que también reescribe las guías `examen.md`.
+La [guía de prompts](prompts/prompt_guiaDeUso.md) permite generar por separado la unidad desde un PDF, el resumen y los aspectos clave, o los test. El [prompt global](prompts/prompt_generarTodoDesdePdf.md) prepara todo desde el PDF original, incluidas las figuras útiles extraídas y un ZIP completo. Los prompts separados limitan las escrituras a sus documentos; antes de usar el generador SEW de forma global, revisa que en las unidades tradicionales también reescribe las guías `examen.md` si no se pasa `--tests-only`.
 
 ## Publicar en GitHub Pages
 

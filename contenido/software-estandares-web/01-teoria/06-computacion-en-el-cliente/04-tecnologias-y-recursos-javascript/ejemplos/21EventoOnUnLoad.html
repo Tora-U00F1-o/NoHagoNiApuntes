@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Manipulación del evento beforeunload</title>
+    <!-- Version 1.0 29/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo -->
+    <!-- Version 1.1 23/10/2021 usaba onUnload está retirado para evitar abusos (como ventanas emergentes inesperadas) -->
+    <!-- <body onUnload="alert('Muchas gracias por haber visitado mi sitio Web')"> -->
+    <!-- Version 1.2 01/11/2025 usa evento beforeunload -->
+    <!-- alert() en beforeunload está bloqueado: ya no se ejecuta en la mayoría de navegadores -->
+    <!-- pero se puede usar cuando avisa de salida a un nuevo enlace -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Detecta clics en enlaces
+            document.querySelectorAll('a').forEach(function (enlace) {
+                enlace.addEventListener('click', function () {
+                    alert('Muchas gracias por haber visitado mi sitio Web');
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Evento beforeunload, sustituye a onUnload</h1>
+    <h2>Evento de salida con alert() en enlaces</h2>
+    <p><a href="https://www.google.com">Visitar www.google.com</a></p>
+</body>
+</html>

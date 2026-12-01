@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>DOM-get-attr</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script>
+        //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+	    //Versión 1.1 23/10/2021 Revisión HTML y CSS
+	    //Versión 1.2 07/11/2021 jQuery 3.6.1
+        //Versión 1.3 31/10/2021 Usa https
+        function verAttrTitulo1() {
+            alert("Atributos del Título 1: id = " + $("#titulo1").attr("id"));       
+        }
+        function verAttrTitulo2() {
+            alert("Atributos del Título 2: id = " + $("#titulo2").attr("id"));       
+        }
+        function verAttrParrafo1() {
+            alert( "Atributos del párrafo 1: id = " + $("#parrafo1").attr("id"));
+        }
+        function verWeb() {
+            alert( "Atributos de <a href>: href = " + $("#web").attr("href"));
+        }
+    </script>
+</head>
+<body>
+    <h1 id="titulo1">jQuery-DOM: Ejemplo de manipulación de elementos del árbol DOM - get-attr()</h1>   
+    <h2 id="titulo2">attr(): Establece (set) o devuelve (get) atributos (value) de los elementos seleccionados</h2>   
+    <p id="parrafo1">Ejemplo desarrollado por <a href="https://web.dptoinformatica.uniovi.es/cueva/" id="web">Juan Manuel Cueva Lovelle</a>. Departamento de Informática. Universidad de Oviedo</p>
+
+            
+    <p><input type="button" Value="Título 1" onclick="verAttrTitulo1()" />
+    <input type="button" Value="Título 2" onclick="verAttrTitulo2()" />
+    <input type="button" Value="Párrafo 1" onclick="verAttrParrafo1()"/>
+    <input type="button" Value="Ver Web" onclick="verWeb()"/></p>
+        
+</body>
+</html>

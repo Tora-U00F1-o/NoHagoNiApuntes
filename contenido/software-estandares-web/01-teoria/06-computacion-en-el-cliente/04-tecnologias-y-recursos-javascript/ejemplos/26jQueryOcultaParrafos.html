@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8" />
+   <title>Oculta párrafos</title>
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+   <script>
+       //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+       //Versión 1.1 23/10/2021 Actualizado HTML
+	   //Versión 1.2 07/11/2021 Actualizado jQuery
+       //Versión 1.3 31/10/2025 Usa https
+      $(document).ready(function(){
+        $("button").click(function(){
+          $("p").hide();
+        });
+      });
+  </script>
+</head>
+ 
+<body>
+  <h1>Primer programa con jQuery</h1>
+  <h2>Ilustra el acceso a elementos HTML</h2>
+  <p>Esto es el primer párrafo.</p>
+  <p>y esto el segundo párrafo.</p>
+  <button>Oculta los párrafos</button>
+</body>
+</html>

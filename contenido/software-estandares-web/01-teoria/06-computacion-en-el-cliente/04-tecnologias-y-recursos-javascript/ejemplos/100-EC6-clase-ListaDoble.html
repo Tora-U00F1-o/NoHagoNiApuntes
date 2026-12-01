@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clase ListaDoble</title>
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class ListaDoble { 
+            constructor (nombre){ 
+                this.nombre = nombre;
+                this.listaDoble = new Array();
+            }
+            insertarEnCabeza(valor){
+                this.listaDoble.unshift(valor);
+            }
+            eliminarEnCabeza(){
+                return (this.listaDoble.shift());
+            }
+            insertarEnCola(valor){
+                this.listaDoble.push(valor);
+            }
+            eliminarEnCola(){
+                return (this.listaDoble.pop());    
+            }
+            ver(i){
+                //Muestra el elemento en la posición i
+                return this.listaDoble[i];
+            }
+            cambiar(i,valor){
+                //Cambia el elemento i por un nuevo valor
+                var indice = parseInt(i);
+                if ( (indice >= 0) && (indice < this.listaDoble.length) )
+                    this.listaDoble[i] = valor;
+            }
+            mostrar(){
+                var stringListaDoble = "<h2>" +this.nombre +"</h2>" + "<ul>";
+                for (var i in this.listaDoble) stringListaDoble += "<li>ListaDoble[" + i + "] = " + this.ver(i) + "</li>";
+                stringListaDoble += "</ul>"
+                return stringListaDoble;
+            }
+        }
+        var lista = new ListaDoble("Lista doble");
+        lista.insertarEnCabeza("Hola ¿Qué tal estás?");
+        lista.insertarEnCabeza("Muy bien, gracias");
+        lista.insertarEnCabeza(Math.PI);
+        lista.insertarEnCabeza(true);
+        lista.insertarEnCabeza([1,2,3,4,5,6,7,8,9]);
+        lista.insertarEnCabeza(Math.random());
+        lista.insertarEnCabeza((new Date()).toLocaleDateString("es-ES"));
+        lista.insertarEnCabeza((new Date()).toLocaleTimeString("es-ES"));
+        lista.insertarEnCabeza(navigator.language);
+        lista.insertarEnCabeza(Math.E);
+    </script>
+</head>
+<body>
+    <h1>ECMAScript 6.0: Ejemplo de una clase Lista doblemente enlazada en cabeza y cola</h1>
+    <p><input type="button" id = "ver" value = "Ver lista" onclick="document.getElementById('lista').innerHTML = lista.mostrar();document.getElementById('ver').disabled = true;"/> </p>
+    <section id="cabeza">
+        <h2>Insertar y borrar por la Cabeza</h2>
+        <input type="button" value = "Eliminar en cabeza" onclick="lista.eliminarEnCabeza();document.getElementById('lista').innerHTML = lista.mostrar()"/>
+        <input type = "text" id ="nuevoCabeza" value = "nuevo valor en cabeza"/>
+        <input type="button" value = "Añadir en cabeza" onclick="lista.insertarEnCabeza(document.getElementById('nuevoCabeza').value);document.getElementById('lista').innerHTML = lista.mostrar()" />
+    </section>
+    <section id="cola">
+        <h2>Insertar y borrar por la Cola</h2>
+        <input type="button" value = "Eliminar en cola" onclick="lista.eliminarEnCola();document.getElementById('lista').innerHTML = lista.mostrar()"/>
+        <input type = "text" id ="nuevoCola" value = "nuevo valor en cola"/>
+        <input type="button" value = "Añadir en cola" onclick="lista.insertarEnCola(document.getElementById('nuevoCola').value);document.getElementById('lista').innerHTML = lista.mostrar()" />
+    </section>
+    <section id="cambiar">
+        <h2>Cambiar valor o índice</h2>
+        <input type = "text" id ="cambiarValor" value = "valor"/>
+        <input type = "text" id ="cambiarIndice" value = "índice"/>
+        <input type="button" value = "Cambiar valor" onclick="lista.cambiar(document.getElementById('cambiarIndice').value, document.getElementById('cambiarValor').value); document.getElementById('lista').innerHTML = lista.mostrar()" />
+    </section>
+    <main id="lista"></main>
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

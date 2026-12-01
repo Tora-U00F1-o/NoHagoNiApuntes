@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Color de fondo</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script>
+      //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+	  //Versión 1.1 23/10/2021 Revisión HTML y CSS
+	  //Versión 1.2 07/11/2021 jQuery 3.6.1
+      //Versión 1.3 31/10/2025 Usa https
+      $(document).ready(function(){
+        $("#verde").click(function(){
+          $("p").css({backgroundColor:'green'});
+        });
+        $("#amarillo").click(function(){
+          $("p").css({backgroundColor:'yellow'});
+        });
+        $("#azul").click(function(){
+          $("p").css({backgroundColor:'blue'});
+        });
+        $("#negro").click(function(){
+          $("p").css({backgroundColor:'black'});
+        });
+        $("#blanco").click(function(){
+          $("p").css({backgroundColor:'white'});
+        });
+      });
+    </script>
+</head>
+<body>
+  <h1>jQuery y CSS</h1>
+  <h2>Ilustra el cambio del color de fondo</h2>
+  <p>Este es el primer párrafo al que se modifica el color de fondo pulsando los botones.</p>
+  <p>Este es el segundo párrafo al que se modifica el color de fondo pulsando los botones.</p>
+  <button id="verde">Color Verde</button>
+  <button id="amarillo">Color amarillo</button>
+  <button id="azul">Color azul</button>
+  <button id="negro">Color negro</button>
+  <button id="blanco">Color blanco</button>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>jQuery, JSON y archivos</title>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1> jQuery carga el archivo Oviedo.json en formato <a href="http://www.json.org/json-es.html">JSON</a></h1> 
+    <main id="ficha"></main>
+    <script>
+      // Versión 1.2 23/10/2021 
+        $.getJSON('Oviedo.json', function(datos) {
+            var output="<ul>";
+            output += "<li>Ciudad: " + datos.name + "</li>";
+            output += "<li>País: " + datos.sys.country + "</li>";
+            output += "<li>Temperatura:" + datos.main.temp +" grados Celsius</li>";
+            output += "<li>Presión:" + datos.main.pressure +" milibares</li>";
+            output += "<li>Humedad:" + datos.main.humidity +" %</li>"; 
+            output+="</ul>";
+            document.getElementById("ficha").innerHTML=output;
+        });
+        
+/* Archivo de texto en formato JSON denominado Oviedo.json
+{
+  "coord": {
+    "lon": -5.84,
+    "lat": 43.36
+  },
+  "weather": [
+    {
+      "id": 800,
+      "main": "Clear",
+      "description": "cielo claro",
+      "icon": "01d"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 13,
+    "pressure": 1020,
+    "humidity": 47,
+    "temp_min": 13,
+    "temp_max": 13
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 2.6,
+    "deg": 230
+  },
+  "clouds": {
+    "all": 0
+  },
+  "dt": 1511258400,
+  "sys": {
+    "type": 1,
+    "id": 5466,
+    "message": 0.0073,
+    "country": "ES",
+    "sunrise": 1511249091,
+    "sunset": 1511283211
+  },
+  "id": 3114711,
+  "name": "Oviedo",
+  "cod": 200
+}
+*/
+        
+</script>
+<footer>
+  <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+</footer>
+</body>
+</html>   

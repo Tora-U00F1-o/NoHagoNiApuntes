@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fecha y hora</title>
+</head>
+<body>
+  <h1></h1>
+  <h2></h2>
+  <h3></h3>
+  <h3></h3>
+  <h3></h3>
+
+  <script>
+    let fecha = new Date();
+
+    let diasSemana = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    let diaSemana = diasSemana[fecha.getDay()];
+
+    let dia = fecha.getDate();
+    let mes = fecha.getMonth() + 1;
+    let any = fecha.getFullYear();
+    let hora = fecha.getHours();
+    let minuto = fecha.getMinutes();
+    let segundo = fecha.getSeconds();
+
+    if (dia < 10) dia = "0" + dia;
+    if (mes < 10) mes = "0" + mes;
+    if (hora < 10) hora = "0" + hora;
+    if (minuto < 10) minuto = "0" + minuto;
+    if (segundo < 10) segundo = "0" + segundo;
+
+    let saludo = "";
+    if (fecha.getHours() > 5 && fecha.getHours() < 14) 
+      saludo = "Buenos días";
+    else if (fecha.getHours() >= 14 && fecha.getHours() < 20) 
+      saludo = "Buenas tardes";
+    else 
+      saludo = "Buenas noches";
+
+    document.getElementsByTagName("h1")[0].textContent = saludo;
+    document.getElementsByTagName("h2")[0].textContent = "Fecha completa: " + fecha.toString();
+    document.getElementsByTagName("h3")[0].textContent = "Día de la semana: " + diaSemana;
+    document.getElementsByTagName("h3")[1].textContent = "Fecha: " + dia + " / " + mes + " / " + any;
+    document.getElementsByTagName("h3")[2].textContent = "Hora: " + hora + " : " + minuto + " : " + segundo;
+  </script>
+
+  <footer>
+  <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+ </footer>
+</body>
+</html>

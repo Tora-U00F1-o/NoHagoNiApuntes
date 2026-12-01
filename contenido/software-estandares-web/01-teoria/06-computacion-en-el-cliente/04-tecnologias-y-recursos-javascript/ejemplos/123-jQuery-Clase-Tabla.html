@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ocultar y mostrar tabla</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="71-jQuery-Ocultar-filas-tabla.css" />
+</head>
+    <body>
+      <h1>jQuery: Encapsulación en la clase Tabla</h1>
+      <table>
+        <tr>
+            <th>Número</th>
+            <th>Nombre</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Ratón</td>
+            <td>10</td>
+            <td>100</td>
+            <td>Alta sensibilidad</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Altavoz</td>
+            <td>15</td>
+            <td>990</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Hard Drive</td>
+            <td>35</td>
+            <td>3580</td>
+            <td>3 Tb</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>RAM</td>
+            <td>22</td>
+            <td>399</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Teclado</td>
+            <td>10</td>
+            <td>3500</td>
+            <td>Inalámbrico</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Router Wi-Fi</td>
+            <td>&nbsp;</td>
+            <td>3990</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>SSD</td>
+            <td>62</td>
+            <td>3000</td>
+            <td>512 Mb</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Procesador Intel</td>
+            <td>5</td>
+            <td>7000</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>Audífonos</td>
+            <td>&nbsp;</td>
+            <td>350</td>
+            <td>Con eliminación de ruidos</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>Monitor</td>
+            <td>25</td>
+            <td>1990</td>
+            <td>&nbsp;</td>
+        </tr>
+      </table>
+
+      <p>
+        <button>Ocultar filas con elementos vacios</button>
+        <button>Mostrar todas las filas</button>
+     </p>
+    <script>
+    //Versión 1.0 31/10/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+  
+    class Tabla {
+          constructor() {
+                $(document).ready(function () {
+                    $("table td").each(function () {
+                        var textoCelda = $(this).text();
+                        if ($.trim(textoCelda) === '') {
+                            $(this).css('background-color', 'cyan');
+                        }
+                    });
+
+                    // Botón 1: Ocultar filas con celdas vacías
+                    $("button").eq(0).click(function () {
+                        $("table tr").each(function () {
+                            let vacia = false;
+                            $(this).find("td").each(function () {
+                                if ($.trim($(this).text()) === '') {
+                                    vacia = true;
+                                }
+                            });
+                            if (vacia) {
+                                $(this).hide();
+                            }
+                        });
+                    });
+
+                    // Botón 2: Mostrar todas las filas
+                    $("button").eq(1).click(function () {
+                        $("table tr").show();
+                    });
+                });
+          }
+    }
+    new Tabla();
+    </script>
+     </body>
+</html>

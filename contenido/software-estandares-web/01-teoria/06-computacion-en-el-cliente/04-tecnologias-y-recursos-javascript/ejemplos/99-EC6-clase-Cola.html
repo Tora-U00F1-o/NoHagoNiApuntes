@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clase Cola</title>
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class ColaFIFO { 
+            constructor (nombre){ 
+                this.nombre = nombre;
+                this.cola = new Array();
+            }
+            encolar(valor){
+                this.cola.unshift(valor);
+            }
+            desencolar(){
+                return (this.cola.pop());
+            }
+            mostrar(){
+                var stringCola = "<h2>" +this.nombre +"</h2>" + "<ul>";
+                for (var i in this.cola) stringCola += "<li>Cola[" + i + "] = " + this.cola[i] + "</li>";
+                stringCola += "</ul>"
+                return stringCola;
+            }
+        }
+        var cola = new ColaFIFO("Cola FIFO");
+        cola.encolar("Hola ¿Qué tal estás?");
+        cola.encolar("Muy bien, gracias");
+        cola.encolar(Math.PI);
+        cola.encolar(true);
+        cola.encolar([1,2,3,4,5,6,7,8,9]);
+        cola.encolar(Math.random());
+        cola.encolar((new Date()).toLocaleDateString("es-ES"));
+        cola.encolar((new Date()).toLocaleTimeString("es-ES"));
+        cola.encolar(navigator.language);
+        cola.encolar(Math.E);
+    </script>
+</head>
+<body>
+    <h1>ECMAScript 6.0: Ejemplo de una clase Cola</h1>
+    <input type="button" id = "ver" value = "Ver cola" onclick="document.getElementById('cola').innerHTML = cola.mostrar();document.getElementById('ver').disabled = true;"/>
+    <input type="button" value = "Sacar de la cola" onclick="cola.desencolar();document.getElementById('cola').innerHTML = cola.mostrar()"/>
+    <input type = "text" id ="nuevo" value = "nuevo valor en la cola"/>
+    <input type="button" value = "Añadir a la cola" onclick="cola.encolar(document.getElementById('nuevo').value);document.getElementById('cola').innerHTML = cola.mostrar()" />
+    <main id="cola"></main>
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

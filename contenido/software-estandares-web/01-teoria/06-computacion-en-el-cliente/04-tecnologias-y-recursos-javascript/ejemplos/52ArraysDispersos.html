@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Arrays Dispersos</title>
+    <script>
+        // Clase para agregar elementos al árbol DOM
+        // Versión 1.0 03/11/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+        class ElementoDOM {
+            agregarTitulo1(texto) {
+                const h1 = document.createElement('h1');
+                h1.textContent = texto;
+                document.body.appendChild(h1);
+            }
+            agregarTitulo2(texto) {
+                const h2 = document.createElement('h2');
+                h2.textContent = texto;
+                document.body.appendChild(h2);
+            }
+            agregarParrafo(texto) {
+                const p = document.createElement('p');
+                p.textContent = texto;
+                document.body.appendChild(p);
+            }
+        }
+    </script>
+</head>
+<body>
+    <script>
+        //Versión 1.0 23/03/2011 Array numérico
+        //Versión 1.1 23/10/2021 Cambios HTML
+        //Versión 1.2 03/11/2025 Elimina Document.write()
+
+        const dom = new ElementoDOM();
+        dom.agregarTitulo1('Arrays dispersos y heterogéneos');
+      
+        let  miArray = new Array();
+
+        miArray[0] = "Juan Manuel";
+        miArray[25] = 27.7;
+        miArray[30] = true;
+        miArray[40] = false;
+        miArray[50] = 25;
+        miArray[75] = Math.E
+
+        dom.agregarTitulo2('Recorrer mi Array disperso');
+
+        for (let i = 0; i < miArray.length; i++) { 
+          if (miArray[i]!=null)
+              dom.agregarParrafo('mi array[' + i + ']= ' + miArray[i]);
+         }
+    </script>
+</body>
+</html>

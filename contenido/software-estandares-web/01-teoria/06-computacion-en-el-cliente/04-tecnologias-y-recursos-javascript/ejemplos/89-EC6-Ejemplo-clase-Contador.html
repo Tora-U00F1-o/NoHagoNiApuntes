@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Contador</title>
+</head>
+<body>
+    <h1>ECMAScript 6.0: Ejemplo de una clase Contador</h1>   
+    <script>
+        // Versión 1.2 23/10/2021 
+        "use strict";
+        class Contador { 
+            constructor (nombre){ 
+                this.nombre = nombre;
+                this.cuenta = 0;
+            }
+            incrementar(){
+                this.cuenta++;
+                return (this.nombre + " ++ Incrementado");
+            }
+            decrementar(){
+                this.cuenta--;
+                return (this.nombre + " -- Decrementado");
+            }
+            ver(){
+                return (this.nombre+ " = " +this.cuenta);
+            }
+        }
+        document.write("<p>------- Mi primer contador --------</p>");
+        var contador1 = new Contador("miPrimerContador");
+        document.write("<p>" + contador1.ver() + "</p>");
+        document.write("<p>" + contador1.decrementar() + "</p>");
+        document.write("<p>" + contador1.ver() + "</p>");
+        document.write("<p>" + contador1.incrementar() + "</p>");
+        document.write("<p>" + contador1.ver() + "</p>");
+        document.write("<p>" + contador1.incrementar() + "</p>");
+        document.write("<p>" + contador1.ver() + "</p>");
+        document.write("<p>" + contador1.incrementar() + "</p>");
+        document.write("<p>" + contador1.ver() + "</p>");
+        document.write("<p>" + contador1.incrementar() + "</p>");
+        document.write("<p>" + contador1.ver() + "</p>");
+        // miSegundoContador
+        document.write("<p>------- Mi segundo contador -------</p>");
+        var contador2 = new Contador("miSegundoContador");
+        document.write("<p>" + contador2.ver() + "</p>");
+        document.write("<p>" + contador2.incrementar() + "</p>");
+        document.write("<p>" + contador2.ver() + "</p>");
+        document.write("<p>" + contador2.incrementar() + "</p>");
+        document.write("<p>" + contador2.ver() + "</p>");
+        document.write("<p>" + contador2.incrementar() + "</p>");
+        document.write("<p>" + contador2.ver() + "</p>");
+        document.write("<p>" + contador2.incrementar() + "</p>");
+        document.write("<p>" + contador2.ver() + "</p>");
+        document.write("<p>" + contador2.incrementar() + "</p>");
+        document.write("<p>" + contador2.ver() + "</p>");
+        document.write("<p>" + contador2.decrementar() + "</p>");
+        document.write("<p>" + contador2.ver() + "</p>");
+    </script>      
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

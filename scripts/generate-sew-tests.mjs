@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { makeCatalog } from './catalog.mjs';
@@ -21,7 +21,60 @@ function shuffled(values, seed) {
   return result;
 }
 
-for (const unit of subject.units.filter(u => !u.id.startsWith('practicas-'))) {
+const requestedUnits = process.argv.slice(2).filter(arg => arg.startsWith('--unit=')).map(arg => arg.slice(7));
+const testsOnly = process.argv.includes('--tests-only');
+const targetUnits = subject.units.filter(u => !u.id.startsWith('practicas-') && (!requestedUnits.length || requestedUnits.includes(u.id)));
+for (const id of requestedUnits) if (!targetUnits.some(unit => unit.id === id)) throw new Error(`Unidad no encontrada: ${id}`);
+
+for (const unit of targetUnits) {
+  // Bancos explícitos: cada pregunta tiene sus propios distractores y explicación.
+  // Sus guías se redactan aparte y nunca se reemplazan al regenerar los CSV.
+  const explicitBank = join(root, 'scripts', 'sew-banks', unit.id + '.questions.json');
+  const hasExplicitBank = await access(explicitBank).then(() => true, () => false);
+  if (hasExplicitBank) {
+    const bank = JSON.parse(await readFile(explicitBank, 'utf8'));
+    const markdown = await readFile(join(root, unit.path), 'utf8');
+    const anchors = new Set([...markdown.matchAll(/^#{2,3} (.+)$/gm)].map(m => slug(m[1])));
+    const directory = join(root, unit.path, '..', 'test');
+    const rowsByLevel = {};
+    const seen = new Set();
+    const levels = {
+      facil: ['Fácil', 30, 'Fundamentos, definiciones, identificación y sintaxis esencial. 50 preguntas con respuesta única, explicación y referencia exacta.'],
+      medio: ['Medio', 45, 'Aplicación de reglas, interpretación de ejemplos y comparación de conceptos. 50 preguntas con respuesta única, explicación y referencia exacta.'],
+      dificil: ['Difícil', 60, 'Razonamiento con varias condiciones, excepciones, límites y casos complejos. 50 preguntas con respuesta única, explicación y referencia exacta.'],
+    };
+    for (const [level, [label, minutes, description]] of Object.entries(levels)) {
+      if (typeof bank[level] !== 'string' || !/^[a-z0-9-]+\.(facil|medio|dificil)\.txt$/.test(bank[level])) throw new Error(`${unit.id}: fuente explícita inválida`);
+      const source = await readFile(join(root, 'scripts', 'sew-banks', bank[level]), 'utf8');
+      const lines = source.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
+      if (lines.length !== 50) throw new Error(`${unit.id}/${level}: se esperan 50 preguntas, hay ${lines.length}`);
+      const positions = shuffled(Array.from({ length: 50 }, (_, k) => k % 5), `${unit.id}/${level}/positions`);
+      const rows = lines.map((line, i) => {
+        const fields = line.split('§').map(s => s.trim());
+        if (fields.length !== 8 || fields.some(s => !s)) throw new Error(`${unit.id}/${level}:${i + 1}: se esperan ocho campos`);
+        const [anchor, question, correct, ...rest] = fields;
+        const explanation = rest[4];
+        if (!anchors.has(anchor) || seen.has(question) || explanation.length < 20) throw new Error(`${unit.id}/${level}:${i + 1}: ancla, enunciado o explicación inválidos`);
+        seen.add(question);
+        const reference = `${subject.id}/${unit.id}#${anchor}`;
+        for (const match of explanation.matchAll(/Referencia:\s+([a-z0-9/-]+#[a-z0-9-]+)/g)) {
+          const [key, extraAnchor] = match[1].split('#');
+          if (key !== `${subject.id}/${unit.id}` || !anchors.has(extraAnchor)) throw new Error(`${unit.id}: referencia adicional inválida ${match[1]}`);
+        }
+        // Permutación equilibrada y estable (10 por posición); evita ciclos predecibles.
+        const alternatives = shuffled(rest.slice(0, 4), `${unit.id}/${level}/${i}`);
+        const position = positions[i];
+        alternatives.splice(position, 0, correct);
+        if (new Set(alternatives).size !== 5) throw new Error(`${unit.id}/${level}:${i + 1}: opciones repetidas`);
+        return [question, position + 1, explanation, reference, ...alternatives];
+      });
+      rowsByLevel[level] = `# titulo: ${unit.title} — ${label}\n# asignatura: ${subject.title}\n# unidad: ${unit.id}\n# dificultad: ${level}\n# descripcion: ${description}\n# tiempo: ${minutes}\npregunta,correcta,explicacion,referencia,opcion_1,opcion_2,opcion_3,opcion_4,opcion_5\n` + rows.map(row => row.map(csv).join(',')).join('\n') + '\n';
+    }
+    await mkdir(directory, { recursive: true });
+    for (const [level, output] of Object.entries(rowsByLevel)) await writeFile(join(directory, level + '.csv'), output);
+    console.log(`${unit.title}: 3 × 50 preguntas explícitas; guías conservadas`);
+    continue;
+  }
   const source = await readFile(join(root, 'scripts', 'sew-banks', unit.id + '.txt'), 'utf8');
   const cards = source.split(/\r?\n/).filter(line => line && !line.startsWith('#')).map((line, i) => {
     const fields = line.split('§').map(s => s.trim());
@@ -102,6 +155,10 @@ for (const unit of subject.units.filter(u => !u.id.startsWith('practicas-'))) {
     const description = { facil: 'Conceptos y reglas fundamentales', medio: 'Casos de aplicación y comparación de reglas', dificil: 'Discriminación de afirmaciones, excepciones y combinaciones de conceptos' }[level];
     const text = `# titulo: ${unit.title} — ${names[level]}\n# asignatura: ${subject.title}\n# unidad: ${unit.id}\n# dificultad: ${level}\n# descripcion: ${description}. 50 preguntas con una sola respuesta correcta y explicación.\n# tiempo: ${minutes}\npregunta,correcta,explicacion,referencia,opcion_1,opcion_2,opcion_3,opcion_4,opcion_5\n` + questions.map(q => q.map(csv).join(',')).join('\n') + '\n';
     await writeFile(join(directory, 'test', level + '.csv'), text);
+  }
+  if (testsOnly) {
+    console.log(`${unit.title}: 3 × 50 preguntas; guía conservada`);
+    continue;
   }
   const groups = new Map();
   for (const card of cards) {

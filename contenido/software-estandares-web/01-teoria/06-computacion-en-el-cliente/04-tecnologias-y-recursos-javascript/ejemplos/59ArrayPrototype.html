@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prototype con Array</title>
+  <script> 
+      // Clase para agregar elementos al árbol DOM
+      // Versión 1.0 03/11/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+      class ElementoDOM {
+          agregarTitulo1(texto) {
+              const h1 = document.createElement('h1');
+              h1.textContent = texto;
+              document.body.appendChild(h1);
+          }
+          agregarTitulo2(texto) {
+              const h2 = document.createElement('h2');
+              h2.textContent = texto;
+              document.body.appendChild(h2);
+          }
+          agregarParrafo(texto) {
+              const p = document.createElement('p');
+              p.textContent = texto;
+              document.body.appendChild(p);
+          }
+      }
+      // Prototype con Arrays
+      // Versión 1.00 21/03/2011 Juan Manuel Cueva Lovelle.Universidad de Oviedo
+      // Versión 1.01 16/11/2022 revisión HTML
+      // Versión 1.02 05/11/2025 Eliminado document.write()
+
+      //En este caso se definen nuevos métodos y propiedades para el objeto Array
+      //Estos métodos y propiedades estarán disponible para TODOS los objetos Array
+      //Peligroso
+      //No es aconsejable modificar Array si otras bibliotecas usan el objeto Array estándar
+      //No es aconsejable modificar objetos estándar, pero se puede
+
+      Array.prototype.nombre = ""; 
+      
+      Array.prototype.mayusculas = function () {
+          const dom = new ElementoDOM();
+          dom.agregarParrafo("Pasa a mayúsculas el Arrray: " + Array.nombre)
+
+          for (let i = 0; i < this.length; i++) {
+              if (typeof this[i] === "string") {
+                  this[i] = this[i].toUpperCase();
+              }
+          }
+      };
+
+      Array.prototype.ver = function () {
+          const dom = new ElementoDOM();
+          dom.agregarParrafo("Muestra los elementos del Array: " + Array.nombre);
+          for (let i = 0; i < this.length; i++) {
+              dom.agregarParrafo("Array[" + i + "] = " + this[i]);
+          }
+      };
+  </script>
+</head>
+<body>
+  <script>
+      const dom = new ElementoDOM();
+      dom.agregarTitulo1('Array Prototype')
+
+      let misAutos = new Array();
+      Array.nombre = "misAutos";
+      misAutos[0] = "Tesla";
+      misAutos[1] = "Hiunday";
+      misAutos[2] = "BMW";
+      misAutos[3] = "Rover";
+      misAutos[4] = "Nissan";
+
+      dom.agregarTitulo2("Array: " + Array.nombre);
+      //Llamada al nuevo método definido con prototype
+      misAutos.ver();
+       //Llamada a un método predefinido
+      misAutos.sort();
+      dom.agregarTitulo2("Array ordenado: " + Array.nombre);
+      //Llamada al nuevo método definido con prototype   
+      misAutos.ver();
+      //Llamada al nuevo método definido con prototype
+      misAutos.mayusculas();
+      dom.agregarTitulo2("Array en mayúsculas: " + Array.nombre);
+      //Llamada al nuevo método definido con prototype
+      misAutos.ver();
+  </script>
+</body>
+</html>

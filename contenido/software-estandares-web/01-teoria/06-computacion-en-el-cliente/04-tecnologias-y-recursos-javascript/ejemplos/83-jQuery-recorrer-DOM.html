@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>jQuery-recorrer-DOM</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+</head>
+<body>
+    <h1>jQuery-recorrer-DOM</h1>
+    <h2>each(): Ejecuta una función de cada elemento emparejado</h2>
+    <h3>parent(): Devuelve el elemento padre directo</h3>
+    <p>Ejemplo desarrollado por <a href="https://web.dptoinformatica.uniovi.es/cueva/index.html">Juan Manuel Cueva Lovelle</a></p>
+    <p>Departamento de Informática. Universidad de Oviedo</p>
+    <script>
+        //Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+        //Versión 1.1 23/10/2021 Revisión HTML y CSS
+        //Versión 1.2 07/11/2021 jQuery 3.6.1
+        //Versión 1.3 01/11/2025 usa https
+        $("*", document.body).each(function () {
+            var etiquetaPadre = $(this).parent().get(0).tagName;
+            $(this).prepend(document.createTextNode("Etiqueta padre : <" + etiquetaPadre + "> elemento : <" + $(this).get(0).tagName + "> valor: "));
+        });
+    </script>
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

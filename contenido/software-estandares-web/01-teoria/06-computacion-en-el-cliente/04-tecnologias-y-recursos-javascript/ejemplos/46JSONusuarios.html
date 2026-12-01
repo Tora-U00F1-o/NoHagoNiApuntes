@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Objetos con JSON</title>
+</head>
+<body>
+    <h1> Creación de objetos usando <a href="http://www.json.org/json-es.html">JSON</a></h1> 
+    <main id="listaUsuarios"></main>
+    <script>
+        //Version 1.2 06/11/2026 
+        //Carga directa de datos en formato JSON
+    
+        let lista = {"usuarios":[
+                {
+                    "nombre":"Juan Manuel",
+                    "apellidos":"Cueva Lovelle",
+                    "nacimiento": {
+                        "dia":29,
+                        "mes":"Marzo",
+                        "año":2000
+                }
+            },
+                {
+                    "nombre":"Cristina",
+                    "apellidos":"García Solana",
+                    "nacimiento": {
+                    "dia":5,
+                    "mes":"Mayo",
+                    "año":2005  
+                }
+            }
+        ]};
+        
+        let output="<ul>";    
+        for (var i in lista.usuarios) {
+            output+="<li>" + lista.usuarios[i].nombre + " " + lista.usuarios[i].apellidos + " - " +         lista.usuarios[i].nacimiento.dia+"/"+lista.usuarios[i].nacimiento.mes+"/"+lista.usuarios[i].nacimiento.año+"</li>";
+            }
+        output+="</ul>";
+        document.getElementById("listaUsuarios").innerHTML=output;
+    </script>
+    <footer>
+		<a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+	</footer>
+</body>
+</html>
+

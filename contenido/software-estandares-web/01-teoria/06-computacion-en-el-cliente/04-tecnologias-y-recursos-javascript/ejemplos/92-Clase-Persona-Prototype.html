@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Clases y prototype</title>
+    <script>
+        //Version 1.1 23/10/2021 
+        "use strict";
+        class Persona{ 
+            constructor (nombre, apellidos, fechaNacimiento){ 
+                this.nombre = nombre;
+                this.apellidos = apellidos;
+                this.fechaNacimiento = new Date(fechaNacimiento);
+            }
+            edad(){
+                var hoy = new Date();
+                var unDiaMiliSegundos = 1000 * 60 * 60 * 24;
+                var edadDias  = Math.floor((hoy.getTime() - this.fechaNacimiento.getTime()) / unDiaMiliSegundos);
+                var edadAños = Math.floor(edadDias / 365.256363004);
+                return edadAños;
+            }
+        }
+        Persona.prototype.nacionalidad = "";
+        Persona.prototype.ver = function (){
+            var output = "";
+            output += "<li>Nombre: " + this.nombre + "</li>";
+            output += "<li>Apellidos: " + this.apellidos + "</li>";
+            output += "<li>Edad: " + this.edad() + "</li>";
+            output += "<li>Nacionalidad: " + this.nacionalidad + "</li>";
+            return output;
+        }
+        var juan = new Persona("Juan Manuel", "Cueva Lovelle", "1958-03-29");
+        juan.nacionalidad ="Española";
+    </script>
+</head>
+<body>
+    <h1>Ejemplo de uso de prototype con clases</h1>
+    <ul>
+        <li>Todos los objetos en JavaScript tienen prototipos</li>
+        <li>Los prototipos son objetos</li>
+        <li>Todos los objetos en JavaScript heredan sus propiedades y métodos de su objeto prototipo</li>
+        <li>Todos los objetos creados con new Object() heredan sus propiedades y métodos de su objeto prototipo denominado Object.prototype</li>
+        <li>Se pueden añadir a una clase propiedades y métodos con prototype</li>
+    </ul>
+    <h2>Ejemplo de uso:</h2>
+    <p>class Persona(){}</p>
+    <p>Persona.prototype.nacionalidad = "";</p>
+    <p>Persona.prototype.ver = function (){}</p>
+	<ul id="lista"></ul>
+    <script>       
+        document.getElementById("lista").innerHTML = juan.ver();
+    </script>
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Oculta párrafos</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script>
+        //Version 1.0 01/03/2011 Juan Manuel Cueva Lovelle Universidad de Oviedo
+        //Versión 1.1 23/10/2021 Revisión HTML
+        //Versión 1.2 23/10/2021 jQuery 3.6.1
+        //Versión 1.3 31/10/2025 uso de https
+        $(document).ready(function () {
+            $("#ocultar").click(function () {
+                $("p").hide();
+            });
+            $("#mostrar").click(function () {
+                $("p").show();
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <h1>Segundo programa con jQuery</h1>
+    <h2>Ilustra el acceso a elementos HTML con id. El uso de id no es recomendable</h2>
+    <p>Esto es el primer párrafo.</p>
+    <p>y esto el segundo párrafo.</p>
+    <button id="ocultar">Ocultar párrafos</button>
+    <button id="mostrar">Mostrar párrafos</button>
+</body>
+</html>

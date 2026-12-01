@@ -1,0 +1,11 @@
+/* 
+107-objetoMapaDinamicoGoogle.css
+Versión 2.0 18/noviembre/2018 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+Version 2.1 23/10/2021 */
+
+/* Siempre debe ponerse explícitamente la altura del mapa, definiendo el tamaño del elemento que contiene el mapa*/
+/*Especificidad 100*/
+#mapa {
+   width:100%; 
+   height:50vw; 
+  }

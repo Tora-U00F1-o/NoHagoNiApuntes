@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clima con OpenWeatherMap</title>
+</head>
+<body>
+    <h2>Consulta el clima</h2>
+    <input type="text" class="ciudad" placeholder="Escribe una ciudad">
+    <button class="consultar">Consultar</button>
+    <p class="resultado"></p>
+
+    <script>
+        class ClimaAPI {
+            constructor(apiKey) {
+                this.apiKey = apiKey;
+                this.urlBase = 'https://api.openweathermap.org/data/2.5/weather';
+                this.boton = document.querySelector('.consultar');
+                this.entrada = document.querySelector('.ciudad');
+                this.resultado = document.querySelector('.resultado');
+                this.inicializar();
+            }
+
+            inicializar() {
+                this.boton.addEventListener('click', () => this.consultarClima());
+            }
+
+            async consultarClima() {
+                const ciudad = this.entrada.value.trim();
+                if (!ciudad) {
+                    this.resultado.textContent = 'Escribe una ciudad válida.';
+                    return;
+                }
+
+                const url = `${this.urlBase}?q=${encodeURIComponent(ciudad)}&appid=${this.apiKey}&units=metric&lang=es`;
+
+                try {
+                    const respuesta = await fetch(url);
+                    if (!respuesta.ok) throw new Error('Ciudad no encontrada');
+                    const datos = await respuesta.json();
+                    const temp = datos.main.temp;
+                    const descripcion = datos.weather[0].description;
+                    this.resultado.textContent = `Temperatura: ${temp}°C, Clima: ${descripcion}`;
+                } catch (error) {
+                    this.resultado.textContent = 'Error al obtener el clima: ' + error.message;
+                }
+            }
+        }
+
+        // Reemplaza con tu clave API de OpenWeatherMap
+        const miClaveAPI = "TU_API_KEY_OPENWEATHER";
+        new ClimaAPI(miClaveAPI);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Geolocalización en un mapa</title>
+    <link rel="stylesheet" type="text/css" href="25GeolocalizacionMapa.css" />
+</head>
+<body>
+  <h1>Geolocalización en un mapa</h1>
+  <main id="map"></main>  
+  <script>
+        //Version 1.1 23/10/2021 
+        var map;
+        function initMap() {
+          map = new google.maps.Map(document.getElementById('map'), {
+          center: {lat: 43.3672702, lng: -5.8502461},
+          zoom: 8
+          });
+        }
+  </script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_GOOGLE_MAPS&callback=initMap" async defer>
+  </script>
+  <footer>
+    <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    <a href="http://jigsaw.w3.org/css-validator/check/referer"> <img src="CSS3.png" alt="CSS3 Válido!" /></a>
+  </footer>
+</body>
+</html>  
+    

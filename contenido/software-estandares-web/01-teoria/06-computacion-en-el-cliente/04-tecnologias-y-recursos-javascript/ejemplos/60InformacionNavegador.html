@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Información del navegador</title>
+</head>
+<body>
+    <h1>Abre la consola para ver la información del navegador</h1>
+    <script>
+        console.log("Información del navegador:");
+        console.log("Lenguaje del navegador       :", navigator.language);
+        console.log("Nombre del navegador         :", navigator.appName);
+        console.log("Nombre del código            :", navigator.appCodeName);
+        console.log("Versión del navegador        :", navigator.appVersion);
+        console.log("¿Java activo?                :", navigator.javaEnabled());
+        console.log("¿Cookies activas?            :", navigator.cookieEnabled);
+        console.log("Plataforma                   :", navigator.platform);
+        console.log("Número de plugins            :", navigator.plugins.length);
+
+        for (let i = 0; i < navigator.plugins.length; i++) {
+            console.log(`Plugin[${i}]                  :`, navigator.plugins[i].name);
+        }
+
+        console.log("UserAgent                    :", navigator.userAgent);
+        console.log("Vendedor                     :", navigator.vendor);
+        console.log("¿Conectado a internet?       :", navigator.onLine);
+        console.log("Producto                     :", navigator.product);
+
+        if (navigator.geolocation) {
+            console.log("Geolocalización disponible en este navegador");
+        } else {
+            console.log("Geolocalización NO disponible en este navegador");
+        }
+    </script>
+</body>
+</html>

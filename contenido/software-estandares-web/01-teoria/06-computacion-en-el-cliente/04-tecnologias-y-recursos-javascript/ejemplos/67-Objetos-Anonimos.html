@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Objetos anónimos</title>
+</head>
+<body>
+    <h1>Objetos anónimos y con nombre</h1>
+    <h2>Objetos anónimos</h2>   
+    <script>
+        // Version 1.1 23/10/2021 
+        var f= function(objeto) {
+            document.write("<p>"+objeto.nombre+"</p>");
+            }
+        f({nombre:"Objeto anónimo"}); /* Objeto anónimo */
+        f({}); /* Objeto no definido */
+    </script>    
+        
+    <h2>Objetos con nombre</h2>    
+    <script>
+        var yo = {nombre:"Juan Manuel"}; /* Objeto con nombre */
+        f(yo);
+    </script>      
+    
+    <footer>
+        <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+    </footer>
+</body>
+</html>

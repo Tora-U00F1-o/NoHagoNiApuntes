@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Saludo</title>
+</head>
+<body>
+
+<script>
+  //Version 1.1 23/10/2021
+
+  //document.write("<h1>!Hola a todos!</h1>")
+
+  //Aunque algunos navegadores aún soportan document.write()
+  //ya no forma parte de las prácticas recomendadas
+  //podría dejar de funcionar en futuras versiones
+  
+  // Versión 1.2 23/10/2025
+  // Crea un elemento <h1> con el texto deseado.
+  const h1 = document.createElement("h1");
+  h1.textContent = "¡Hola a todos!";
+
+  //Lo inserta al principio del <body> justo antes del <footer>
+  document.body.insertBefore(h1, document.body.firstChild);
+</script>
+ <footer>
+  <a href="http://validator.w3.org/check/referer"> <img src="HTML5.png" alt=" HTML5 Válido!" /></a>
+ </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/*Version 1.1 23/10/2021 */
+
+ /* Siempre debe ponerse explicitamente la altura del mapa, definiendo el tamaño del elemento que contiene el mapa*/
+ /*Especificidad 100*/
+ #map {
+    height: 100%;
+  }

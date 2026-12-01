@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<title>Ordenación de un array numérico</title>
+	<script>
+		// Clase para agregar elementos al árbol DOM
+		// Versión 1.0 03/11/2025 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+		class ElementoDOM {
+			agregarTitulo1(texto) {
+				const h1 = document.createElement('h1');
+				h1.textContent = texto;
+				document.body.appendChild(h1);
+			}
+            agregarTitulo2(texto) {
+                const h2 = document.createElement('h2');
+                h2.textContent = texto;
+                document.body.appendChild(h2);
+            }
+			agregarParrafo(texto) {
+				const p = document.createElement('p');
+				p.textContent = texto;
+				document.body.appendChild(p);
+			}
+		}
+	</script>
+</head>
+<body>
+	<script>
+		//Versión 1.0 23/03/2011 Array numérico
+        //Versión 1.1 23/10/2021 Cambios HTML
+        //Versión 1.2 03/11/2025 Elimina Document.write() 
+		function comparacionNumericaAscendente(x,y) {
+			return x-y;
+		}
+		function comparacionNumericaDescendente(x,y) {
+			return y-x;
+		}
+		let i;
+		let misNumeros = new Array(127, 5, 40, 27, 1, 25);
+
+        const dom = new ElementoDOM();
+		dom.agregarTitulo1('Ordenación de un array numérico');
+
+        dom.agregarTitulo2('Array sin ordenar');
+		
+		for (i=0;i<misNumeros.length;i++){
+            dom.agregarParrafo('mi ´numero[' + i + ']= ' + misNumeros[i]);
+		}
+
+		misNumeros.sort(comparacionNumericaAscendente);
+
+        dom.agregarTitulo2('Array ordenado de forma ascendente');
+
+		for (i=0;i<misNumeros.length;i++){
+            dom.agregarParrafo('mi ´numero[' + i + ']= ' + misNumeros[i]);
+		}
+
+		misNumeros.sort(comparacionNumericaDescendente);
+
+        dom.agregarTitulo2('Array ordenado de forma descendente');
+
+		for (i=0;i<misNumeros.length;i++){
+			dom.agregarParrafo('mi ´numero[' + i + ']= ' + misNumeros[i]);
+		}
+	</script>
+</body>
+</html>

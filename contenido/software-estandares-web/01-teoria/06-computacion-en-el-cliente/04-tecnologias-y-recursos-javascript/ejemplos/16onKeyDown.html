@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejemplo onKeyDown</title>
+  <style>
+    section {
+      position: absolute;
+      top: 300px;
+      left: 300px;
+      height: 20px;
+      width: 20px;
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>Evento onKeyDown</h1>
+  <p>Mover el rectángulo rojo con las flechas del teclado</p>
+  
+
+  <section>
+    <h2>Rectángulo rojo</h2>
+  </section>
+
+  <script>
+    document.addEventListener("keydown", function (event) {
+      const cuadro = document.querySelector("section");
+      const paso = 5;
+
+      let top = parseInt(window.getComputedStyle(cuadro).top, 10);
+      let left = parseInt(window.getComputedStyle(cuadro).left, 10);
+
+      switch (event.key) {
+        case "ArrowLeft":
+          left -= paso;
+          break;
+        case "ArrowRight":
+          left += paso;
+          break;
+        case "ArrowUp":
+          top -= paso;
+          break;
+        case "ArrowDown":
+          top += paso;
+          break;
+      }
+
+      cuadro.style.top = top + "px";
+      cuadro.style.left = left + "px";
+    });
+  </script>
+  
+  <footer>
+    <a href="http://validator.w3.org/check/referer">
+      <img src="HTML5.png" alt="HTML5 Válido!" />
+    </a>
+  </footer>
+</body>
+</html>
+

@@ -1,0 +1,14 @@
+/* 71-jQuery-Ocultar-filas-tabla.css
+   Versión 1.0 01/03/2011 Juan Manuel Cueva Lovelle. Universidad de Oviedo
+   Versión 1.1 23/10/2021 Revisión HTML y CSS
+*/
+/* Especificidad 001*/
+table, th, td{  
+    border-style: double;
+    text-align: center;
+} 
+/* Especificidad 001*/  
+th{ 
+    background-color: yellow;
+    color:black;
+}
