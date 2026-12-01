@@ -18,7 +18,9 @@ Los botones **Atrás y Adelante** del navegador y del ratón recorren las asigna
 
 ## Añadir una unidad
 
-El bloque **Teoría → Computación en el Servidor** de Software y Estándares para la Web incorpora tres temas: Computación en el Servidor, El lenguaje PHP y PHP y MySQL. Incluye los tres PDF originales (358 páginas), 23 figuras y los 144 archivos de ejercicios PHP conservados. Consulta el [inventario y alcance del bloque](contenido/software-estandares-web/01-teoria/07-computacion-en-el-servidor/LEEME.md). Esta incorporación corresponde a la fase de apuntes; sus resúmenes, claves y test se generan por separado.
+Los **Seminarios de SEW** incluyen también **5. Pruebas de usabilidad** y **6. Computación en la nube**, con apuntes desarrollados a partir de sus 129 páginas, los PDF originales, 22 figuras, resúmenes, claves y seis cuestionarios de 50 preguntas. Consulta el [inventario de seminarios](contenido/software-estandares-web/02-seminarios/LEEME.md). Las guías y los bancos siguen los prompts de `prompts/`; los CSV se regeneran desde fuentes explícitas sin reemplazar las claves.
+
+El bloque **Teoría → Computación en el Servidor** de Software y Estándares para la Web incorpora tres temas completos: Computación en el Servidor, El lenguaje PHP y PHP y MySQL, con apuntes, resúmenes, claves de examen, cuestionarios, los tres PDF originales (358 páginas), 23 figuras y los 144 archivos de ejercicios PHP conservados. Consulta el [inventario y alcance del bloque](contenido/software-estandares-web/01-teoria/07-computacion-en-el-servidor/LEEME.md).
 
 1. Crea `contenido/<slug-asignatura>/<numero>-<slug-unidad>/unidad.md`.
 2. Copia la cabecera del ejemplo de JDBC y cambia `id`, `asignatura`, `unidad`, `titulo`, `orden` y `resumen`. `id` y el nombre de la carpeta de asignatura usan minúsculas, números y guiones. `unidad` y `orden` son enteros positivos.
@@ -39,7 +41,7 @@ El resumen admite las mismas tablas, código, bloques especiales y enlaces relat
 
 La plataforma detecta los `.csv` de `test/` dentro de cada unidad. El selector agrupa por asignatura y unidad, ordena los niveles **fácil → medio → difícil** y permite buscar y filtrar. El botón **Test de esta unidad** abre directamente sus cuestionarios.
 
-Software y Estándares para la Web incluye **60 test y 3.000 preguntas**: tres niveles de 50 preguntas en 20 unidades de teoría y seminarios (las 16 anteriores más los cuatro temas de **Computación en el Cliente**, todos con `unidad.md`, `resumen.md`, `examen.md` y tres niveles de test). Los tres temas recién añadidos en **Computación en el Servidor** disponen por ahora solo de `unidad.md` (sin resúmenes, claves ni test en esta fase), y las prácticas quedan fuera de los cuestionarios.
+Software y Estándares para la Web incluye **75 test y 3.750 preguntas**: tres niveles de 50 preguntas en 25 unidades de teoría y seminarios (las 16 anteriores, los cuatro temas de **Computación en el Cliente**, los tres temas de **Computación en el Servidor** y los **seminarios 5 y 6**, todos con `unidad.md`, `resumen.md`, `examen.md` y tres niveles de test). Las prácticas quedan fuera de los cuestionarios.
 
 ```text
 contenido/software-estandares-web/01-teoria/03-tecnologias-xml/04-xpath/

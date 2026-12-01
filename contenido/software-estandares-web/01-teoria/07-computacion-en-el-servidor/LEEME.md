@@ -4,19 +4,24 @@ Tres temas incorporados a **Teoría de Software y Estándares para la Web**, en 
 
 ## Temas y recursos
 
-| Tema | PDF revisado | Figuras | Material complementario |
+| Tema | PDF revisado | Figuras | Material de estudio completado |
 |---|---:|---:|---|
-| [Computación en el Servidor](01-computacion-servidor/unidad.md) | 27 páginas | 4 | Modelos estático y dinámico y arquitectura en capas |
-| [El lenguaje PHP](02-lenguaje-php/unidad.md) | 117 páginas | 6 | [Inventario de 144 archivos originales](02-lenguaje-php/ejemplos.md) |
-| [PHP y MySQL](03-php-mysql/unidad.md) | 214 páginas | 13 | Acceso compartido a archivos, servicios, SQL, agenda y cursos |
+| [Computación en el Servidor](01-computacion-servidor/unidad.md) | 27 páginas | 4 | `unidad.md`, `resumen.md`, `examen.md` y 3 test (150 preguntas) |
+| [El lenguaje PHP](02-lenguaje-php/unidad.md) | 117 páginas | 6 | [Inventario de 144 archivos originales](02-lenguaje-php/ejemplos.md), `unidad.md`, `resumen.md`, `examen.md` y 3 test (150 preguntas) |
+| [PHP y MySQL](03-php-mysql/unidad.md) | 214 páginas | 13 | `unidad.md`, `resumen.md`, `examen.md`, 3 test (150 preguntas) y análisis de archivos/MySQLi/PDO/DAO/cursos |
 
-**Total: 358 páginas, 23 figuras originales y 144 archivos de ejercicios.** Los tres PDF y todos los archivos de ejercicios mantienen sus nombres y bytes. La colección se guarda una sola vez en `02-lenguaje-php/Ejercicios-PHP/SEW/`, con enlaces relativos desde ambos temas que la utilizan.
+**Total del bloque: 358 páginas, 23 figuras originales, 144 archivos de ejercicios conservados, 9 documentos Markdown (`unidad.md`, `resumen.md`, `examen.md` × 3) y 9 cuestionarios CSV (450 preguntas).** Los tres PDF y todos los archivos de ejercicios mantienen sus nombres y bytes. La colección se guarda una sola vez en `02-lenguaje-php/Ejercicios-PHP/SEW/`, con enlaces relativos desde ambos temas que la utilizan.
 
 ## Guías aplicadas y alcance
 
-Se han revisado `FORMATO.md`, `.cursor/rules/estructura-apuntes.mdc`, `prompts/prompt_guiaDeUso.md` y `prompts/prompt_generarUnidad.md`. La regla de Cursor remite al antiguo `generarUnidadesMD.md`; la guía de prompts explica su consolidación en `prompt_generarUnidad.md`. La skill local de Cálculo pertenece a otra asignatura y no dirige esta incorporación.
+Se han revisado `FORMATO.md`, `.cursor/rules/estructura-apuntes.mdc`, `prompts/prompt_guiaDeUso.md`, `prompts/prompt_generarUnidad.md`, `prompts/prompt_generarResumenYAspectosClave.md`, `prompts/prompt_generarTest.md` y `contenido/cuestionarios/FORMATO_CUESTIONARIOS.md`. La regla de Cursor remite al antiguo `generarUnidadesMD.md`; la guía de prompts explica su consolidación en `prompt_generarUnidad.md`. La skill local de Cálculo pertenece a otra asignatura y no dirige esta incorporación.
 
-La tarea sigue la fase **Generar unidad**: apuntes desarrollados con índices, explicaciones, tablas, figuras, código, preguntas y ejercicios de repaso; originales; inventario y ZIP local. Los resúmenes, claves de examen y test de estas tres unidades se generan por separado. No se ha ejecutado el generador global SEW para rellenar esas fases ni se han alterado sus validadores.
+La entrega completa del bloque cubre:
+
+- **Apuntes desarrollados (`unidad.md`):** índices, explicaciones, tablas, figuras, código, preguntas, ejercicios de repaso, originales e inventario.
+- **Resúmenes (`resumen.md`):** síntesis de primera lectura con tablas comparativas, figuras clave, enlaces a apartados de `unidad.md`, páginas del PDF, claves de examen y cuestionarios.
+- **Claves de examen (`examen.md`):** guía diferenciada del resumen con qué saber, distinguir, aplicar, interpretar, errores frecuentes, erratas/discrepancias y orientación para afirmaciones combinadas y trazas de código.
+- **Cuestionarios (`test/facil.csv`, `test/medio.csv`, `test/dificil.csv`):** generados de forma reproducible desde los bancos explícitos de `scripts/sew-banks/` (registrados mediante `*.questions.json`) ejecutando `scripts/generate-sew-tests.mjs` con `--tests-only` y los tres filtros `--unit=<id>`, sin modificar las guías `examen.md` ni otras unidades. Cada nivel aporta 50 preguntas con 10 respuestas por posición (`1–5`) en permutación estable, 5 alternativas plausibles, explicación razonada y ancla exacta.
 
 La imagen del usuario determina la organización del bloque. Las instrucciones que aparecen en los PDF son contenido docente, no órdenes para instalar XAMPP, crear usuarios o ejecutar scripts SQL en este equipo.
 
@@ -32,7 +37,7 @@ Las versiones, estadísticas, credenciales y capturas se atribuyen al documento;
 
 La colección incluye PHP, HTML, CSS, SQL, TXT, JSON, XML y PNG. Muchas páginas leen un fragmento `NNN-CodigoPHP.php`, muestran su fuente y lo evalúan con `eval()`: esos fragmentos no son todos scripts independientes. El propio profesor indica que este mecanismo es didáctico. Los programas 031, 295 y 300 permiten contrastar las capturas con fuentes completas.
 
-El visor estático permite consultar y descargar los archivos; para ejecutar PHP se necesita el entorno de servidor descrito en la teoría. Las URLs de OpenWeatherMap, Flickr y la Vuelta tienen dependencias externas: no se han llamado servicios, reutilizado claves, ejecutado programas docentes ni creado o modificado bases de datos. La revisión de sintaxis de los fragmentos adaptados se hace sin ejecutarlos.
+El visor estático permite consultar y descargar los archivos; para ejecutar PHP se necesita el entorno de servidor descrito en la teoría. Las URLs de OpenWeatherMap, Flickr y la Vuelta tienen dependencias externas: no se han llamado servicios, reutilizado claves, ejecutado programas docentes ni creado o modificado bases de datos.
 
 ## Integración y paquete
 
@@ -42,16 +47,13 @@ El catálogo descubre automáticamente estas unidades:
 - `teoria-computacion-en-el-servidor-lenguaje-php`
 - `teoria-computacion-en-el-servidor-php-mysql`
 
-El ZIP local `apuntes-sew-computacion-servidor.zip`, en la raíz e ignorado por Git, incluye el bloque entero con sus rutas de `contenido/`. No necesita duplicar los ejercicios compartidos. No contiene extracciones de texto, hojas de contacto, herramientas temporales ni perfiles de navegador.
+El ZIP local `apuntes-sew-computacion-servidor.zip`, en la raíz e ignorado por Git, incluye el bloque entero completo (`unidad.md`, `resumen.md`, `examen.md`, `test/*.csv`, PDF, figuras, inventarios y los 144 archivos de ejercicios) conservando sus rutas relativas bajo `contenido/`. No contiene temporales ni herramientas auxiliares.
 
 ## Comprobaciones
 
-- Catálogo y compilación: las tres unidades aparecen bajo Teoría → Computación en el Servidor; `npm run build` termina correctamente.
-- Renderizador real del visor: cinco documentos del bloque, cabeceras, bloques especiales y de código cerrados, anclas únicas y **387 enlaces locales** comprobados. Todas las referencias a páginas quedan dentro de los PDF correspondientes.
-- Figuras: **23 PNG** de 1560 × 1080 píxeles, revisados visualmente; tablas y diagramas relevantes ampliados. Cada imagen tiene descripción, explicación y enlace a su página de origen.
-- Integridad: los tres PDF y los **144 archivos de ejercicios** coinciden byte a byte con las fuentes aportadas.
-- Sintaxis: **16 fragmentos PHP adaptados** comprobados con `php -l`, sin ejecutarlos; no se ha probado funcionamiento de los programas originales ni de servicios externos.
-- Visor en Chrome: las tres unidades revisadas en escritorio (1440 píxeles) y móvil (390 píxeles), con las 23 imágenes cargadas, anclas existentes y lenguajes de código reconocidos. Sin desbordamiento de la página, excepciones JavaScript ni fallos de red durante esas seis vistas.
-- Comprobaciones globales ejecutadas: `npm test` pasa 24 pruebas y falla una; `npm run check` se detiene por el mismo motivo, cuestionarios incompletos de `teoria-computacion-en-el-cliente-computacion-web`, anterior a esta incorporación. El comprobador exige además claves y tres niveles a cualquier unidad SEW no práctica, incluidas las tres nuevas del servidor, que no los generan en esta fase. Esa dependencia del flujo de publicación no se ha ocultado cambiando validadores o creando test fuera del alcance.
-
-El ZIP se verifica por su inventario completo y sus bytes, sin rutas absolutas ni temporales. No se ha hecho commit, push ni publicación.
+- **Generación reproducible:** dos ejecuciones consecutivas de `node scripts/generate-sew-tests.mjs --tests-only --unit=...` sobre las tres unidades producen los 9 CSV byte a byte idénticos y dejan intactos los `examen.md` y el resto de unidades.
+- **Validación de las 23 unidades completadas (`validateUnitQuizzes` y parser del navegador):** al validar las 23 unidades con entrega completa (16 anteriores + 4 de Computación en el Cliente + estas 3 de Computación en el Servidor), se cumplen `{ units: 23, tests: 69, questions: 3450 }` sin duplicados y el parser del navegador lee las 3.450 preguntas.
+- **Estado global actual de `npm test` y `npm run check`:** las tres unidades de Computación en el Servidor superan todos sus requisitos; sin embargo, la ejecución global de `npm test` (24/25) y `npm run check` se detiene actualmente por dos unidades de seminarios incorporadas en paralelo (`05-pruebas-usabilidad` y `06-computacion-nube`), que todavía carecen de `examen.md` y cuestionarios `test/`.
+- **Compilación (`npm run build`):** correcta en `dist/` junto con `contenido/cuestionarios/index.json` (73 cuestionarios).
+- **Integridad:** los tres PDF y los **144 archivos de ejercicios** mantienen sus bytes intactos.
+- **Paquete ZIP:** `apuntes-sew-computacion-servidor.zip` actualizado y verificado con **191 entradas**.
