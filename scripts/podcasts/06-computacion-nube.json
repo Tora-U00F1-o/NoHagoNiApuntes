@@ -1,0 +1,193 @@
+{
+  "title": "Seminario 6 · Computación en la nube",
+  "album": "Software y Estándares para la Web — Seminarios",
+  "artist": "NoHagoNiApuntes Podcast",
+  "output": "contenido/software-estandares-web/02-seminarios/06-computacion-nube/audio.mp3",
+  "turns": [
+    {
+      "speaker": "alvaro",
+      "text": "¡Bienvenidos al repaso en audio de Software y Estándares para la Web! Hoy nos pasamos al bloque de seminarios con el Seminario seis: Computación en la nube.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Eso es, Álvaro. Este seminario conecta la teoría del Cloud Computing con toda la parte práctica en Azure: tipos de nube, niveles de servicio, matriz de responsabilidades, creación de una máquina virtual Linux y acceso por S S H y S F T P.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Empecemos por la base: ¿qué significa exactamente la palabra nube en el temario? El documento explica que es una metáfora de Internet: un conjunto conectado a través del cual accedemos a almacenamiento, procesamiento y aplicaciones.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y no se trata solo de un ordenador guardando archivos a distancia. El esquema del seminario sitúa en el centro las aplicaciones, los almacenes de datos, vídeos y fotografías, rodeados de teléfonos, sensores, satélites, electrodomésticos y edificios inteligentes.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Por eso el material destaca cuatro capacidades clave: almacenamiento permanente y masivo, gran capacidad de procesamiento, interacción en tiempo real y acceso desde distintas plataformas, todo apoyado en la escalabilidad para absorber picos de datos.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Ahora bien, aunque hablemos de una nube abstracta, detrás hay hierro, geografía y cables. El seminario cita cinco grandes proveedores y resume cómo los caracteriza la presentación.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos a repasarlos tal como figuran en las diapositivas: Amazon Web Services, A W S, domina en infraestructura y servicios globales; Microsoft Azure destaca por integración empresarial y soluciones híbridas; Google Cloud Platform por inteligencia artificial y análisis de datos; I B M Cloud por soluciones híbridas y empresariales; y Oracle Cloud por servicios de bases de datos.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y la base geográfica aparece en los mapas de centros de datos y en las rutas de cables submarinos que conectan continentes. Incluso recoge una noticia sobre veinte millones de euros de la Comisión Europea para reforzar la seguridad de los cables submarinos en Europa.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Hablemos de seguridad y de tipos de nube. En el esquema de seguridad de la presentación, la información se fracciona, se duplica y se envía cifrada a distintos servidores para proteger su confidencialidad, aunque el texto no entra en algoritmos concretos.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y en cuanto a tipos de nube, hay cuatro clasificaciones que hay que distinguir al dedillo: pública, privada, multicloud e híbrida.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "La nube pública es infraestructura compartida ofrecida por proveedores externos, vinculada a escalabilidad rápida y costes bajos, como guardar archivos en Google Drive.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "La nube privada es infraestructura dedicada a una sola organización, con mayor control, seguridad y personalización. ¡Y ojo con la pregunta trampa clásica! Privada no significa obligatoriamente estar dentro del edificio de la empresa: también puede estar alojada en un proveedor externo.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Exacto. Y nos quedan dos más que a veces se confunden: multicloud significa usar varias nubes públicas de proveedores diferentes para evitar depender de uno solo; mientras que híbrida combina nube pública y nube privada, moviendo cargas según las necesidades, por ejemplo datos sensibles en la privada y aplicaciones en la pública.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Pasemos a la estructura física y las capas de infraestructura. En los centros de datos modulares aparecen contenedores físicos de servidores conectados a red, energía eléctrica y refrigeración. El ejemplo de la diapositiva habla de veinticuatro mil metros cuadrados y cuatrocientos contenedores con dos mil quinientos servidores cada uno.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Importante aclarar que aquí «contenedor» es el módulo físico metálico de la fotografía, no contenedores de software como Docker. Y sobre ese hardware escalable se apoya una capa de infraestructura software con tres bloques: Grid Service, Storage Service y Queue Service.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Además, cuando se incorpora un nuevo servidor de almacenamiento, los datos se particionan y balancean automáticamente para adaptarse a la nueva capacidad.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Llegamos a uno de los puntos más preguntables en examen: los niveles de servicio. Y cuidado, no hay que mezclarlos con pública, privada, multicloud o híbrida, porque los niveles describen qué se ofrece y qué gestiona quien lo usa.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Repasemos los cuatro niveles con su ejemplo del P D F: primero IaaS, infraestructura como servicio, ofrece servidores, redes y almacenamiento, como una máquina virtual de Azure.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Segundo, PaaS, plataforma como servicio, permite desarrollar aplicaciones sin gestionar el hardware ni el sistema operativo, como Google App Engine. Tercero, SaaS, software como servicio, son aplicaciones listas para usar desde el navegador web, como Gmail o Dropbox.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y cuarto, Serverless, que permite ejecutar funciones sin gestionar servidores y con escalado automático, como A W S Lambda, muy usado en aplicaciones móviles, sitios web, comercio electrónico y datos en tiempo real. Eso sí: «sin gestionar servidores» habla del papel del usuario, no de que no exista soporte físico.",
+      "pause_ms": 360
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Todo esto se visualiza genial en la matriz de responsabilidades de nueve capas: aplicaciones, datos, runtime, middleware, sistema operativo, virtualización, servidores, almacenamiento y red.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "En software propio, el usuario gestiona las nueve capas. En IaaS, el usuario gestiona aplicaciones, datos, runtime, middleware y sistema operativo; el proveedor lleva virtualización, servidores, almacenamiento y red.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "En PaaS, el usuario solo gestiona aplicaciones y datos, y el proveedor todo desde el runtime y sistema operativo hacia abajo. Y en SaaS, todas las capas de la pila técnica quedan del lado del proveedor.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Antes de pasar a Azure, el seminario dedica un apartado a la «guerra de nubes», situando a Amazon Web Services como ganador «de momento» y enumerando cinco beneficios: pago por uso, escalabilidad instantánea, fiabilidad con redundancia y seguridad, acceso programático mediante APIs y bibliotecas, y más de veinte años de experiencia.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y ahora aterrizamos en la parte práctica con la cuenta de Azure para estudiantes. El trabajo uno pide registrarse con el correo universitario u o de Uniovi, en la modalidad de estudiante.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Las capturas del material muestran cien dólares de crédito y ausencia de tarjeta de crédito; de hecho, el profesor avisa de que si el portal pide tarjeta es señal de que has entrado por otra vía distinta a la de estudiante. También recuerda que la verificación puede ser instantánea o tardar hasta una semana.",
+      "pause_ms": 360
+    },
+    {
+      "speaker": "alvaro",
+      "text": "El trabajo dos da el siguiente paso: crear una máquina virtual Linux en Azure, llamada MiUbuntu en el ejemplo, seleccionando suscripción de estudiante, grupo de recursos, región cercana, imagen de Ubuntu Server y tamaño adecuado.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Para autenticarse, el recorrido elige clave pública S S H, nombre de usuario azureuser, generación de un par de claves RSA y apertura del puerto veintidós para S S H. Tras validar y crear, Azure permite descargar el archivo privado punto pem.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¡Muy importante! Para conectarse después hacen falta cuatro piezas bien claras: la dirección I P pública de la máquina, el usuario remoto azureuser, el archivo privado punto pem en tu equipo local y el puerto veintidós abierto.",
+      "pause_ms": 360
+    },
+    {
+      "speaker": "elvira",
+      "text": "Veamos cómo se conecta por S S H según el sistema operativo del alumno. En Windows, desde Símbolo del sistema, primero se ajustan permisos con icacls archivo punto pem barra inheritance dos puntos r, y luego se ejecuta ssh guion i archivo punto pem azureuser arroba I P de la máquina.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y en macOS o Linux, antes del comando ssh guion i se restringen los permisos del archivo con chmod cuatrocientos sobre la clave punto pem, para dejar lectura únicamente al propietario y nada al grupo ni a otros.",
+      "pause_ms": 360
+    },
+    {
+      "speaker": "elvira",
+      "text": "Ojo: tener sesión S S H abierta no demuestra todavía la transferencia de archivos. Por eso el seminario enseña S F T P, conectando igual con sftp guion i archivo punto pem azureuser arroba I P.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Dentro del prompt sftp mayor que, conviene recordar los comandos básicos: help para ayuda, pwd y ls para ver directorio y archivos remotos, put nombreArchivo para subir un fichero local al servidor, y lpwd, lcd y lls para consultar o moverse por la máquina local.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y como alternativa gráfica en Windows, el P D F muestra Bitvise S S H Client: pones la I P pública en Host, puerto veintidós, usuario azureuser, método inicial publickey, importas la clave punto pem en Client key manager y abres New S F T P Window para arrastrar archivos entre el panel local y el remoto.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Cerramos con la advertencia más repetida por el profesor en las últimas páginas: las máquinas virtuales simplemente «detenidas» o «paradas» siguen consumiendo el saldo de los cien dólares.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Exacto. Por eso marca como obligatorio eliminar y destruir las máquinas virtuales en cuanto termines las pruebas y tengas las capturas de S S H, S F T P e incidencias para el informe en P D F.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y recuerda los tres componentes de evaluación que anuncia el seminario: el test del Campus Virtual sobre los dos seminarios de nube, el informe de despliegue dentro de la documentación del proyecto, y las preguntas sobre nube en los exámenes de teoría. ¡Nos escuchamos en el Seminario siete para montar Apache, P H P y MySQL sobre esa máquina!",
+      "pause_ms": 200
+    }
+  ]
+}

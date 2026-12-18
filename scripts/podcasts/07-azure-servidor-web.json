@@ -1,0 +1,173 @@
+{
+  "title": "Seminario 7 · Azure – Servidor Web",
+  "album": "Software y Estándares para la Web — Seminarios",
+  "artist": "NoHagoNiApuntes Podcast",
+  "output": "contenido/software-estandares-web/02-seminarios/07-azure-servidor-web/audio.mp3",
+  "turns": [
+    {
+      "speaker": "elvira",
+      "text": "¡Hola de nuevo! Hoy cerramos los seminarios de Software y Estándares para la Web con el Seminario siete: Azure, Servidor Web. Partimos de la máquina virtual Ubuntu que creamos en el seminario anterior y la convertimos en un servidor LAMP completo.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¡Vamos a ello! El recorrido va paso a paso desde el protocolo HTTP hasta dejar funcionando la aplicación Agenda con Apache, P H P y MySQL o MariaDB, pasando por red, permisos y despliegue del proyecto LaVuelta dos mil veintiséis.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "elvira",
+      "text": "Empecemos por lo básico: ¿qué hace un servidor web? Es el programa que recibe peticiones HTTP del navegador, las procesa y devuelve respuestas HTTP, pasando si hace falta por intermediarios como proxies.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y aquí vuelve una idea fundamental de HTTP: es un protocolo sin estado, no recuerda por sí solo la petición anterior. Para correlacionar peticiones de un mismo usuario existen las cookies: el servidor envía una cookie en su respuesta y el navegador la devuelve en peticiones posteriores.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "En el contexto histórico, las diapositivas mencionan HTTP uno punto uno de mil novecientos noventa y nueve, HTTP dos de dos mil quince y HTTP tres como borrador en julio de dos mil veintiuno, además de HTTPS para comunicación segura —aunque en la práctica inicial se comprueba primero por HTTP—.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Pasemos al servidor elegido: Apache HTTP Server. Es software libre, multiplataforma y de arquitectura modular. Su núcleo se amplía con módulos como mod punto php para páginas dinámicas, además de mencionar soporte para Perl, Python, Ruby o Mono.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Eso significa que el mismo servidor Apache puede entregar directamente un archivo HTML estático guardado en disco y, a la vez, interpretar mediante P H P una página dinámica que consulte la base de datos.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y con eso formamos la famosa pila LAMP: Linux, en nuestro caso Ubuntu Server; Apache como servidor HTTP; MySQL o MariaDB como gestor de bases de datos; y P H P para el código en el lado servidor —aunque la diapositiva amplia cite también MongoDB, Perl o Python—.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Vamos a preparar la máquina virtual en Azure. Como ahora va a ejecutar Apache, P H P y base de datos, el ejemplo recomienda el tamaño Standard B2ms, con dos vCPU y ocho gigas de RAM.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Igual que antes, autenticamos con clave pública S S H, puerto veintidós y usuario azureuser, descargando el archivo punto pem en el momento de crear la máquina, porque Azure avisa de que no se puede volver a descargar después desde el recurso de clave.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Un apunte útil del seminario: algunas diapositivas llaman informalmente «root» a azureuser, pero los comandos distinguen bien que azureuser es una cuenta normal que necesita usar sudo para tareas administrativas.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Para entrar por terminal y mover ficheros repetimos el flujo: icacls en Windows o chmod cuatrocientos en macOS y Linux sobre el punto pem, ssh guion i y sftp guion i, o gráficamente con Bitvise en Windows.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Una vez dentro de Ubuntu por S S H, toca instalar Apache. La secuencia manual es: sudo apt-get update, sudo apt upgrade, sudo apt-get install apache2 guion y, y comprobar el servicio con sudo systemctl status apache2.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¡Pero cuidado con la pregunta clásica de diagnóstico! Si Apache está activo dentro de la VM pero al poner la I P pública en el navegador externo no carga nada, ¿qué falta?",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Falta abrir la regla de red en el Grupo de Seguridad de Red de Azure para permitir tráfico HTTP entrante por TCP al puerto ochenta. El puerto veintidós solo sirve para S S H y S F T P. Cuando se abre el ochenta y aparece la página predeterminada de Apache en el navegador, ya hemos validado la capa de red y el acceso HTTP.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Ahora viene una parte clave del seminario: las dos modalidades de publicación en Apache. La primera es publicación por usuario, creando una carpeta public_html en el directorio personal, activando el módulo userdir con sudo a2enmod userdir y reiniciando Apache, para entrar con barra virgulilla usuario.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "En esa captura el profesor aplica chmod siete siete siete a public_html, que da escritura a todo el mundo, pero los apuntes aclaran que es solo una licencia de la demostración: basta con permisos de lectura y acceso, no hace falta abrir escritura total.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y la segunda modalidad —la del sitio único dedicado de la práctica— publica directamente desde barra var barra www barra html, el document root de Apache.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Como azureuser no es dueño de barra var barra www, hay que darle permisos ordenados para poder subir archivos por S F T P. ¿Cómo lo hace el seminario? Crea el grupo www, añade azureuser al grupo con sudo usermod guion a guion G www azureuser, y ¡ojo!, obliga a abrir una nueva sesión S S H o S F T P para que el comando groups reconozca el nuevo grupo.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Luego aplica tres ajustes sobre barra var barra www: primero, sudo chown guion R root dos puntos www para fijar propietario y grupo; segundo, modo dos siete siete cinco a los directorios con find guion type d —el bit setgid inicial hace que lo nuevo que se cree herede el grupo www—; y tercero, modo cero seis seis cuatro a los archivos con find guion type f.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Con la web estática publicada, toca instalar P H P en Apache. En la ruta manual se añade el repositorio p p a dos puntos ondrej barra php y se instalan tres piezas de la misma versión: el intérprete, el módulo de Apache libapache2-mod-php y el conector php-mysql.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Si hubiera otra versión activa, se desactiva con a2dismod php asterisco, se habilita la elegida con a2enmod y se reinicia apache2. Y ojo a las dos comprobaciones distintas: php guion v verifica la versión en consola, pero para probar que Apache ejecuta P H P por web hay que crear info punto php con phpinfo y abrirlo desde el navegador.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "elvira",
+      "text": "En esa salida podemos verificar también las tres extensiones clave para hablar con la base de datos: mysqli —que ofrece interfaz orientada a objetos y procedimental—, pdo_mysql —controlador para PDO— y mysqlnd —el controlador nativo—, que en consola también se comprueban filtrando php guion m con grep.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Siguiente capa: el gestor de datos, MySQL o MariaDB. Se instala mysql-server o mariadb-server, se comprueba su versión y su servicio con systemctl status mysql o mariadb, y entramos en la consola administrativa con sudo mysql.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Al consultar User y Host en la tabla mysql punto user, el seminario distingue cuatro cuentas predefinidas: root como administrador, mysql punto sys y mysql punto session para uso interno, y mysql punto infoschema para el diccionario de datos.",
+      "pause_ms": 360
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y con todas las piezas montadas llega la prueba reina de integración: la aplicación Agenda. Se carga el guion dos nueve cinco guion agenda punto S Q L, que crea la base de datos agenda con codificación utf8mb4 y la tabla persona con clave primaria autoincremental y D N I único.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "También se comparan dos alcances de permisos S Q L para el usuario de aplicación en localhost: uno ceñido a SELECT, INSERT, UPDATE y DELETE solo sobre agenda punto asterisco, frente a otro global sobre asterisco punto asterisco con WITH GRANT OPTION.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Después se coloca dos nueve cinco guion agenda punto P H P en barra var barra www barra html y se abre en el navegador. Recuerda bien qué demuestra cada prueba: index punto html prueba la publicación estática; info punto php prueba que Apache interpreta P H P; y agenda punto P H P demuestra la conexión completa desde la web hasta MySQL o MariaDB.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "El seminario aporta además tres adjuntos muy útiles: index punto html, info punto php y el script instalador InstalarApachePHPMySQL punto s h.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Ese script activa set guion e para detenerse si algo falla, instala Apache, los paquetes genéricos de P H P con sus extensiones —cURL, mbstring, XML, ZIP, GD, Intl, SOAP y BCMath—, instala mysql-server, habilita los servicios, crea el grupo www con groupadd guion f, mete a azureuser y aplica los permisos dos siete siete cinco y cero seis seis cuatro.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "elvira",
+      "text": "Eso sí, recuerda dos detalles importantes del instalador: primero, en Linux el nombre del archivo distingue mayúsculas de minúsculas, se llama InstalarApachePHPMySQL con la I mayúscula; y segundo, el script NO abre el puerto ochenta en el grupo de seguridad de Azure ni sube tus archivos de prueba.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Terminamos con los requisitos de entrega de LaVuelta dos mil veintiséis: cuenta de estudiante sin tarjeta, VM Ubuntu con Apache dedicado a un sitio, P H P y MySQL o MariaDB, comprobando tanto HTML, CSS y JavaScript como P H P con base de datos, todo documentado con capturas en el informe P D F.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y como broche final, idéntico al Seminario seis: en cuanto tengas todas las capturas y pruebas completas, elimina la máquina virtual para no seguir gastando el crédito de estudiante ni siquiera estando parada. ¡Mucho ánimo con el despliegue y el examen!",
+      "pause_ms": 200
+    }
+  ]
+}
