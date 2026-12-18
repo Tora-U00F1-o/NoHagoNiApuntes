@@ -1,0 +1,223 @@
+{
+  "title": "02 · El lenguaje PHP",
+  "album": "Software y Estándares para la Web — Computación en el Servidor",
+  "artist": "NoHagoNiApuntes Podcast",
+  "output": "contenido/software-estandares-web/01-teoria/07-computacion-en-el-servidor/02-lenguaje-php/audio.mp3",
+  "turns": [
+    {
+      "speaker": "elvira",
+      "text": "¡Hola a todos! Seguimos con Computación en el Servidor y hoy toca un tema denso pero súper práctico: el lenguaje P H P. Vamos a recorrer desde su historia y sintaxis básica hasta cosas que suelen caer muchísimo en examen, como ámbitos, operadores, objetos, clonación y gestión de memoria.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¡Vamos allá! Empecemos por el origen. P H P nace en mil novecientos noventa y cuatro de la mano de Rasmus Lerdorf como unas herramientas personales llamadas Personal Home Page Tools para controlar las visitas a su currículum.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Luego en el noventa y seis llega P H P barra F I dos punto cero con soporte de bases de datos y cookies. Y el gran salto ocurre en mil novecientos noventa y ocho con P H P tres: Andi Gutmans y Zeev Suraski reescriben el analizador, cambia el significado a procesador de hipertexto y poco después aparece el motor Zend, cuyo nombre junta precisamente Zeev y Andi.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Con P H P cuatro llegan las sesiones HTTP y mejor rendimiento; con P H P cinco en dos mil cuatro llega Zend Engine dos y un modelo de objetos serio, además de excepciones, iteradores y XML. P H P seis nunca llegó a publicarse y sus mejoras se repartieron en versiones de la rama cinco, hasta llegar a P H P siete en dos mil quince y P H P ocho en dos mil veinte.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Un detalle de lectura crítica que insiste el temario: las diapositivas muestran capturas de W3Techs sobre uso de lenguajes y versiones de P H P, pero son fotos de un momento concreto, no una medición en tiempo real. Además, en la tabla de estadísticas un mismo sitio puede usar varios lenguajes de servidor, por eso los porcentajes no tienen que sumar cien.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¿Dónde se puede usar P H P? El tema distingue tres ámbitos. Primero, scripts del servidor web para generar HTML, con Apache o IIS. Segundo, línea de comandos para tareas automáticas con cron o el planificador de Windows. Y tercero, aplicaciones de escritorio con extensiones como P H P G T K, aunque el propio material lo considera un uso menos adecuado.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "También destaca que es multiparadigma —admite código procedimental, funcional y orientado a objetos— y presenta Laravel como framework principal: organiza rutas y controladores, usa Eloquent ORM para bases de datos, Blade para vistas, migraciones y seeders, y herramientas para autenticación, cifrado y protección frente a falsificación de peticiones.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Pasemos ya al código dentro de HTML. En un archivo punto P H P podemos abrir varios bloques entre menor interrogación p h p y el cierre interrogación mayor, separando cada instrucción con punto y coma. Con echo emitimos salida hacia el navegador, y el operador punto concatena cadenas.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "¡Cuidado con una trampa clásica de concatenación! El operador punto no añade espacios por su cuenta. Si tienes la cadena Hola sin espacio al final y le concatenas mundo, el resultado es Holamundo todo junto.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Para documentar tenemos comentarios de una línea con doble barra o almohadilla, y multilínea entre barra asterisco y asterisco barra. Y de las primeras funciones del tema conviene recordar tres: phpversion para consultar la versión del intérprete, phpinfo para ver la configuración —que nunca debe dejarse expuesta al público en producción—, y time, que devuelve los segundos desde el uno de enero de mil novecientos setenta.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Sobre la función time hay una aclaración muy buena: si ejecutas la página dos veces dentro del mismo segundo, devolverá exactamente el mismo número, porque depende del instante real de ejecución, no es un contador de visitas.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos con tipos y variables. El documento agrupa los tipos en tres familias: escalares, que son booleano, entero, flotante y cadena; compuestos, donde entran array, objeto, callable e iterable; y especiales, que son null y resource.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Todas las variables empiezan por el símbolo dólar, distinguen mayúsculas de minúsculas y su nombre empieza por letra o guion bajo. Así que dólar guion bajo nueve es válido, pero dólar nueve nombre no lo es. Además P H P tiene tipado dinámico: una variable cambia de tipo al reasignarla, y podemos inspeccionarla con gettype o var_dump.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y ojo con el ampersand al asignar: dólar copia igual a dólar a hace una copia independiente de un entero; en cambio, dólar alias igual ampersand dólar a crea una referencia, un alias al mismo dato. Si cambias dólar a, cambia dólar alias. También recuerda que leer una variable sin definir provoca un aviso de diagnóstico: no hay que confundir ausencia de definición con asignar null explícitamente.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Siguiente punto caliente: el ámbito de las variables. Fuera de las funciones tenemos el ámbito global, y dentro de una función las variables son locales. Si dentro de una función quieres usar una variable global, necesitas declararla con la palabra clave global, o usar el array superglobal GLOBALS.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y atentos a dos trampas de examen aquí. Primera: en P H P las llaves de un if o un for no crean un ámbito local independiente como en otros lenguajes; las funciones sí. Segunda: una variable static dentro de una función conserva su valor entre llamadas dentro de la misma ejecución del script, pero no persiste entre distintas peticiones HTTP del navegador; para eso están las sesiones.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "En cuanto a las constantes, no llevan dólar delante, suelen escribirse en mayúsculas y se definen con const o con la función define.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Entramos en operadores, precedencia y asociatividad. Tenemos aritméticos, asignación, bit a bit, lógicos y comparación. Y aquí brilla la diferencia entre doble igual e identidad con triple igual.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Exacto. Doble igual compara valores haciendo conversión automática si hace falta, mientras que triple igual exige que coincidan tanto el valor como el tipo. Y en arrays la cosa se vuelve aún más estricta: la identidad con triple igual en arrays exige los mismos valores, las mismas claves, los mismos tipos y en el mismo orden.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y el operador suma entre dos arrays tampoco es concatenar listas: es una unión que conserva los valores del operando izquierdo cuando coincide una clave. Por su parte, en incremento, prefijo —más más delante— incrementa antes de evaluar la expresión, y postfijo —más más detrás— usa el valor previo y luego incrementa.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "De precedencia, recuerda que el producto va antes que la suma, y que para evitar sorpresas al concatenar texto con operaciones conviene usar paréntesis, como en Resultado dos puntos concatenado con cinco más tres entre paréntesis para obtener Resultado ocho y no resultados extraños. Y mucho ojo con los operadores lógicos escritos en texto: and y or tienen menor prioridad incluso que el signo igual de asignación, al revés que el doble ampersand y la doble barra vertical.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Pasemos a estructuras de control y arrays. Tenemos if, elseif, else, y el switch, que según el tema compara por valor con doble igual y necesita break para no seguir ejecutando los casos siguientes.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "En bucles, while comprueba la condición al principio y puede no entrar nunca; do while comprueba al final y garantiza al menos una ejecución. Luego tenemos for y foreach, que recorre valores o parejas clave-valor. Y para plantillas con HTML existe la sintaxis alternativa con dos puntos y cierres como endif o endforeach.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Los arrays en P H P son dinámicos y pueden ser indexados por número empezando en cero, asociativos con claves de texto, o multidimensionales, donde un elemento contiene otro array.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Sobre funciones y excepciones: las funciones reciben parámetros por valor por defecto, devuelven un resultado con return y admiten recursividad, como en el ejemplo del factorial con sus casos base. Para errores usamos bloques try y catch.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y una advertencia seria del temario sobre eval: aunque los ejercicios del profesor lo usen como recurso didáctico para evaluar fragmentos de muestra, ejecutar cadenas como código con eval es peligroso y no debe trasladarse a aplicaciones reales con entradas de usuario.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Llegamos a la programación orientada a objetos. Una clase se instancia con new y su constructor se llama doble guion bajo construct. La visibilidad puede ser public, accesible desde fuera; protected, desde la clase y sus subclases; o private, solo dentro de la propia clase.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "P H P tiene herencia simple con extends, no múltiple de clases. Si una subclase define constructor, llama al del padre con parent dos puntos dos puntos doble guion bajo construct. Y clave de examen: dólar this apunta al objeto actual, mientras que self apunta a la clase, para acceder a constantes o propiedades estáticas compartidas como el contador de vehículos producidos.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "En los ejercicios también aparece una pila LIFO, donde el último en entrar es el primero en salir, implementada con array_unshift y array_shift y lanzando excepciones si se supera la capacidad o si está vacía.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Cambiamos de tercio a las superglobales y la web: dólares guion bajo SERVER, GET, POST, REQUEST, FILES, ENV, COOKIE, SESSION y GLOBALS. Están disponibles en cualquier ámbito sin usar la palabra global.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "¡Ojo con una aclaración importante sobre HTTP! Algunos comentarios antiguos de los ejercicios dicen que POST manda los datos en la cabecera o sin límite de tamaño. El apunte lo corrige: los formularios POST envían los datos en el cuerpo de la petición, tienen límites configurables en el servidor y elegir POST por sí solo no cifra el tráfico.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "También distinguimos estado en servidor frente a cliente. Una sesión guarda los datos en el servidor usando dólar guion bajo SESSION, y requiere llamar a session_start antes de enviar nada de HTML. Una cookie se crea con setcookie —también antes de enviar el cuerpo de salida— y viaja al navegador del cliente para volver en futuras peticiones.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y si subimos archivos por POST, el formulario necesita enctype igual a multipart barra form-data. La información llega en dólar guion bajo FILES con campos como name, size, type, error y tmp_name. Recuerda dos cosas: tmp_name ya es una ruta temporal en el servidor, no el disco del cliente, y el código de subida correcta UPLOAD_ERR_OK vale cero, no uno.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos con los últimos tres bloques avanzados, que son oro puro para preguntas finas: métodos mágicos, clonación y memoria. Primero, los métodos mágicos: empiezan siempre por doble guion bajo y los dispara P H P automáticamente ante eventos concretos.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Repasemos los más importantes: construct y destruct al nacer y destruirse el objeto; get y set al leer o escribir propiedades inaccesibles; isset y unset al comprobar o borrar esas propiedades; call y callStatic al invocar métodos inexistentes o inaccesibles; toString al convertir a cadena; invoke al usar el objeto como si fuera una función; y sleep y wakeup antes de serializar y al deserializar.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Segundo bloque avanzado: asignación y clonación de objetos. Si escribes dólar p dos igual a dólar p uno, NO estás copiando el objeto: ambas variables apuntan exactamente a la misma instancia. Cambias el nombre en p dos y cambia en p uno.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Para duplicarlo usas clone, pero cuidado: clone hace una copia superficial. Si Persona tiene dentro un objeto Direccion, al clonar Persona tendrás dos personas distintas, pero ambas compartirán el mismo objeto Direccion. Si quieres que la copia tenga su propia dirección independiente, debes implementar el método mágico doble guion bajo clone y hacer ahí dentro dólar this flecha direccion igual a clone dólar this flecha direccion.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Tercer bloque avanzado: gestión de memoria. Internamente P H P representa los valores mediante estructuras llamadas zval con conteo de referencias. Cuando nadie apunta a un valor, se libera.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y aquí aparece una optimización clave llamada Copy-On-Write. Si asignas un array grande a otra variable de forma normal, P H P no duplica toda la memoria de golpe; la comparte en lectura hasta que modificas una de las dos copias, momento en que se separan. Pero ojo: Copy-On-Write mantiene la independencia lógica, al contrario que las referencias explícitas con ampersand.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¿Y cuál es el límite del conteo simple de referencias? Las referencias circulares: por ejemplo tres nodos donde a apunta a b, b a c y c vuelve a apuntar a a. Aunque borres con unset las variables externas, el ciclo sigue vivo en memoria.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Ahí actúa el recolector de basura, que puede invocarse con gc_collect_cycles para recuperar memoria de ciclos inalcanzables. ¡Ojo al detalle de examen!: si llamas a gc_collect_cycles mientras tus variables externas aún apuntan al ciclo, no liberará nada porque los objetos siguen siendo alcanzables.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Para rematar el tema, P H P también puede ser cliente de servicios web externos usando file_get_contents para descargar la respuesta y después interpretarla según su formato: json_decode para JSON, SimpleXMLElement para XML, o unserialize si viene como objeto P H P serializado.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Con esto tienes todo el mapa del lenguaje P H P cubierto: desde sintaxis básica, operadores y ámbito hasta objetos, sesiones, clonación y memoria. En el último episodio conectamos todo esto con archivos y bases de datos MySQL. ¡Hasta ahora!",
+      "pause_ms": 200
+    }
+  ]
+}

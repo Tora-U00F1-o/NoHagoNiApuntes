@@ -16,9 +16,12 @@ test('el catálogo detecta resúmenes opcionales en grupos anidados', async () =
     let unit = (await makeCatalog(temp)).subjects[0].units[0];
     assert.equal(unit.id, 'grupo-unidad');
     assert.equal(unit.summaryPath, null);
+    assert.equal(unit.audioPath, null);
     await writeFile(join(directory, 'resumen.md'), front);
+    await writeFile(join(directory, 'audio.mp3'), '');
     unit = (await makeCatalog(temp)).subjects[0].units[0];
     assert.equal(unit.summaryPath, 'contenido/asignatura/01-grupo/02-unidad/resumen.md');
+    assert.equal(unit.audioPath, 'contenido/asignatura/01-grupo/02-unidad/audio.mp3');
   } finally {
     assert.ok(resolve(temp).startsWith(resolve(tmpdir()) + sep));
     await rm(temp, { recursive: true, force: true });

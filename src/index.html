@@ -92,6 +92,11 @@
             <span class="px-1.5 py-0.5 rounded-full bg-white/25 text-[10px] font-black uppercase tracking-wider">Nuevo</span>
           </button>
 
+          <button type="button" data-wake-lock-btn onclick="toggleWakeLock()" aria-pressed="true" title="Mantener pantalla activa (evitar bloqueo)" class="hidden p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors items-center gap-2 text-xs font-medium">
+            <span data-wake-lock-icon><i data-lucide="eye" class="w-4 h-4"></i></span>
+            <span data-wake-lock-label class="hidden md:inline">Pantalla activa</span>
+          </button>
+
           <button onclick="cycleTheme()" title="Cambiar tema de lectura" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-2 text-xs font-medium">
             <i data-lucide="sun" id="themeIconDash" class="w-4 h-4 text-amber-500"></i>
             <span id="themeLabelDash" class="hidden md:inline">Claro</span>
@@ -218,6 +223,12 @@
             <i data-lucide="maximize-2" id="widthIcon" class="w-4 h-4"></i>
           </button>
 
+          <!-- Mantener pantalla activa (Screen Wake Lock) -->
+          <button type="button" data-wake-lock-btn onclick="toggleWakeLock()" aria-pressed="true" title="Mantener pantalla activa (evitar bloqueo)" class="hidden p-2 rounded-xl text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors items-center gap-1.5">
+            <span data-wake-lock-icon><i data-lucide="eye" class="w-4 h-4"></i></span>
+            <span data-wake-lock-label class="text-xs font-medium hidden lg:inline">Activa</span>
+          </button>
+
           <!-- Selector de Esquema de Color Triple (Claro, Oscuro, Sepia) -->
           <button onclick="cycleTheme()" id="themeButtonViewer" title="Cambiar tema (Claro / Oscuro / Sepia)" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
             <i data-lucide="sun" id="themeIconViewer" class="w-4 h-4 text-amber-500"></i>
@@ -339,6 +350,32 @@
             </div>
           </div>
 
+          <!-- REPRODUCTOR DE AUDIO EXPLICATIVO (MODO PODCAST) -->
+          <div id="audioOverviewBox" class="hidden mb-10 p-4 sm:p-5 rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="headphones" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h2 class="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">Audio explicativo · Modo podcast</h2>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Repaso conversacional a dos voces sobre esta unidad</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-rate="1" onclick="setAudioPlaybackRate(1)" class="audio-rate-btn px-2 py-1 rounded-lg text-[11px] font-semibold border bg-cyan-600 text-white border-cyan-600 transition-colors">1x</button>
+                <button type="button" data-rate="1.25" onclick="setAudioPlaybackRate(1.25)" class="audio-rate-btn px-2 py-1 rounded-lg text-[11px] font-semibold border bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors">1.25x</button>
+                <button type="button" data-rate="1.5" onclick="setAudioPlaybackRate(1.5)" class="audio-rate-btn px-2 py-1 rounded-lg text-[11px] font-semibold border bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors">1.5x</button>
+                <button type="button" data-rate="2" onclick="setAudioPlaybackRate(2)" class="audio-rate-btn px-2 py-1 rounded-lg text-[11px] font-semibold border bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors">2x</button>
+                <a id="audioDownloadLink" href="#" download class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors ml-1">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>MP3</span>
+                </a>
+              </div>
+            </div>
+            <audio id="unitAudioPlayer" controls preload="metadata" class="w-full h-10"></audio>
+          </div>
+
           <!-- CUERPO DEL ARTÍCULO (Markdown parseado con componentes) -->
           <article id="articleContent" class="space-y-8 text-base leading-relaxed text-slate-700 dark:text-slate-300">
             <!-- Inyectado por JavaScript -->
@@ -433,6 +470,11 @@
             <i data-lucide="timer" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-600 dark:text-[#4fc1ff]"></i>
             <span id="quizTimerDisplay">00:00</span>
           </div>
+
+          <!-- Mantener pantalla activa (Screen Wake Lock) -->
+          <button type="button" data-wake-lock-btn onclick="toggleWakeLock()" aria-pressed="true" title="Mantener pantalla activa (evitar bloqueo)" class="hidden p-1.5 sm:p-2 rounded-xl text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors touch-manipulation min-h-[34px] min-w-[34px] sm:min-h-0 sm:min-w-0 items-center justify-center">
+            <span data-wake-lock-icon><i data-lucide="eye" class="w-4 h-4"></i></span>
+          </button>
 
           <!-- Selector de Tema -->
           <button onclick="cycleTheme()" title="Cambiar tema de lectura" class="p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors touch-manipulation min-h-[34px] min-w-[34px] sm:min-h-0 sm:min-w-0 flex items-center justify-center">

@@ -22,6 +22,11 @@ const state = {
   sidebarOpen: false,
   isFullWidth: false,
   fontSizeLevel: 0, // -1: sm, 0: base, 1: lg, 2: xl
+  audioRate: 1,
+  keepAwake: localStorage.getItem('study_keep_awake') !== 'false',
+  wakeLock: null,
+  wakeLockPending: false,
+  wakeLockInitialized: false,
   theme: localStorage.getItem('study_theme') || 'light',
   tocObserver: null,
   recents: JSON.parse(localStorage.getItem('study_recents') || '[]')
@@ -810,6 +815,29 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
     summaryBox.classList.add('hidden');
   }
 
+  // Reproductor de audio explicativo (si existe audio.mp3 en la unidad)
+  const audioBox = $('#audioOverviewBox');
+  const audioPlayer = $('#unitAudioPlayer');
+  const audioDownload = $('#audioDownloadLink');
+  audioPlayer?.pause?.();
+  if (unit.audioPath) {
+    const audioUrl = new URL(unit.audioPath, document.baseURI).href;
+    audioBox?.classList?.remove('hidden');
+    if (audioPlayer) {
+      audioPlayer.src = audioUrl;
+      audioPlayer.load?.();
+      audioPlayer.playbackRate = state.audioRate;
+    }
+    if (audioDownload) {
+      audioDownload.href = audioUrl;
+      audioDownload.download = `${unit.id || 'unidad'}-podcast.mp3`;
+    }
+  } else {
+    audioBox?.classList?.add('hidden');
+    audioPlayer?.removeAttribute?.('src');
+    audioPlayer?.load?.();
+  }
+
   // Cargar contenido Markdown
   let markdownText = '';
   if (documentPath && documentPath !== 'demo') {
@@ -850,6 +878,24 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
   $('#mainScrollArea').scrollTop = 0;
   if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: 'start' });
   lucide.createIcons();
+}
+
+function setAudioPlaybackRate(rate) {
+  state.audioRate = rate;
+  const audioPlayer = $('#unitAudioPlayer');
+  if (audioPlayer) audioPlayer.playbackRate = rate;
+  $$('.audio-rate-btn').forEach(btn => {
+    const active = Number(btn.dataset.rate) === rate;
+    btn.classList.toggle('bg-cyan-600', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-cyan-600', active);
+    btn.classList.toggle('bg-white', !active);
+    btn.classList.toggle('dark:bg-slate-800', !active);
+    btn.classList.toggle('text-slate-600', !active);
+    btn.classList.toggle('dark:text-slate-300', !active);
+    btn.classList.toggle('border-slate-200', !active);
+    btn.classList.toggle('dark:border-slate-700', !active);
+  });
 }
 
 function buildTableOfContents(articleContainer) {
@@ -1005,6 +1051,158 @@ function cycleTheme() {
   if (state.theme === 'light') applyTheme('dark');
   else if (state.theme === 'dark') applyTheme('sepia');
   else applyTheme('light');
+}
+
+/* ==========================================================================
+   MANTENER PANTALLA ACTIVA (SCREEN WAKE LOCK)
+   ========================================================================== */
+function isWakeLockSupported() {
+  return typeof navigator !== 'undefined' && Boolean(navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
+}
+
+function updateWakeLockUI() {
+  const supported = isWakeLockSupported();
+  const buttons = typeof document !== 'undefined' && document.querySelectorAll ? $$('[data-wake-lock-btn]') : [];
+  buttons.forEach(btn => {
+    if (!supported) {
+      btn.classList.add('hidden');
+      btn.classList.remove('flex');
+      return;
+    }
+
+    btn.classList.remove('hidden');
+    btn.classList.add('flex');
+    btn.setAttribute?.('aria-pressed', String(state.keepAwake));
+
+    if (state.keepAwake && state.wakeLock && !state.wakeLock.released) {
+      btn.title = 'Pantalla activa: no se bloqueará mientras estés en esta página (clic para desactivar)';
+    } else if (state.keepAwake) {
+      btn.title = 'Pantalla activa activada: se mantendrá encendida al interactuar (clic para desactivar)';
+    } else {
+      btn.title = 'Bloqueo automático permitido (clic para mantener la pantalla activa)';
+    }
+
+    const activeClasses = ['text-emerald-700', 'dark:text-emerald-300', 'bg-emerald-50/80', 'dark:bg-emerald-950/50', 'hover:bg-emerald-100', 'dark:hover:bg-emerald-900/60'];
+    const mutedClasses = ['text-slate-600', 'dark:text-slate-300', 'bg-slate-100/80', 'dark:bg-slate-800/80', 'hover:bg-slate-200', 'dark:hover:bg-slate-700'];
+    activeClasses.forEach(cls => btn.classList.toggle(cls, state.keepAwake));
+    mutedClasses.forEach(cls => btn.classList.toggle(cls, !state.keepAwake));
+
+    if (btn.classList.contains('border')) {
+      ['border-emerald-200', 'dark:border-emerald-800/70'].forEach(cls => btn.classList.toggle(cls, state.keepAwake));
+      ['border-slate-200', 'dark:border-slate-700'].forEach(cls => btn.classList.toggle(cls, !state.keepAwake));
+    }
+
+    const iconWrap = btn.querySelector?.('[data-wake-lock-icon]');
+    if (iconWrap) {
+      iconWrap.innerHTML = `<i data-lucide="${state.keepAwake ? 'eye' : 'eye-off'}" class="w-4 h-4"></i>`;
+    }
+
+    const label = btn.querySelector?.('[data-wake-lock-label]');
+    if (label) {
+      const isDashboard = Boolean(btn.closest?.('#viewSubjectsDashboard'));
+      label.textContent = state.keepAwake
+        ? (isDashboard ? 'Pantalla activa' : 'Activa')
+        : (isDashboard ? 'Bloqueo normal' : 'Auto');
+    }
+  });
+
+  if (supported && typeof lucide !== 'undefined') {
+    lucide.createIcons?.();
+  }
+}
+
+async function requestWakeLock() {
+  if (!state.keepAwake || !isWakeLockSupported()) return false;
+  if (document.visibilityState && document.visibilityState !== 'visible') return false;
+  if (state.wakeLock && !state.wakeLock.released) return true;
+  if (state.wakeLockPending) return false;
+
+  state.wakeLockPending = true;
+  try {
+    const sentinel = await navigator.wakeLock.request('screen');
+    if (!state.keepAwake || (document.visibilityState && document.visibilityState !== 'visible')) {
+      await sentinel.release?.().catch(() => {});
+      return false;
+    }
+    state.wakeLock = sentinel;
+    sentinel.addEventListener?.('release', () => {
+      if (state.wakeLock === sentinel) {
+        state.wakeLock = null;
+        updateWakeLockUI();
+      }
+    });
+    updateWakeLockUI();
+    return true;
+  } catch {
+    state.wakeLock = null;
+    updateWakeLockUI();
+    return false;
+  } finally {
+    state.wakeLockPending = false;
+  }
+}
+
+async function releaseWakeLock() {
+  const sentinel = state.wakeLock;
+  state.wakeLock = null;
+  if (sentinel && !sentinel.released) {
+    try {
+      await sentinel.release?.();
+    } catch {}
+  }
+  updateWakeLockUI();
+}
+
+async function toggleWakeLock() {
+  if (!isWakeLockSupported()) {
+    showToast('Este navegador o conexión (requiere HTTPS) no permite evitar el bloqueo de pantalla');
+    return;
+  }
+
+  state.keepAwake = !state.keepAwake;
+  try {
+    localStorage.setItem('study_keep_awake', String(state.keepAwake));
+  } catch {}
+
+  if (state.keepAwake) {
+    const acquired = await requestWakeLock();
+    updateWakeLockUI();
+    showToast(acquired ? 'Pantalla activa: no se bloqueará mientras estés aquí' : 'Pantalla activa activada');
+  } else {
+    await releaseWakeLock();
+    showToast('Bloqueo automático de pantalla restaurado');
+  }
+}
+
+function initWakeLock() {
+  if (state.wakeLockInitialized) return;
+  state.wakeLockInitialized = true;
+
+  updateWakeLockUI();
+  if (!isWakeLockSupported()) return;
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && state.keepAwake) {
+      requestWakeLock();
+    }
+  });
+
+  const retryWakeLock = () => {
+    if (state.keepAwake && (!state.wakeLock || state.wakeLock.released)) {
+      requestWakeLock();
+    }
+  };
+  document.addEventListener('pointerdown', retryWakeLock, { passive: true });
+  document.addEventListener('keydown', retryWakeLock, { passive: true });
+  $('#unitAudioPlayer')?.addEventListener?.('play', retryWakeLock);
+
+  window.addEventListener('pagehide', () => {
+    releaseWakeLock();
+  });
+
+  if (state.keepAwake) {
+    requestWakeLock();
+  }
 }
 
 function changeFontSize(delta) {
@@ -1221,6 +1419,7 @@ Utiliza el inspector de red y el validador oficial para certificar que no existe
 async function initApp() {
   configureMarkdownParser();
   applyTheme(state.theme);
+  initWakeLock();
 
   await loadApplicationCatalog();
 

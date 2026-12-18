@@ -2,9 +2,7 @@
 
 ## Alcance de la entrega
 
-Hay **25 unidades de teoría y seminarios con apuntes desarrollados**. Las 16 anteriores incluyen Diseño con estándares, Lenguajes de marcado, las seis unidades de Tecnologías XML, HTML, los tres temas de presentación/CSS y los cuatro primeros seminarios. Se añaden los cuatro temas de **Computación en el Cliente**: Computación en la Web, Lenguajes de Script, El lenguaje JavaScript y Tecnologías y recursos relacionados con JavaScript, los tres de **Computación en el Servidor**: Computación en el Servidor, El lenguaje PHP y PHP y MySQL, y los seminarios **5, Pruebas de usabilidad**, y **6, Computación en la nube**.
-
-Las **25 unidades de teoría y seminarios** (las **16 unidades anteriores**, los **cuatro temas de Computación en el Cliente**, las **tres unidades de Computación en el Servidor** y los **seminarios 5 y 6**) disponen de `unidad.md`, PDF original, `resumen.md`, `examen.md`, figuras, ejemplos conservados cuando aplica y tres niveles de test. Las siete carpetas de prácticas quedan fuera por indicación del usuario.
+Hay **26 unidades de teoría y seminarios con apuntes desarrollados**. Cada una dispone de `unidad.md`, PDF original, `resumen.md`, `examen.md` y tres niveles de test, con figuras y ejemplos cuando corresponde. Las siete carpetas de prácticas quedan fuera de esta entrega.
 
 Los seminarios 5 y 6 completan las fases de [unidad](../../prompts/prompt_generarUnidad.md), [resumen y claves](../../prompts/prompt_generarResumenYAspectosClave.md) y [cuestionarios](../../prompts/prompt_generarTest.md). Su [inventario](02-seminarios/LEEME.md) documenta las 129 páginas analizadas, 22 figuras, cuatro guías complementarias y 300 preguntas propias. Los bancos explícitos conservan cada enunciado, distractores, explicación y referencia, y se regeneran sin reemplazar las claves.
 
@@ -32,6 +30,7 @@ Los resúmenes ofrecen tablas y distinciones clave, código y fechas cuando el m
 | [Accesibilidad](02-seminarios/04-accesibilidad-web/unidad.md) | 142 | Desarrollo completo, seis figuras originales, resumen, claves y tres test |
 | [Pruebas de usabilidad](02-seminarios/05-pruebas-usabilidad/unidad.md) | 36 | Apuntes, seis figuras, tablas, rondas, estadísticas, informe, resumen, claves y tres test |
 | [Computación en la nube](02-seminarios/06-computacion-nube/unidad.md) | 93 | Apuntes, dieciséis figuras, tipos, servicios, Azure, SSH/SFTP, resumen, claves y tres test |
+| [Azure – Servidor Web](02-seminarios/07-azure-servidor-web/unidad.md) | 125 | Apuntes, siete figuras, tres adjuntos, Apache y LAMP en Ubuntu, resumen, claves y tres test |
 | [Computación en la Web](01-teoria/06-computacion-en-el-cliente/01-computacion-web/unidad.md) | 73 | Apuntes, cinco figuras, ejemplo Python de HTTP, resumen, claves y tres test |
 | [Lenguajes de Script](01-teoria/06-computacion-en-el-cliente/02-lenguajes-de-script/unidad.md) | 100 | Apuntes, cuatro figuras, siete archivos WebAssembly, resumen, claves y tres test |
 | [El lenguaje JavaScript](01-teoria/06-computacion-en-el-cliente/03-el-lenguaje-javascript/unidad.md) | 298 | Apuntes, cinco figuras, ejemplos compartidos, resumen, claves y tres test |
@@ -40,7 +39,7 @@ Los resúmenes ofrecen tablas y distinciones clave, código y fechas cuando el m
 | [El lenguaje PHP](01-teoria/07-computacion-en-el-servidor/02-lenguaje-php/unidad.md) | 117 | Apuntes, seis figuras, inventario de 144 archivos compartidos, resumen, claves y tres test |
 | [PHP y MySQL](01-teoria/07-computacion-en-el-servidor/03-php-mysql/unidad.md) | 214 | Apuntes, 13 figuras, análisis de ejemplos/MySQLi/PDO/DAO/cursos, resumen, claves y tres test |
 
-El conjunto de fuentes suma **2.568 páginas**: 1.389 de los materiales anteriores, 692 de Computación en el Cliente, **358 de Computación en el Servidor** y **129 de los seminarios 5 y 6**, revisadas con texto y páginas renderizadas. Los desarrollos incluyen índice, objetivos, teoría, comparaciones, repaso, ejemplos y referencias con páginas; las 25 unidades incorporan además `resumen.md`, `examen.md` y tres test por unidad. No se han utilizado fuentes externas para ampliar la teoría. Los inventarios de [Computación en el Cliente](01-teoria/06-computacion-en-el-cliente/LEEME.md), [Computación en el Servidor](01-teoria/07-computacion-en-el-servidor/LEEME.md) y [Seminarios](02-seminarios/LEEME.md) documentan alcance y recursos. Los tres temas del servidor incorporan 23 figuras y una copia íntegra de 144 archivos de ejercicios, compartida desde El lenguaje PHP.
+El conjunto de fuentes suma **2.693 páginas**, incluidas 692 de Computación en el Cliente, 358 de Computación en el Servidor y 254 de los seminarios 5 a 7. Los desarrollos incluyen índice, objetivos, teoría, comparaciones, repaso, ejemplos y referencias con páginas. Los inventarios de [Computación en el Cliente](01-teoria/06-computacion-en-el-cliente/LEEME.md), [Computación en el Servidor](01-teoria/07-computacion-en-el-servidor/LEEME.md) y [Seminarios](02-seminarios/LEEME.md) documentan alcance y recursos. Los tres temas del servidor incorporan 23 figuras y una copia íntegra de 144 archivos de ejercicios, compartida desde El lenguaje PHP.
 
 ## Ejemplos y límites
 
@@ -56,7 +55,7 @@ Las erratas o diferencias entre diapositiva y archivo se explican expresamente: 
 
 ## Lectura desde la web
 
-Cada una de las **25 unidades completas de teoría y seminarios** incluye `examen.md` y una carpeta `test/` con `facil.csv`, `medio.csv` y `dificil.csv`: **75 test de 50 preguntas, 3.750 en total**. Las prácticas quedan fuera de estos bancos. Los test tienen una sola respuesta correcta, explicaciones y referencias a apartados exactos. En las 16 unidades anteriores el nivel difícil combina diez casos explícitos con preguntas de conjuntos y cantidades de afirmaciones; en los siete temas de Cliente y Servidor se generan desde bancos explícitos (`.questions.json`) con casos propios, interpretación de código, límites y entre 12 y 16 preguntas combinadas por nivel difícil. Los seminarios 5 y 6 añaden bancos explícitos con 38 casos y 12 preguntas de afirmaciones combinadas en cada nivel difícil.
+Cada una de las **26 unidades completas de teoría y seminarios** incluye `examen.md` y una carpeta `test/` con `facil.csv`, `medio.csv` y `dificil.csv`: **78 test de 50 preguntas, 3.900 en total**. Las prácticas quedan fuera de estos bancos. Los test tienen una sola respuesta correcta, explicaciones y referencias a apartados exactos. En las 16 unidades iniciales el nivel difícil combina diez casos explícitos con preguntas de conjuntos y cantidades de afirmaciones. En los siete temas de Cliente y Servidor se generan desde bancos explícitos (`.questions.json`) con casos propios, interpretación de código, límites y entre 12 y 16 preguntas combinadas por nivel difícil. Los seminarios 5 a 7 añaden bancos explícitos con 38 casos y 12 preguntas de afirmaciones combinadas en cada nivel difícil.
 
 El visor ofrece **Claves de examen** y **Test de esta unidad**. El selector general permite buscar, filtrar por asignatura, unidad o dificultad y ver juntos los niveles en orden. Los tres cuestionarios HTML anteriores se guardan en `test/anteriores/` dentro de HTML y conservan sus identificadores históricos.
 

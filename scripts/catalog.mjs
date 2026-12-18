@@ -101,6 +101,7 @@ async function walk(root, abs, slugs, ctx) {
         source: meta.fuente || null,
         summaryPath: await exists(join(path, 'resumen.md')) ? `contenido/${dirRel}resumen.md` : null,
         examPath: await exists(join(path, 'examen.md')) ? `contenido/${dirRel}examen.md` : null,
+        audioPath: await exists(join(path, 'audio.mp3')) ? `contenido/${dirRel}audio.mp3` : null,
         hasTests: await exists(join(path, 'test')),
         files,
         path: `contenido/${rel}`,

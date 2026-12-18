@@ -1,0 +1,233 @@
+{
+  "title": "03 · PHP y MySQL",
+  "album": "Software y Estándares para la Web — Computación en el Servidor",
+  "artist": "NoHagoNiApuntes Podcast",
+  "output": "contenido/software-estandares-web/01-teoria/07-computacion-en-el-servidor/03-php-mysql/audio.mp3",
+  "turns": [
+    {
+      "speaker": "alvaro",
+      "text": "¡Bienvenidos al tercer y último episodio de Computación en el Servidor! Hoy cerramos el bloque con persistencia en P H P: primero trabajando con archivos, flujos y formatos como CSV o JSON, y después dando el salto completo a bases de datos con MySQLi, PDO y las aplicaciones de ejemplo.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Un tema larguísimo pero muy agradecido si entiendes la lógica detrás. La primera pregunta que plantea el temario es: si necesito guardar información de forma persistente, ¿uso archivos planos o un sistema gestor de bases de datos?",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Para elegir, el profesor pide valorar cuatro criterios: funcionalidad, capacidad, rendimiento y seguridad. Un archivo plano sirve para cosas sencillas, pero cuando crecen los registros aparecen problemas: búsquedas lentas teniendo que recorrer líneas, acceso secuencial, cuellos de botella si varios usuarios escriben a la vez, y dificultad para dar permisos finos.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Frente a eso, un SGBD como MySQL o MariaDB organiza los datos en tablas, ofrece consultas rápidas, soporta accesos simultáneos y tiene un sistema de privilegios por usuario y base de datos. Eso sí, el tema empieza por los archivos para que veamos todo el ciclo desde abajo.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "El ciclo básico de archivos en P H P siempre es abrir, operar y cerrar. Abrimos con fopen, pasándole la ruta y el modo de apertura. Para construir rutas físicas en el servidor podemos usar dólar guion bajo SERVER con clave DOCUMENT_ROOT, sin confundirlo con una URL HTTP.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "¡Ojo con un detalle crítico de fopen! Si falla, devuelve false y lanza una advertencia E_WARNING, pero eso NO detiene el programa ni entra automáticamente en un bloque catch. El código tiene que comprobar explícitamente si el manejador es triple igual a false y, si lo es, lanzar una excepción.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Repasemos los modos de apertura y las erratas del PDF que conviene tener blindadas. El modo r solo lee desde el inicio y falla si no existe. r más lee y escribe conservando el contenido, y tampoco crea si no existe.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Exacto, esa es una errata del material: las diapositivas dicen que rt más crea el archivo si falta, pero la familia r siempre exige que el archivo exista. En cambio, w y w más truncan el contenido previo e intentan crear el archivo si no existe.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Luego están a y a más para añadir al final conservando lo anterior —y cuidado otra vez: ab lleva b de binario pero no lleva signo más, así que es solo añadir, no lectura y escritura—. Y por último x y x más hacen creación exclusiva para escritura, fallando si el archivo ya existía; aunque una diapositiva llame a x solo lectura, en realidad es escritura.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Más allá de archivos en disco, P H P trabaja con streams o flujos uniformes. Conviene conocer los destinos especiales: php barra input para leer el cuerpo de una petición HTTP; php barra output para escribir directamente en la respuesta HTTP sin crear un archivo llamado output; stdin, stdout y stderr para consola; y php barra memory o temp para datos temporales.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Pasemos a leer, escribir y cerrar. fread lee un número de bytes; fgets lee una línea hasta encontrar salto de línea, fin de archivo o el límite indicado. Al recorrer líneas con un while, es mejor asignar fgets dentro de la condición y comprobar que es distinto de false, en vez de fiarse solo de feof por adelantado.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Para escribir usamos fwrite —o su alias fputs— y para liberar el recurso cerramos con fclose. Además hay funciones de una sola llamada muy prácticas, pero ojo con distinguirlas bien:",
+      "pause_ms": 180
+    },
+    {
+      "speaker": "alvaro",
+      "text": "file_get_contents abre, lee todo a una cadena y cierra; file_put_contents escribe de golpe; file devuelve un array con las líneas; mientras que readfile lee el archivo y lo vuelca directamente a la salida HTTP, no te devuelve una cadena para procesarla.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "También recuerda file_exists para comprobar existencia, filesize para tamaño, unlink para borrar, y para mover el cursor interno tenemos rewind, fseek y ftell. Y un dato de migración importante: fgetss quedó obsoleta en P H P siete punto tres y fue eliminada en P H P ocho; hoy se limpia una cadena con strip_tags.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos con CSV y el famoso scraper de la Vuelta del ejercicio cero treinta y uno. En CSV los campos van separados por comas o punto y coma: fgetcsv lee y analiza una fila respetando comillas, y fputcsv escribe una fila —aunque una diapositiva repita el texto de lectura por error, fputcsv siempre escribe—.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "En el scraper cero treinta y uno se ve un flujo muy completo: valida la etapa entre uno y veintiuno, descarga el HTML remoto con un contexto HTTP, construye el árbol con DOMDocument, busca filas con DOMXPath y crea objetos Corredor.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y cuando el usuario pide descargar el CSV, antes de emitir nada de HTML, el script envía cabeceras Content-Type text barra csv y Content-Disposition attachment, abre php barra output, escribe la marca BOM UTF ocho para que Excel reconozca tildes, y va soltando cada fila con fputcsv.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Un apunte fino sobre el scraper: lleva declare strict_types igual a uno al principio, pero eso solo activa comprobación estricta en declaraciones de tipos de P H P; no valida por arte de magia parámetros HTTP ni garantiza que la web externa no cambie su HTML.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¿Qué pasa si dos peticiones modifican el mismo archivo a la vez? Si ambas leen el archivo con file_get_contents antes de que ninguna escriba, la segunda escritura machacará el cambio de la primera.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Para coordinar eso existe flock tras abrir con fopen: LOCK_SH para bloqueo compartido de lectura, LOCK_EX para bloqueo exclusivo de escritura, LOCK_UN para liberar y LOCK_NB si no queremos esperar bloqueados. Pero ojo: hay que proteger el ciclo entero de lectura y escritura, no solo el último fwrite.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y cerrando la parte de archivos y red, al consumir servicios web con file_get_contents descargamos texto, que luego transformamos con json_decode, SimpleXMLElement o unserialize —con la advertencia de que unserialize no devuelve siempre un array y no debe aplicarse a datos externos no confiables—.",
+      "pause_ms": 420
+    },
+    {
+      "speaker": "elvira",
+      "text": "Ahora sí, ¡entramos en bases de datos! El tema presenta MySQL, desarrollado en C y C más más y adquirido por Sun y luego Oracle, y MariaDB como bifurcación liderada por Monty Widenius.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Grabemos a fuego el camino de una petición con base de datos en seis pasos: primero navegador hacia servidor web; segundo servidor web hacia el motor P H P; tercero P H P consulta a MySQL; cuarto MySQL devuelve datos a P H P; quinto P H P genera el HTML y lo pasa al servidor web; y sexto el servidor web responde al navegador. El navegador nunca ejecuta SQL directo contra MySQL.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Para hablar con MySQL desde P H P vemos primero MySQLi, que significa MySQL Improved y admite estilo procedimental y orientado a objetos. Al conectar con new mysqli conviene fijar la codificación con set_charset utf8mb4, y activar mysqli_report con error y modo estricto para poder capturar fallos con try, catch y cerrar la conexión en finally.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "En SQL distingue bien operaciones sobre datos de operaciones sobre estructura: SELECT, INSERT, UPDATE y DELETE manipulan filas; mientras que CREATE TABLE, ALTER TABLE y DROP TABLE cambian la estructura o eliminan tablas enteras.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Al ejecutar una consulta simple con query, un SELECT devuelve un objeto mysqli_result —cuidado con la errata del PDF que dice mysql_result sin la i—. Ahí usamos num_rows para saber cuántas filas devolvió un SELECT, y affected_rows en la conexión o sentencia para contar filas modificadas por un INSERT, UPDATE o DELETE. Y si un SELECT devuelve cero filas, es una consulta válida sin coincidencias, no un error SQL.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Para leer filas usamos fetch_assoc o fetch_array, pero atentos a la trampa clásica del cursor: cada llamada avanza a la fila siguiente. Si llamas a fetch_assoc una vez fuera del bucle solo para ver si hay datos y no haces data_seek cero, ¡te habrás comido la primera fila antes de empezar el while!",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Llegamos a la seguridad y el corazón del tema: la inyección SQL y las consultas preparadas. Si concatenamos directamente lo que escribe el usuario dentro de la cadena SQL, alguien puede cerrar comillas y alterar la consulta.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "La solución son las consultas preparadas en tres fases: prepare, con marcadores interrogación en lugar de datos; bind_param, enlazando variables con una cadena de tipos; y execute.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Memoriza las cuatro letras de bind_param: s para cadena, i para entero, d para double o real, y b para datos binarios o BLOB. Y tres reglas clave: el número de letras y variables debe coincidir exactamente con las interrogaciones del SQL —así que tres columnas llevan sss, no ssss—; las interrogaciones solo sustituyen valores, nunca nombres de tabla ni de columna; y no hay que confundir bind_param para entradas con bind_result para asociar columnas de salida, aunque también podemos usar get_result.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Al terminar con una consulta preparada, el cierre ordenado libera primero el resultado con free, luego la sentencia con close y por último la conexión con close.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Ahora comparamos MySQLi con PDO, PHP Data Objects. PDO es una capa de abstracción cien por cien orientada a objetos —no tiene estilo procedimental como MySQLi— y puede conectarse a varios gestores distintos mediante drivers como pdo_mysql o pdo_sqlite.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Otra gran ventaja de PDO es que permite parámetros con nombre, como dos puntos dep o dos puntos salario, que pasas en un array asociativo a execute, evitando líos con el orden. Y usa PDO dos puntos dos puntos FETCH_ASSOC para obtener arrays asociativos.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Dos matices de examen sobre PDO: primero, tras prepare se llama a execute, nunca a exec, que es una errata de una diapositiva; segundo, aunque PDO abstraiga la interfaz, no reescribe SQL ni convierte dialectos incompatibles automáticamente al cambiar de gestor.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Pasemos al entorno práctico con XAMPP, que reúne Apache, P H P y MySQL o MariaDB. En el entorno docente se coloca todo bajo htdocs barra SEW y se abre por HTTP en localhost, porque abrir el punto P H P directamente desde el explorador de archivos no ejecuta el servidor.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Un detalle de consola: entrar al cliente SQL es mysql menos u root menos p. Desde dentro del cliente SQL cargas scripts con SOURCE, mientras que desde la shell del sistema usas la redirección con el símbolo menor que; son intérpretes distintos. Y ojo con los permisos: el script doscientos limita los privilegios del usuario docente a agenda punto asterisco, a diferencia de capturas de phpMyAdmin que muestran privilegios globales.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Del recorrido de ejercicios doscientos a doscientos noventa destacamos dos ideas. El doscientos cincuenta hace borrado en dos fases —busca por nombre, pide confirmación y luego borra por nombre, pudiendo eliminar varias personas si comparten nombre—. Y del doscientos sesenta al doscientos noventa se modifican columnas y se borran tabla y base, rompiendo las precondiciones de los scripts anteriores.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Para cerrar, los dos grandes proyectos integrados del tema: la Agenda con patrón DAO y Gestión de Cursos.",
+      "pause_ms": 180
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Empecemos por la Agenda doscientos noventa y cinco. Introduce el patrón DAO, Data Access Object, para encapsular las operaciones SQL y separarlas del resto de la lógica. Su tabla amplía los campos y marca dni como UNIQUE, capturando el error mil sesenta y dos si intentas duplicar un DNI.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y aquí el temario señala tres diferencias reales entre el diagrama teórico y el código P H P entregado que tienes que conocer sí o sí:",
+      "pause_ms": 180
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Primera: el diagrama dibuja una clase Persona y métodos limpios, pero el código entregado no define la clase Persona y varios métodos del DAO imprimen HTML directamente. Segunda: en el bloque finally comprueba si la variable es instanceof Agenda en vez de AgendaDAO, así que esa comprobación no cierra la conexión. Y tercera: al modificar, interpreta affected_rows igual a cero como persona inexistente, cuando en realidad si envías exactamente los mismos datos sin cambios MySQL también devuelve cero filas modificadas.",
+      "pause_ms": 380
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y terminamos con el ejercicio trescientos de Gestión de Cursos y el concepto de CRUD: Create, Read, Update y Delete, es decir, insertar, leer, modificar y borrar registros con INSERT, SELECT, UPDATE y DELETE —Create es crear un registro, no crear tablas nuevas—.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "El esquema resuelve una relación muchos a muchos entre estudiantes y cursos mediante una tercera tabla, inscripciones, con dos claves foráneas hacia estudiantes y cursos. Por eso al hacer el JOIN de listado, devuelve una fila por cada inscripción, que son seis filas en los datos iniciales.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y las últimas precisiones de examen sobre el ejercicio trescientos: el SQL no define restricción UNIQUE compuesta ni borrado en cascada; el código P H P no implementa las clases entidad del diagrama UML ni la modificación de inscripciones aunque la diapositiva hable de CRUD completo; y una diapositiva otorga permisos a DBUSERSEW sobre agenda punto asterisco en lugar de gestion_cursos punto asterisco.",
+      "pause_ms": 260
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¡Menudo repaso! Con estos tres audios tienes toda la parte de Computación en el Servidor —arquitectura, lenguaje P H P y persistencia con archivos y MySQL— lista para escuchar antes de los tests o del examen. ¡Mucho ánimo y a por todas!",
+      "pause_ms": 200
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Seminarios de Software y Estándares para la Web
 
-El grupo sigue el orden de los seis PDF del Campus Virtual facilitado en la captura. El catálogo descubre automáticamente las unidades por sus carpetas; no se modifica el visor para añadirlas.
+El grupo sigue la numeración de los seminarios del Campus Virtual. El catálogo descubre automáticamente las unidades por sus carpetas.
 
 | Seminario | Apuntes | PDF original | Estado |
 |---|---|---|---|
@@ -10,6 +10,19 @@ El grupo sigue el orden de los seis PDF del Campus Virtual facilitado en la capt
 | 4. Accesibilidad Web | [Unidad](04-accesibilidad-web/unidad.md) | [142 páginas](04-accesibilidad-web/4-Accesibilidad-Web.pdf) | Apuntes, resumen, claves, seis figuras y test existentes. |
 | 5. Pruebas de usabilidad | [Unidad](05-pruebas-usabilidad/unidad.md) | [36 páginas](05-pruebas-usabilidad/5-Pruebas-Usabilidad.pdf) | Apuntes, resumen, claves, seis figuras y tres test. |
 | 6. Computación en la nube | [Unidad](06-computacion-nube/unidad.md) | [93 páginas](06-computacion-nube/6-Computacion-nube.pdf) | Apuntes, resumen, claves, dieciséis figuras y tres test. |
+| 7. Azure – Servidor Web | [Unidad](07-azure-servidor-web/unidad.md) | [125 páginas](07-azure-servidor-web/7-Azure-Servidor-Web.pdf) | Apuntes, resumen, claves, siete figuras, tres adjuntos y tres test. |
+
+## Alcance del seminario 7
+
+La unidad aborda HTTP, Apache y LAMP en Ubuntu sobre Azure. Incluye la configuración de red, las rutas de publicación por usuario y dedicada, los permisos del grupo web, las comprobaciones de PHP y MySQL/MariaDB y la prueba de Agenda. Conserva los tres adjuntos y describe los requisitos académicos del despliegue y el informe de LaVuelta2026. Se revisaron las 125 páginas y se seleccionaron siete figuras. Las pantallas del portal y las versiones se sitúan en el contexto de la presentación.
+
+El catálogo genera el identificador `seminarios-azure-servidor-web`. El banco explícito contiene 50 preguntas por nivel y se regenera desde `scripts/sew-banks/seminarios-azure-servidor-web.questions.json`:
+
+```bash
+node scripts/generate-sew-tests.mjs --unit=seminarios-azure-servidor-web --tests-only
+```
+
+El ZIP local `apuntes-sew-seminario-7.zip` reúne los apuntes, las guías, el PDF, las figuras, los CSV y los adjuntos, con rutas relativas al directorio del seminario.
 
 ## Alcance de los seminarios 5 y 6
 
@@ -36,8 +49,8 @@ node scripts/generate-sew-tests.mjs --unit=seminarios-pruebas-usabilidad --unit=
 
 ## Integración y comprobaciones
 
-Identificadores generados: `seminarios-pruebas-usabilidad` y `seminarios-computacion-nube`, dentro de la asignatura `software-estandares-web`. El grupo muestra seis unidades en el orden de la captura. El botón de PDF original utiliza el campo `fuente` y las imágenes se resuelven desde cada carpeta.
+Identificadores de los seminarios 5 y 6: `seminarios-pruebas-usabilidad` y `seminarios-computacion-nube`, dentro de `software-estandares-web`. El botón de PDF original utiliza el campo `fuente` y las imágenes se resuelven desde cada carpeta.
 
 Para validar la integración se comprueban cabeceras, catálogo, índices y anclas, bloques, enlaces locales, límites de páginas, imágenes, integridad de los PDF y contenido del ZIP. La compilación utiliza `npm run build`.
 
-La entrega completa valida seis vistas, 163 enlaces y recursos, 22 figuras, índices, anclas y bloques con el renderizador del visor, incluidas rutas bajo `/curso/` y navegación a los seis cuestionarios. Los PDF siguen coincidiendo byte a byte con los originales y los 36 archivos del ZIP coinciden con sus fuentes. Una nueva regeneración conserva sin cambios los 175 Markdown y CSV del conjunto SEW contrastados, incluidas las claves. El validador general comprueba **25 unidades SEW, 75 test y 3.750 preguntas**; el fallo por ausencia de claves y niveles queda resuelto con estos materiales. `npm test` pasa las 25 pruebas, `npm run check` valida el contenido y `npm run build` genera el sitio con ambos seminarios completos.
+La incorporación de los seminarios 5 y 6 validó seis vistas, 163 enlaces y recursos, 22 figuras, índices, anclas y bloques con el renderizador del visor, incluidas rutas bajo `/curso/` y navegación a sus seis cuestionarios. Los dos PDF y los 36 archivos de su ZIP coincidieron con sus fuentes. La regeneración para esos seminarios conservó los 175 Markdown y CSV del conjunto SEW contrastados, incluidas las claves.

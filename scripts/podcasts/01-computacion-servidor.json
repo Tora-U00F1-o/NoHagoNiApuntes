@@ -1,0 +1,168 @@
+{
+  "title": "01 · Computación en el Servidor",
+  "album": "Software y Estándares para la Web — Computación en el Servidor",
+  "artist": "NoHagoNiApuntes Podcast",
+  "output": "contenido/software-estandares-web/01-teoria/07-computacion-en-el-servidor/01-computacion-servidor/audio.mp3",
+  "turns": [
+    {
+      "speaker": "alvaro",
+      "text": "¡Bienvenidos al repaso en audio de Software y Estándares para la Web! Hoy arrancamos el bloque de Computación en el Servidor con el primer tema: qué pasa exactamente detrás de escena cuando escribes una dirección web en el navegador.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Eso es, Álvaro. Muchas veces damos por hecho que pedimos una página y aparece por arte de magia, pero en realidad todo parte de una arquitectura muy clara: la arquitectura cliente-servidor.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos a situarnos. Tenemos un servidor central, como puede ser Apache o el servidor IIS de Microsoft, y múltiples clientes potenciales conectándose a la vez desde sus navegadores.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y la comunicación entre ambos siempre sigue el mismo baile: el cliente envía una petición HTTP pidiendo un recurso, el servidor hace el trabajo necesario para conseguirlo, y devuelve una respuesta HTTP.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Aquí viene la primera idea clave que suele caer en las preguntas de teoría: aunque tú pidas un archivo terminado en punto P H P, tu navegador jamás ejecuta ese código P H P.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "¡Exacto! El navegador solo pide un recurso y espera una respuesta, normalmente HTML. Quien se encarga de resolver cómo se obtiene esa respuesta es siempre el servidor. Y ahí es donde distinguimos los dos grandes modelos: servidor web estático y servidor web dinámico.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Empecemos por el servidor web estático. Imagínatelo simplemente como un gran directorio de recursos ya guardados en disco, como index punto html, peliculas punto html o aficiones punto html.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Cuando el navegador pide aficiones punto html, el procedimiento tiene solo dos pasos: llega la petición, y el servidor localiza ese archivo tal cual lo tiene almacenado y lo envía de vuelta al cliente.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Ojo con un matiz importante del término «estático». En este tema, estático no describe si la página luego se mueve o tiene interacciones en el navegador del usuario; describe cómo obtiene la respuesta el servidor: recuperando un archivo existente sin ejecutar ninguna aplicación para generarlo.",
+      "pause_ms": 400
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y ahora damos el salto al servidor web dinámico. Aquí también llega una petición HTTP, pero en lugar de limitarse a devolver un archivo guardado, el servidor ejecuta código para generar la respuesta al vuelo.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "En el ejemplo clásico del tema, el navegador pide aficiones punto P H P. Ese archivo mezcla marcado con bloques de código P H P.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Veamos la secuencia completa en cinco pasos. Primero, el navegador solicita aficiones punto P H P. Segundo, el servidor identifica ese archivo. Tercero, entra en acción el intérprete de P H P en el propio servidor y ejecuta el código.",
+      "pause_ms": 180
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Cuarto, ese procesamiento puede hacer cálculos, leer archivos o consultar repositorios de datos, y como resultado produce HTML puro, por ejemplo una lista con aficiones como Lectura y Series. Y quinto, el servidor envía ese HTML resultante al navegador.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "elvira",
+      "text": "Fijaos en algo muy curioso que destaca el profesor: si comparamos en pantalla el resultado de aficiones punto html y el de aficiones punto P H P, ¡el usuario puede ver exactamente la misma lista!",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Claro, porque la diferencia entre estático y dinámico no está en si la pantalla parece igual o distinta, sino en el proceso que produjo esa respuesta. Uno ya estaba escrito en HTML y el otro lo construyó el intérprete al procesar la lógica de negocio.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Hablando de lógica de negocio, ¿cómo la define el tema? Básicamente como el conjunto de reglas que determina la funcionalidad de la aplicación. Y un detalle rápido sobre los diagramas de clase: a veces veréis escrito simplemente interrogación código P H P, que es solo una notación esquemática conceptual; en código real siempre usaremos la etiqueta completa menor interrogación p h p.",
+      "pause_ms": 420
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Perfecto. Ahora que tenemos un servidor dinámico ejecutando aplicaciones, ¿cómo organizamos todo ese trabajo para que no sea un caos? Aquí entra la arquitectura en tres capas: vista o presentación, negocio y datos.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Y cuidado con la típica confusión de examen: una capa es una responsabilidad lógica dentro de la aplicación, no significa que estés obligado a poner cada capa en una máquina física distinta ni define un despliegue concreto.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Buen apunte. Además, aunque un programa pequeño mezcle todo en un solo fichero, las tres responsabilidades siguen existiendo. ¿Cómo fluye la comunicación entre ellas?",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "La petición externa entra por la capa de vista o presentación. La vista se comunica con negocio, negocio solicita las operaciones necesarias a la capa de datos y luego devuelve el resultado hacia arriba, a la presentación, para responder al cliente.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos capa por capa con la pregunta clave que resuelve cada una. Primero, la capa de vista o presentación: responde a ¿cómo interactúa el usuario?",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Es la interfaz de usuario, el punto de contacto. Permite seleccionar acciones, introducir datos en formularios y mostrar los resultados. Normalmente la asociamos con HTML, CSS y JavaScript.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "alvaro",
+      "text": "¡Pero ojo aquí! Que no nos pillen: el profesor señala expresamente que el código ejecutado en el servidor, como P H P, también participa en la vista cuando genera el HTML de la interfaz.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "elvira",
+      "text": "Totalmente cierto. Hay que separar qué responsabilidad tiene el código —presentar— de dónde se ejecuta —en el servidor o en el navegador—. Si dijéramos que la vista es solo código del navegador, dejaríamos fuera ese caso.",
+      "pause_ms": 260
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Vamos con la segunda: la capa de negocio. ¿Qué pregunta resuelve? Pues qué debe hacer la aplicación.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Ahí viven las reglas de negocio, los algoritmos y las decisiones que cambian el estado de la aplicación. Por ejemplo: recoger lo que el usuario metió en un formulario, decidir qué cálculo o validación aplicar y pedirle a la capa de datos lo que haga falta.",
+      "pause_ms": 260
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y por último, la tercera: la capa de datos, que resuelve cómo se conserva y se recupera la información persistente.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Exacto. Gestiona la persistencia para que la información sobreviva y forme parte del estado almacenado, atendiendo peticiones de negocio para crear, modificar, recuperar o eliminar datos. Y puede hacerlo tanto con archivos como con sistemas de gestión de bases de datos, sin limitarse a un producto concreto.",
+      "pause_ms": 420
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Para cerrar con broche de oro, hagamos el ejercicio rápido de seguimiento. Imagina que un alumno entra en una web, rellena un campo, se aplica una regla para calcular su respuesta y se consulta un dato guardado.",
+      "pause_ms": 200
+    },
+    {
+      "speaker": "elvira",
+      "text": "Muy fácil si tenemos claras las capas: el campo de entrada y mostrar el resultado en pantalla pertenecen a presentación; aplicar la regla para decidir la respuesta es negocio; y recuperar la información persistente corresponde a datos.",
+      "pause_ms": 220
+    },
+    {
+      "speaker": "alvaro",
+      "text": "Y un último aviso para los demasiado rápidos: en el ejemplo de aficiones punto P H P del tema, el profesor no especifica una base de datos real como MySQL detrás, así que nunca afirméis que esa figura demuestra una consulta a MySQL.",
+      "pause_ms": 240
+    },
+    {
+      "speaker": "elvira",
+      "text": "Resumiendo todo en una frase: petición HTTP, obtención estática o dinámica de la respuesta en el servidor, y separación en vista, negocio y datos. En el próximo episodio ya nos metemos de lleno con el lenguaje P H P. ¡Nos escuchamos!",
+      "pause_ms": 200
+    }
+  ]
+}
