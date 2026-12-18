@@ -7,7 +7,7 @@ const slug = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 export async function validateUnitQuizzes(root, catalog) {
   const quizzes = await scanQuestionnaires(join(root, 'contenido'), catalog);
   const subject = catalog.subjects.find(s => s.id === 'software-estandares-web');
-  const targets = subject.units.filter(u => !u.id.startsWith('practicas-'));
+  const targets = subject.units.filter(u => !u.id.startsWith('practicas-') && !u.id.includes('control-test-'));
   let total = 0;
   for (const unit of targets) {
     if (!unit.examPath) throw new Error(`${unit.id}: falta examen.md`);

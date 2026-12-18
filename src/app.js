@@ -176,7 +176,7 @@ function configureMarkdownParser() {
   if (!window.marked) return;
 
   const markdown = window.marked.marked || window.marked;
-  const BLOCKS = new Set(['aviso', 'examen', 'practica', 'proyecto', 'pregunta', 'ejemplo', 'original', 'solucion', 'proceso', 'cifras', 'graficador']);
+  const BLOCKS = new Set(['aviso', 'examen', 'practica', 'proyecto', 'pregunta', 'ejemplo', 'original', 'solucion', 'proceso', 'cifras', 'graficador', 'test', 'ficha']);
   const escapeHtml = value => String(value || '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
@@ -319,6 +319,63 @@ function configureMarkdownParser() {
             (i ? '<i aria-hidden="true">→</i>' : '') + `<span>${escapeHtml(step)}</span>`
           ).join('');
           return `<div class="study-flow">${steps}</div>\n`;
+        }
+
+        if (kind === 'ficha') {
+          return `<section class="study-ficha">
+            <h4 class="study-ficha-title">
+              <i data-lucide="bookmark-check" class="w-4 h-4" aria-hidden="true"></i>
+              <span>${escapeHtml(title || 'Claves rápidas')}</span>
+            </h4>
+            <div class="study-ficha-body">${this.parser.parse(token.tokens)}</div>
+          </section>\n`;
+        }
+
+        if (kind === 'test') {
+          const titleMatch = /^(\d+)\s*[·.:-]\s*(.+)$/.exec(title.trim());
+          const num = titleMatch ? titleMatch[1] : '';
+          const stem = titleMatch ? titleMatch[2] : (title || 'Pregunta tipo test');
+          const [optionsPart, answerPart = ''] = body.split(/\r?\n---[ \t]*\r?\n/);
+          const correctMatch = /\*\*Correcta:\s*([a-e])[.)]/i.exec(answerPart);
+          const correctLetter = correctMatch ? correctMatch[1].toLowerCase() : '';
+
+          const preambleLines = [];
+          const optionItems = [];
+          for (const line of optionsPart.split(/\r?\n/)) {
+            const optMatch = /^\s*([a-e])[.)]\s+(.+)$/i.exec(line);
+            if (optMatch) {
+              const letter = optMatch[1].toLowerCase();
+              const isCorrect = letter === correctLetter;
+              optionItems.push(`<li class="study-test-option${isCorrect ? ' is-correct' : ''}" data-letter="${letter}">
+                <span class="study-test-letter">${letter.toUpperCase()}</span>
+                <span class="study-test-option-text">${markdown.parseInline(optMatch[2])}</span>
+              </li>`);
+            } else if (!optionItems.length && line.trim()) {
+              preambleLines.push(line);
+            }
+          }
+
+          const preambleHtml = preambleLines.length ? `<div class="study-test-preamble">${markdown.parse(preambleLines.join('\n'))}</div>` : '';
+          const optionsHtml = optionItems.length ? `<ol class="study-test-options">${optionItems.join('')}</ol>` : markdown.parse(optionsPart);
+          const answerHtml = answerPart.trim()
+            ? `<details class="study-test-answer" open>
+                <summary>
+                  <span class="test-answer-show"><i data-lucide="eye" aria-hidden="true"></i> Ver respuesta y explicación</span>
+                  <span class="test-answer-hide"><i data-lucide="check-circle-2" aria-hidden="true"></i> Respuesta y explicación</span>
+                </summary>
+                <div class="study-test-explanation">${markdown.parse(answerPart)}</div>
+              </details>`
+            : '';
+
+          return `<article class="study-test-card">
+            <div class="study-test-header">
+              ${num ? `<span class="study-test-badge">P${escapeHtml(num)}</span>` : ''}
+              <p class="study-test-stem">${markdown.parseInline(stem)}</p>
+            </div>
+            ${preambleHtml}
+            ${optionsHtml}
+            ${answerHtml}
+          </article>\n`;
         }
 
         if (kind === 'solucion') {
@@ -864,6 +921,7 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
   const article = $('#articleContent');
   const markdown = window.marked.marked || window.marked;
   article.innerHTML = markdown.parse(cleanMarkdown);
+  enhanceStudyTestCards(article);
 
   // Resaltado de código sintáctico
   highlightSyntax(article);
@@ -878,6 +936,37 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
   $('#mainScrollArea').scrollTop = 0;
   if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: 'start' });
   lucide.createIcons();
+}
+
+function enhanceStudyTestCards(container) {
+  if (!container?.querySelectorAll) return;
+  const cards = container.querySelectorAll('.study-test-card');
+  if (!cards.length || container.querySelector?.('.study-test-toolbar')) return;
+
+  const firstCard = cards[0];
+  if (!firstCard?.parentNode?.insertBefore) return;
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'study-test-toolbar';
+  toolbar.innerHTML = `
+    <span class="study-test-count"><i data-lucide="list-checks" class="w-4 h-4" aria-hidden="true"></i> ${cards.length} preguntas de práctica</span>
+    <button type="button" class="study-test-toggle-all" onclick="toggleAllTestAnswers(this)">Ocultar respuestas (modo autoevaluación)</button>
+  `;
+  firstCard.parentNode.insertBefore(toolbar, firstCard);
+}
+
+function toggleAllTestAnswers(button) {
+  const article = $('#articleContent');
+  if (!article?.querySelectorAll) return;
+  const answers = Array.from(article.querySelectorAll('details.study-test-answer'));
+  if (!answers.length) return;
+  const shouldOpen = !answers.some(detail => detail.open);
+  answers.forEach(detail => { detail.open = shouldOpen; });
+  if (button) {
+    button.textContent = shouldOpen
+      ? 'Ocultar respuestas (modo autoevaluación)'
+      : 'Mostrar todas las respuestas';
+  }
 }
 
 function setAudioPlaybackRate(rate) {
