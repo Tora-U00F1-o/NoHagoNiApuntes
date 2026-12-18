@@ -23,6 +23,10 @@ const state = {
   isFullWidth: false,
   fontSizeLevel: 0, // -1: sm, 0: base, 1: lg, 2: xl
   audioRate: 1,
+  currentAudioPath: null,
+  currentAudioTitle: '',
+  floatingAudioDismissed: false,
+  audioControlsInitialized: false,
   keepAwake: localStorage.getItem('study_keep_awake') !== 'false',
   wakeLock: null,
   wakeLockPending: false,
@@ -687,6 +691,7 @@ function goToSubjectsDashboard({ renderOnly = false } = {}) {
   $('#viewStudyViewer').classList.remove('flex');
   $('#viewStudyViewer').classList.add('hidden');
   $('#viewSubjectsDashboard').classList.remove('hidden');
+  updateFloatingAudioVisibility();
   toggleSidebar(false);
   renderDashboardSubjects();
   renderRecentsSection();
@@ -723,6 +728,9 @@ function renderSidebarTree(subject, selectedUnit) {
         if (!u) return '';
         const isActive = u.id === selectedUnit?.id;
         const numberLabel = u.parte ? u.number + '.' + u.parte : u.number === 0 ? '0' : u.number ? String(u.number).padStart(2, '0') : '';
+        const audioBadge = u.audioPath
+          ? '<span class="sidebar-audio-badge shrink-0 ml-auto inline-flex items-center justify-center text-cyan-600 dark:text-cyan-400" title="Incluye audio explicativo (modo podcast)" aria-label="Incluye audio"><i data-lucide="headphones" class="w-3.5 h-3.5"></i></span>'
+          : '';
         
         // Estilo adaptado según nivel de anidación
         if (depth >= 2) {
@@ -736,7 +744,7 @@ function renderSidebarTree(subject, selectedUnit) {
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
                     }">
               ${numberLabel ? `<span class="font-mono text-[10px] shrink-0 ${isActive ? 'text-cyan-600 dark:text-cyan-400 font-bold' : 'text-slate-400 dark:text-slate-500'}">${numberLabel}</span>` : '<span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0"></span>'}
-              <span class="truncate">${u.title}</span>
+              <span class="truncate flex-1">${u.title}</span>${audioBadge}
             </button>
           `;
         } else {
@@ -750,7 +758,7 @@ function renderSidebarTree(subject, selectedUnit) {
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
                     }">
               ${numberLabel ? `<span class="font-mono text-[10px] shrink-0 ${isActive ? 'text-cyan-600 dark:text-cyan-400 font-bold' : 'text-slate-400'}">${numberLabel}</span>` : ''}
-              <span class="truncate">${u.title}</span>
+              <span class="truncate flex-1">${u.title}</span>${audioBadge}
             </button>
           `;
         }
@@ -872,18 +880,24 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
     summaryBox.classList.add('hidden');
   }
 
-  // Reproductor de audio explicativo (si existe audio.mp3 en la unidad)
+  // Reproductor de audio explicativo (conserva reproducción al alternar Apuntes / Resumen / Examen)
   const audioBox = $('#audioOverviewBox');
   const audioPlayer = $('#unitAudioPlayer');
   const audioDownload = $('#audioDownloadLink');
-  audioPlayer?.pause?.();
-  if (unit.audioPath) {
-    const audioUrl = new URL(unit.audioPath, document.baseURI).href;
+  const nextAudioPath = unit.audioPath || null;
+  if (nextAudioPath) {
+    const audioUrl = new URL(nextAudioPath, document.baseURI).href;
     audioBox?.classList?.remove('hidden');
-    if (audioPlayer) {
-      audioPlayer.src = audioUrl;
-      audioPlayer.load?.();
-      audioPlayer.playbackRate = state.audioRate;
+    if (state.currentAudioPath !== nextAudioPath) {
+      audioPlayer?.pause?.();
+      state.currentAudioPath = nextAudioPath;
+      state.currentAudioTitle = unit.title || 'Audio explicativo';
+      state.floatingAudioDismissed = false;
+      if (audioPlayer) {
+        audioPlayer.src = audioUrl;
+        audioPlayer.load?.();
+        audioPlayer.playbackRate = state.audioRate;
+      }
     }
     if (audioDownload) {
       audioDownload.href = audioUrl;
@@ -891,9 +905,15 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
     }
   } else {
     audioBox?.classList?.add('hidden');
-    audioPlayer?.removeAttribute?.('src');
-    audioPlayer?.load?.();
+    if (state.currentAudioPath) {
+      audioPlayer?.pause?.();
+      audioPlayer?.removeAttribute?.('src');
+      audioPlayer?.load?.();
+      state.currentAudioPath = null;
+      state.currentAudioTitle = '';
+    }
   }
+  syncFloatingAudioUI();
 
   // Cargar contenido Markdown
   let markdownText = '';
@@ -935,6 +955,7 @@ async function loadUnit(unit, { summary = false, exam = false, anchor = '' } = {
   // Reset scroll
   $('#mainScrollArea').scrollTop = 0;
   if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: 'start' });
+  updateFloatingAudioVisibility();
   lucide.createIcons();
 }
 
@@ -969,10 +990,22 @@ function toggleAllTestAnswers(button) {
   }
 }
 
+function formatAudioTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
+  const total = Math.floor(seconds);
+  const hours = Math.floor(total / 3600);
+  const mins = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  const pad = value => String(value).padStart(2, '0');
+  return hours > 0 ? `${hours}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+}
+
 function setAudioPlaybackRate(rate) {
   state.audioRate = rate;
   const audioPlayer = $('#unitAudioPlayer');
   if (audioPlayer) audioPlayer.playbackRate = rate;
+  const floatingRateBtn = $('#floatingAudioRateBtn');
+  if (floatingRateBtn) floatingRateBtn.textContent = `${rate}x`;
   $$('.audio-rate-btn').forEach(btn => {
     const active = Number(btn.dataset.rate) === rate;
     btn.classList.toggle('bg-cyan-600', active);
@@ -985,6 +1018,139 @@ function setAudioPlaybackRate(rate) {
     btn.classList.toggle('border-slate-200', !active);
     btn.classList.toggle('dark:border-slate-700', !active);
   });
+}
+
+function cycleAudioPlaybackRate() {
+  const rates = [1, 1.25, 1.5, 2];
+  const idx = rates.indexOf(Number(state.audioRate));
+  const next = rates[(idx + 1) % rates.length];
+  setAudioPlaybackRate(next);
+}
+
+function skipAudio(deltaSeconds) {
+  const audioPlayer = $('#unitAudioPlayer');
+  if (!audioPlayer) return;
+  const duration = Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0 ? audioPlayer.duration : Infinity;
+  const nextTime = Math.max(0, Math.min(duration, (audioPlayer.currentTime || 0) + Number(deltaSeconds || 0)));
+  audioPlayer.currentTime = nextTime;
+  syncFloatingAudioUI();
+}
+
+function toggleAudioPlayPause() {
+  const audioPlayer = $('#unitAudioPlayer');
+  if (!audioPlayer) return;
+  if (audioPlayer.paused) {
+    state.floatingAudioDismissed = false;
+    const playPromise = audioPlayer.play?.();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  } else {
+    audioPlayer.pause?.();
+  }
+  syncFloatingAudioUI();
+}
+
+function seekAudioFromBar(percent) {
+  const audioPlayer = $('#unitAudioPlayer');
+  if (!audioPlayer || !Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+  const ratio = Math.max(0, Math.min(100, Number(percent) || 0)) / 100;
+  audioPlayer.currentTime = ratio * audioPlayer.duration;
+  syncFloatingAudioUI();
+}
+
+function scrollToAudioPlayer() {
+  $('#audioOverviewBox')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+}
+
+function closeFloatingAudio() {
+  const audioPlayer = $('#unitAudioPlayer');
+  audioPlayer?.pause?.();
+  state.floatingAudioDismissed = true;
+  updateFloatingAudioVisibility();
+}
+
+function isAudioBoxOutOfView() {
+  const audioBox = $('#audioOverviewBox');
+  const main = $('#mainScrollArea');
+  if (audioBox?.getBoundingClientRect && main?.getBoundingClientRect) {
+    const boxRect = audioBox.getBoundingClientRect();
+    const mainRect = main.getBoundingClientRect();
+    if (boxRect.height > 0 && mainRect.height > 0) {
+      return boxRect.bottom < mainRect.top + 8;
+    }
+  }
+  return (main?.scrollTop || 0) > 220;
+}
+
+function updateFloatingAudioVisibility() {
+  const bar = $('#floatingAudioBar');
+  const viewer = $('#viewStudyViewer');
+  const audioPlayer = $('#unitAudioPlayer');
+  const viewerVisible = Boolean(viewer && !viewer.classList?.contains('hidden'));
+  const hasStarted = Boolean(audioPlayer && (!audioPlayer.paused || (audioPlayer.currentTime || 0) > 0));
+  const shouldShow = Boolean(
+    state.currentAudioPath &&
+    !state.floatingAudioDismissed &&
+    viewerVisible &&
+    hasStarted &&
+    isAudioBoxOutOfView()
+  );
+
+  bar?.classList?.toggle('hidden', !shouldShow);
+  if (typeof document !== 'undefined') {
+    document.body?.classList?.toggle('has-floating-audio', shouldShow);
+  }
+}
+
+function syncFloatingAudioUI() {
+  const audioPlayer = $('#unitAudioPlayer');
+  const titleEl = $('#floatingAudioTitle');
+  const timeEl = $('#floatingAudioTime');
+  const seekEl = $('#floatingAudioSeek');
+  const iconEl = $('#floatingAudioPlayIcon');
+  const rateBtn = $('#floatingAudioRateBtn');
+
+  if (titleEl) titleEl.textContent = state.currentAudioTitle || 'Audio explicativo';
+
+  const current = audioPlayer?.currentTime || 0;
+  const duration = Number.isFinite(audioPlayer?.duration) && audioPlayer.duration > 0 ? audioPlayer.duration : 0;
+  if (timeEl) timeEl.textContent = `${formatAudioTime(current)} / ${formatAudioTime(duration)}`;
+  if (seekEl) seekEl.value = duration > 0 ? String((current / duration) * 100) : '0';
+
+  const isPlaying = Boolean(audioPlayer && !audioPlayer.paused);
+  if (iconEl) {
+    iconEl.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-4 h-4"></i>`;
+  }
+  if (rateBtn) rateBtn.textContent = `${state.audioRate}x`;
+
+  updateFloatingAudioVisibility();
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons?.();
+  }
+}
+
+function initAudioPlayer() {
+  if (state.audioControlsInitialized) return;
+  state.audioControlsInitialized = true;
+
+  const audioPlayer = $('#unitAudioPlayer');
+  if (!audioPlayer?.addEventListener) return;
+
+  const applyRateAndSync = () => {
+    audioPlayer.playbackRate = state.audioRate;
+    syncFloatingAudioUI();
+  };
+
+  audioPlayer.addEventListener('loadedmetadata', applyRateAndSync);
+  audioPlayer.addEventListener('play', () => {
+    state.floatingAudioDismissed = false;
+    applyRateAndSync();
+  });
+  audioPlayer.addEventListener('pause', syncFloatingAudioUI);
+  audioPlayer.addEventListener('timeupdate', syncFloatingAudioUI);
+  audioPlayer.addEventListener('ended', syncFloatingAudioUI);
+  audioPlayer.addEventListener('ratechange', syncFloatingAudioUI);
 }
 
 function buildTableOfContents(articleContainer) {
@@ -1431,11 +1597,12 @@ function showToast(message) {
   }, 2200);
 }
 
-// Escuchador de scroll para barra de progreso
+// Escuchador de scroll para barra de progreso y mini-reproductor flotante
 $('#mainScrollArea').addEventListener('scroll', () => {
   const main = $('#mainScrollArea');
   const progress = (main.scrollTop / (main.scrollHeight - main.clientHeight)) * 100;
   $('#readProgressBar').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  updateFloatingAudioVisibility();
 });
 
 // Atajos de teclado
@@ -1509,6 +1676,7 @@ async function initApp() {
   configureMarkdownParser();
   applyTheme(state.theme);
   initWakeLock();
+  initAudioPlayer();
 
   await loadApplicationCatalog();
 

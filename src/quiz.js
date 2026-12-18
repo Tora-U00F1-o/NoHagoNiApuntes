@@ -502,6 +502,7 @@ function showQuizView() {
   $('#viewSubjectsDashboard').classList.add('hidden');
   $('#viewStudyViewer').classList.remove('flex');
   $('#viewStudyViewer').classList.add('hidden');
+  if (typeof updateFloatingAudioVisibility === 'function') updateFloatingAudioVisibility();
 
   const quizView = $('#viewQuizPage');
   quizView.classList.remove('hidden');

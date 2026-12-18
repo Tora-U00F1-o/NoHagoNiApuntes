@@ -6,15 +6,42 @@ import { watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 
 const dir = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', 'dist');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.pdf': 'application/pdf', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     const path = resolve(dir, '.' + pathname, pathname.endsWith('/') ? 'index.html' : '');
     if (path !== dir && !path.startsWith(dir + sep)) throw new Error('Ruta no permitida');
-    if (!(await stat(path)).isFile()) throw new Error('No es un archivo');
-    res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' });
-    res.end(await readFile(path));
+    const info = await stat(path);
+    if (!info.isFile()) throw new Error('No es un archivo');
+    const contentType = types[extname(path)] || 'application/octet-stream';
+    const data = await readFile(path);
+    const range = req.headers.range;
+    if (range) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (match) {
+        const start = match[1] ? Number(match[1]) : Math.max(0, data.length - Number(match[2] || 0));
+        const end = match[1] && match[2] ? Math.min(data.length - 1, Number(match[2])) : data.length - 1;
+        if (start >= data.length || end < start) {
+          res.writeHead(416, { 'Content-Range': `bytes */${data.length}` });
+          return res.end();
+        }
+        const chunk = data.subarray(start, end + 1);
+        res.writeHead(206, {
+          'Content-Type': contentType,
+          'Content-Range': `bytes ${start}-${end}/${data.length}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': String(chunk.length),
+        });
+        return res.end(chunk);
+      }
+    }
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(data.length),
+    });
+    res.end(data);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('No encontrado');
