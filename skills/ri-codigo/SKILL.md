@@ -76,7 +76,10 @@ Todo agente de código debe seguir estos pasos en orden:
 
 | Unidad (carpeta) | `id` de unidad | Ficha prevista | Ámbito de código que gobernará | Estado |
 |---|---|---|---|---|
-| — | — | — | Pendiente de incorporar unidades del bloque Recuperación de la información | Pendiente de unidades |
+| `01-teoria` | `recuperacion-informacion-teoria` | — | Teoría conceptual de RI (modelos, arquitecturas y evaluación; sin reglas normativas de API/código concreto) | No aplica (conceptual) |
+| `02-ultraresumida` | `recuperacion-informacion-ultraresumida` | — | Versión condensada en diapositivas del mismo temario teórico | No aplica (conceptual) |
+| `03-seminarios` | `recuperacion-informacion-seminarios` | — | Ejercicios prácticos de cálculo en papel (matriz booleana, `tf·idf`, coseno, BM25 y `P@k`/`R@k`) | No aplica (ejercicios de seminario) |
+| `04-laboratorios` | `recuperacion-informacion-laboratorios` | [bloques/04-recuperacion-informacion/04-laboratorios.md](bloques/04-recuperacion-informacion/04-laboratorios.md) | `bm25s`, deduplicación NFCorpus, `ChromaDB` + prefijos E5, búsqueda híbrida `RRF`, contrato JSON RAG y evaluación automática | Activa |
 
 ## 5. Creación de nuevas fichas
 
