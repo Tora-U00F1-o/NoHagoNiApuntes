@@ -1,6 +1,5 @@
 ---
 titulo: NoSQL
 orden: 3
-resumen: Bases de datos y modelos de persistencia NoSQL (pendiente de incorporar unidades).
+resumen: Fundamentos de bases de datos NoSQL (modelos de datos, distribución, consistencia y Map/Reduce) y base de datos de grafos Neo4j con Cypher.
 ---
-

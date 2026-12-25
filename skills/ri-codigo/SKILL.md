@@ -69,7 +69,8 @@ Todo agente de código debe seguir estos pasos en orden:
 
 | Unidad (carpeta) | `id` de unidad | Ficha prevista | Ámbito de código que gobernará | Estado |
 |---|---|---|---|---|
-| — | — | — | Pendiente de incorporar unidades del bloque NoSQL | Pendiente de unidades |
+| `01-fundamentos` | `nosql-fundamentos` | — | Teoría de persistencia políglota, agregados, distribución, CAP/PACELC, quorums y Map/Reduce (sin reglas normativas de API/código concreto) | No aplica (conceptual) |
+| `02-neo4j` | `nosql-neo4j` | [bloques/03-nosql/02-neo4j.md](bloques/03-nosql/02-neo4j.md) | Cypher (patrones, etiquetas, `OPTIONAL MATCH`, `WITH`, `elementId()`, Cypher 5 vs 25), modificación (`MERGE`/`SET`/`REMOVE`/`DELETE`) y restricciones v5.0 | Activa |
 
 ### Bloque 04 — Recuperación de la información (`bloques/04-recuperacion-informacion/`)
 
